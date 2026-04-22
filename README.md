@@ -5,7 +5,7 @@
 ## Project Description
  > * This project is interesting because having the freedom of choosing the art style, story, setting, etc. is exciting to think about to work on. We want to be as descriptive as possible in our adventures and prompts as the player progresses to tell an engaging sotry even within our limiations. Designing our areas, the player, the bosses, enemies, weapons, etc sounds enjoyable as well!
 
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project) *Remove this line when answered*
+ > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project) We will be using C++ as a main programing language, no other languages are in plan to use. The current tool that is Visual Studio Code and its functions and debuggers. Technologies that will be used are our laptops and tablets. 
 
  > * The input of our project will be from the user where they will be given a series of prompts throughout the game. Each prompt will have a list of options to choose from. The output of our project will depend on which option the user chooses. Some will result in the user gaining items, increasing/decreasing in health, moving forward in the plot, etc.
 
