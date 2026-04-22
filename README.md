@@ -1,11 +1,11 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/rF_RozHa)
-# \<Project title\> 
+# Project Arcane
  > Authors: [Alec Beaulieu](https://github.com/abeau010), [Janelle Combs](https://github.com/jcomb008-jpg), [Fawaz Ahmad](https://github.com/fawazamd), [Steven Rodriguez](https://github.com/St3vEnA7)
 
 ## Project Description
  > * This project is interesting because having the freedom of choosing the art style, story, setting, etc. is exciting to think about to work on. We want to be as descriptive as possible in our adventures and prompts as the player progresses to tell an engaging sotry even within our limiations. Designing our areas, the player, the bosses, enemies, weapons, etc sounds enjoyable as well!
 
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project) We will be using C++ as a main programing language, no other languages are in plan to use. The current tool that is Visual Studio Code and its functions and debuggers. Technologies that will be used are our laptops and tablets. 
+ > * We will be using C++ as a main programing language, no other languages are in plan to use. The current tool that is Visual Studio Code and its functions and debuggers. Technologies that will be used are our laptops and tablets. 
 
  > * The input of our project will be from the user where they will be given a series of prompts throughout the game. Each prompt will have a list of options to choose from. The output of our project will depend on which option the user chooses. Some will result in the user gaining items, increasing/decreasing in health, moving forward in the plot, etc.
 
