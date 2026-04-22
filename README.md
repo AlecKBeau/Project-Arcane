@@ -4,7 +4,6 @@
 
 ## Project Description
  > * Why is it important or interesting to you? *Remove this line when answered*
- > * This project is interesting because having the freedom of choosing the art style, story, setting, etc. is exciting to think about to work on. We want to be as descriptive as possible in our adventures and prompts as the player progresses to tell an engaging sotry even within our limiations. Designing our areas, the player, the bosses, enemies, weapons, etc sounds enjoyable as well!
 
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project) *Remove this line when answered*
 
