@@ -11,7 +11,7 @@
 
  * This project will allow you to control a character of the player's chosen class and traverse through a text-based adventure. There will be different types of areas, where the player is given various options, such as - looting, fighting, using items, blocking, searching, or fleeing/continuing, etc - depending on the area. Some areas will be battles, some will not. Likely the final area will have a boss of sorts. At the beginning of the game the player will be prompted to choose a character class for this playthrough, which changes what equipment the character is allowed to use. The player will always have the option of viewing their inventory (their items will be outputted by name into the terminal). As there will be different types of weapons/armor, there will be a system of equipping different items onto the character. The combat should be fairly simplistic, taking turns between the user and the computer. There will also be consumable items that can be used during combat (ex. health potions). No real UI or art will have to be done, as the game is fully terminal text based.
 
- > ## Phase II
+ ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
  > * Complete your first *sprint planning* meeting to plan out the next 7 days of work.
@@ -28,7 +28,116 @@
 ![](navigation.png)
 
 ### Screen Layouts
-> Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
+Main Menu Output: 
+
+    1. Continue 
+
+    2. New Game 
+
+    3. Controls
+
+Main Menu Input:
+
+    Your Input: [int]
+
+Controls Menu Output:
+
+    To select options type corresponding number
+
+    To manage inventory press Tab at any point
+
+    To access the pause menu press ESC at any time
+
+    To return back to Main Menu press 1
+
+Controls Menu Input:
+
+    Your Input: [int]
+
+Class Select Menu Output:
+
+    Which class do you wish to choose?
+
+    1. Warrior
+
+    2. Wizard
+
+    3. Archer
+
+Class Select Menu Input:
+
+    Your Input: [int]
+
+General Level Output:
+
+    (short description of area)
+
+    What would you like to do?
+
+    (various options depending on area)
+
+General Level Input:
+
+    Your Input: [char]
+
+Combat Output (Variation of General Level):
+
+    1. Attack
+    
+    2. Special Ability
+
+    3. Items
+
+    4. Flee
+
+Combat Input:
+
+    Your Input: [char]
+
+Shop Menu Output:
+
+    1. Buy
+
+    2. Sell
+
+    3. Leave Shop
+
+Shop Menu Input:
+
+    Your Input: [char]
+
+Inventory Menu Output:
+
+    What items would you like to inspect?
+
+    1. (Item 1)
+
+    2. (Item 2)
+
+    #. (Item #)
+
+    Press I to leave Inventory
+
+Inventory Menu Input:
+
+    Your Input: [char]
+
+Item Inspect Menu Output:
+
+    (Short description of Items)
+
+    1. (Equip/Use - depending on item)
+
+    2. Drop Item
+
+    3. Back to Inventory
+
+Item Inspect Menu Input:
+
+    Your Input: [int]
+
+
+
 
 ## Class Diagram
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
