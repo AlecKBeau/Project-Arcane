@@ -128,10 +128,71 @@ Item Inspect Menu Input:
     Your Input: [int]
 
 
-
-
 ## Class Diagram
- > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
+Character Abstract Class:
+	Attributes include:
+Character name return type string
+Level is used to calculate how much attack damage a character will do to another character. This base damage can be multiplied or subtracted depending on defense return type int
+Health will be used to determine how many damage points a character can take. If reaches 0 game is OVER
+Each character will have a unique ability depending on class for the player, enemy type, and NPC companions will have 1 specific strength that can aid the player in battle
+Defense will be used to calculate how much damage character takes as well as taking into account the charater’s level.
+	Members:
+attack(): void this will tell a character to attack another character
+takeDamage(amount: int): void will determine how many health points are subtracted from an attack from another character
+isAlive(): bool determines if a character has hit 0 Health points or not. If player hits 0, game ends. If enemy hits 0, enemy dies and drops loot/gold. If NPC dies, they are unable to battle for the rest of the fight but will be revived at the end
+Player Class (Inherites Character):
+Gold:int will tell how much gold the player has 
+Inventory: Inventory will access inventory class
+Companion: List<NPC> will return the name of current companion. Only 1 companion can be active at a time.
+	Members:
+GainGold(amount:int) whenever an enemy is defeated they will drop gold and automatically transfer to player
+spendGold(amount:int): bool gives player the choice to spend their gold at a shopkeep or to buy a companion
+useItem(item:Item) when in inventory the player can use an item (potion/buff) to give special effects
+levelUp() calls when a player kills a certain amount of enemies and increases their level which increases: health and defense
+Character Classes will contain Wizard, Warrior, Archer, Thief. Each class will have a special ability that can be used in battle. Each class will also have a passive weakness that will affect them the entirety of the game. Player can choose which class they’d like to play at the beginning and cannot change it. 
+Enemy Class:
+has attributes goldDrop that will drop a randomly generated amount of gold in a limit when their health reaches 0. enemyType will determine what kind of species the enemy is and will have a certain strength or weakness
+NPC Class:
+Contains recruitCost, isRecruited, strength, and dailogue attributes. Each NPC will be able to be recruited by the player when they encounter them on their travels randomly. They will have a cost to them and if bought, the player will have an option to utilize their 1 ability/strength. You can also talk with the companion for a lil background information. 1 companion at a time and player can dismiss them whenever theyd like to. NPC also accounts for the shopkeeper that can be found in the wild to trade gold for potions, and a resurrection stone. Shopkeepers cannot be recruited.
+Combat:
+currentTurn holds which characters turn is it.
+Player holds the character of the player currently playing in the combat.
+Enemy holds the character of the enemy currently in the combat.
+
+attack is a function that simulates the attack, it depends on the two charcters levels, abilties, and choices.
+useSpecialAbility allows the character to use its special ability to attack the other player, defend from what the other player, or empower the character itself. It’s heavily dependent on what the character has as a special ability.
+useItem allows the character to use its special ability to attack the other player, defend from what the other player, or empower the character itself, other things might also include healing. 
+flee is a function that a character can use to try and flee, if the charcter is in a position where it can flee the function will return true and the combat will finish.
+
+Inventory:-
+capacity holds how many items can the characters inventory hold.
+items is an array that holds the current items in the inventory.
+i holds the capacity of the items array.
+
+addItem adds an item to the inventory.
+removeItem removes an item from the inventory.
+listItems returns a list of items that are currently in the inventory.
+increaseCap is a helper function that will be used in the case that of capacity > i.
+
+Item:-
+name holds the name of the item.
+type holds the type of the item.
+value holds the price of the item or its general value.
+
+use is a function that uses the item.
+
+Area Abstract:-
+areaName holds the name of the area.
+areaLevel holds the level of the area. The higher the level the harder it is for the player to navigate and go through especially if their level is low.
+enemyCount holds the number of enemies currently in the current area.
+
+getName gets the area name.
+getLev gets the area level.
+getEnmC gets the number of enemies currently present in the area.
+changeEnmC changes the number of enemies available in the area, either increments it or decreases it.
+
+The children classes of the Area abstract class are currently empty as there is no clear vision on what to do with them, but each area has its own level and the player will unlock them as he progresses and reaches the end. 
+
  
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
