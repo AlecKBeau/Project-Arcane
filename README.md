@@ -129,6 +129,7 @@ Item Inspect Menu Input:
 
 
 ## Class Diagram
+![](class_diagram.png)
 Character Abstract Class:
 	Attributes include:
 Character name return type string
