@@ -14,5 +14,5 @@ itemList::~itemList() {
 }
 
 item* itemList::findItem(int itemID) {
-    return this->itemArray[itemID];
+    return this->itemArray[itemID]; // Return a pointer to the item
 }
