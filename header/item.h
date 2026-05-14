@@ -10,10 +10,10 @@ class item {
         bool usable;
         bool equipable;
     public:
-        item(); // Creates the item object
+        item(int itemID); // Creates the item object
 
-        void createItem(int itemID); // Fills in the item specifications
         void printItem(); // Outputs the item profile to the screen
+        std::string getDesc(); // Returns the item description as a string
 };
 
 #endif // ITEM_H

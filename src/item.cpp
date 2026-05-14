@@ -2,14 +2,7 @@
 #include <stdexcept>
 #include <iostream>
 
-item::item() {
-    this->itemName = "";
-    this->description = "";
-    this->usable = 0;
-    this->equipable = 0;
-}
-
-void item::createItem(int itemID) {
+item::item(int itemID) {
     switch(itemID) {
         case 0 :    this->itemName = "Old letter"; // This will be a small lore/story note that will stay in the full build
                     this->description = "Placeholder: itemID #0"; // TODO: Add real description
@@ -29,4 +22,8 @@ void item::printItem() {
     std::cout << "This item is ";
     if (!this->equipable) std::cout << "not ";
     std::cout << "equipable.\n";
+}
+
+std::string item::getDesc() {
+    return this->description;
 }
