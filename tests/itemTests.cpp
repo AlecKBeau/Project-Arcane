@@ -47,6 +47,12 @@ TEST(itemListTests, armor) {
     EXPECT_EQ(itemTwo->getEquipability(), 1);
 }
 
+TEST(itemListTests, consumable) {
+    itemList eighthTest;
+    consumable* itemThree = dynamic_cast<consumable*>(eighthTest.findItem(3));
+    EXPECT_EQ(itemThree->getAction(), "Heals");
+}
+
 TEST(printTests, printItem) {
     itemList printTest;
     item* itemZero = printTest.findItem(0);;

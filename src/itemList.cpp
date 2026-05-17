@@ -8,6 +8,8 @@ itemList::itemList() {
             itemArray[i] = new weapon(i);
         } else if(i < 3) {
             itemArray[i] = new armor(i);
+        } else if(i < numItems) {
+            itemArray[i] = new consumable(i);
         }
     }
 }

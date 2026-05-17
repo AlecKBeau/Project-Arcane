@@ -12,6 +12,8 @@ int main() {
     generalPrinter.printItem(testList.findItem(1));
     std::cout << "---------------------------------------------\n";
     generalPrinter.printItem(testList.findItem(2));
+    std::cout << "---------------------------------------------\n";
+    generalPrinter.printItem(testList.findItem(3));
     std::cout << "\nTest complete; Terminating\n";
     return 0;
 }

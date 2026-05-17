@@ -8,6 +8,7 @@ ADD_EXECUTABLE(runItemTests
     src/item.cpp
     src/weapon.cpp
     src/armor.cpp
+    src/consumable.cpp
     src/itemList.cpp
     src/itemPrinter.cpp
     tests/itemTests.cpp
@@ -17,6 +18,7 @@ ADD_EXECUTABLE(runViewTest
     src/item.cpp
     src/weapon.cpp
     src/armor.cpp
+    src/consumable.cpp
     src/itemList.cpp
     src/itemPrinter.cpp
     tests/viewablePrint.cpp
