@@ -2,7 +2,13 @@
 
 itemList::itemList() {
     for(unsigned i = 0; i < numItems; i++) {
-        itemArray[i] = new item(i); // Creates each item in the array
+        if(i < 1) {
+            itemArray[i] = new item(i);
+        } else if(i < 2) {
+            itemArray[i] = new weapon(i);
+        } else if(i < 3) {
+            itemArray[i] = new armor(i);
+        }
     }
 }
 
@@ -14,5 +20,6 @@ itemList::~itemList() {
 }
 
 item* itemList::findItem(int itemID) {
-    return this->itemArray[itemID]; // Return a pointer to the item
+    if(itemID < numItems && itemID > -1) return this->itemArray[itemID]; // Return a pointer to the item
+    else return nullptr;
 }

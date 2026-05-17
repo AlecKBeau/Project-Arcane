@@ -2,10 +2,12 @@
 #define ITEMLIST_H
 
 #include "item.h"
+#include "weapon.h"
+#include "armor.h"
 
 class itemList {
     private:
-        const int numItems = 1; // Holds the amount of items in the game; will be updated as items are added
+        const int numItems = 3; // Holds the amount of items in the game; will be updated as items are added
         item** itemArray = new item*[numItems]; // Pointer to array of item*
     public:
         itemList(); // Constructor

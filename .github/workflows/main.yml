@@ -21,3 +21,7 @@ jobs:
     # Runs the item tests
     - name: Run item tests
       run: ./bin/runItemTests
+
+    # Runs the view test
+    - name: Run view test
+      run: ./bin/runViewTest

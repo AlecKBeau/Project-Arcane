@@ -1,10 +1,58 @@
 #include "gtest/gtest.h"
 #include "../header/itemList.h"
+#include "../header/itemPrinter.h"
 
-TEST(itemListTests, firstItem) {
+TEST(itemTests, falseItem) {
+    EXPECT_ANY_THROW(item noItem(999));
+}
+
+TEST(itemListTests, description) {
     itemList firstTest;
     item* itemZero = firstTest.findItem(0);
-    std::string descriptionZero = itemZero->getDesc();
-    std::string comparison = "Placeholder: itemID #0";
     EXPECT_EQ(itemZero->getDesc(), "Placeholder: itemID #0");
+}
+
+TEST(itemListTests, name) {
+    itemList secondTest;
+    item* itemZero = secondTest.findItem(0);
+    EXPECT_EQ(itemZero->getName(), "Old Letter");
+}
+
+TEST(itemListTests, usability) {
+    itemList thirdTest;
+    item* itemZero = thirdTest.findItem(0);
+    EXPECT_EQ(itemZero->getUsability(), 0);
+}
+
+TEST(itemListTests, equipability) {
+    itemList fourthTest;
+    item* itemZero = fourthTest.findItem(0);
+    EXPECT_EQ(itemZero->getEquipability(), 0);
+}
+
+TEST(itemListTests, falseItem) {
+    itemList fifthTest;
+    EXPECT_EQ(fifthTest.findItem(999), nullptr);
+}
+
+TEST(itemListTests, weapon) {
+    itemList sixthTest;
+    item* itemOne = sixthTest.findItem(1);
+    EXPECT_EQ(itemOne->getName(), "Rusty Shortsword");
+}
+
+TEST(itemListTests, armor) {
+    itemList seventhTest;
+    item* itemTwo = seventhTest.findItem(2);
+    EXPECT_EQ(itemTwo->getEquipability(), 1);
+}
+
+TEST(printTests, printItem) {
+    itemList printTest;
+    item* itemZero = printTest.findItem(0);;
+    itemPrinter printer;
+    testing::internal::CaptureStdout();
+    printer.printItem(itemZero);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "Old Letter:\n\nPlaceholder: itemID #0.\n\nThis item is not usable.\n\nThis item is not equipable.\n");
 }

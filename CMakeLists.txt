@@ -6,8 +6,20 @@ SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 ADD_EXECUTABLE(runItemTests
     src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
     src/itemList.cpp
+    src/itemPrinter.cpp
     tests/itemTests.cpp
+)
+
+ADD_EXECUTABLE(runViewTest
+    src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
+    src/itemList.cpp
+    src/itemPrinter.cpp
+    tests/viewablePrint.cpp
 )
 
 TARGET_COMPILE_OPTIONS(runItemTests PRIVATE -g)
