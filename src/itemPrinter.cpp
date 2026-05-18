@@ -39,6 +39,7 @@ void itemPrinter::printConsumable(consumable* toPrint) {
 
 void itemPrinter::printInventory(inventory* toPrint, char person) { // P = player, S = shopkeeper
     int end = toPrint->getStatus();
+    if(person == 'P') std::cout << BOLD << "Your Inventory" << RESET << std::endl;
     std::cout << "--------------------------------------------------\n"; // 50 dashes
     for(unsigned i = 0; i < end; i++) {
         if(person == 'P') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
