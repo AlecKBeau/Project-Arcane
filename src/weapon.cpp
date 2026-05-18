@@ -7,6 +7,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Just an old rusty shortsword");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(2);
                     this->low_range = 2; // Randomized damage within these two values
                     this->high_range = 4;
                     this->type = "Sword";
@@ -15,6 +16,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Practically a stick and some twine");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(2);
                     this->low_range = 1; // Damage against melee targets
                     this->high_range = 5; // Damage against ranged targets
                     this->type = "Bow";
@@ -23,6 +25,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Who knows where the other half went");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(2);
                     this->low_range = 2; // Melee damage
                     this->high_range = 2; // Bonus to magic damage (spells have their own damage, this is merely extra)
                     this->type = "Staff";
@@ -31,6 +34,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("It's still mostly sharp.\n*Bonus damage in stealth");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(2);
                     this->low_range = 3; // Average damage - regular attack
                     this->high_range = 6; // Major damage - stealth attack
                     this->type = "Dagger";
@@ -39,6 +43,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("This is a proper knight's sword");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(45);
                     this->low_range = 8; // Old weapon will be upgraded during the interim, hence the jump in power
                     this->high_range = 11;
                     this->type = "Sword";
@@ -47,6 +52,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("A solid stick with some strong string");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(45);
                     this->low_range = 5;
                     this->high_range = 14;
                     this->type = "Bow";
@@ -55,6 +61,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("You can feel power coursing through this staff");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(45);
                     this->low_range = 4; // Diminishing returns for staves
                     this->high_range = 8; // Magic outweighs melee
                     this->type = "Staff";
@@ -63,6 +70,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("It feels like it could cut you just by looking at it.\n*Bonus damage in stealth");
                     this->setUsability(0);
                     this->setEquipability(1);
+                    this->setValue(45);
                     this->low_range = 8;
                     this->high_range = 16; // Incredibly powerful in stealth
                     this->type = "Dagger";

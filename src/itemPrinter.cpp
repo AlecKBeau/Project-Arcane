@@ -21,6 +21,7 @@ void itemPrinter::printItem(item* toPrint) {
     if(weapon* weaponPtr = dynamic_cast<weapon*>(toPrint)) this->printWeapon(weaponPtr);
     else if(armor* armorPtr = dynamic_cast<armor*>(toPrint)) this->printArmor(armorPtr);
     else if(consumable* consumablePtr = dynamic_cast<consumable*>(toPrint)) this->printConsumable(consumablePtr);
+    std::cout << "\nValue: " << YELLOW << toPrint->getValue() << RESET << std::endl;
 }
 
 void itemPrinter::printWeapon(weapon* toPrint) {

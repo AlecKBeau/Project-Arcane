@@ -7,6 +7,7 @@ consumable::consumable(int itemID) {
                     this->setDesc("A simple brew that will relieve you of minor injuries");
                     this->setUsability(1);
                     this->setEquipability(0);
+                    this->setValue(5);
                     this->action = "Heals";
                     this->stat = "HP";
                     this->amount = 5;
@@ -15,6 +16,7 @@ consumable::consumable(int itemID) {
                     this->setDesc("A delicate brew that will relieve you of injuries");
                     this->setUsability(1);
                     this->setEquipability(0);
+                    this->setValue(12);
                     this->action = "Heals";
                     this->stat = "HP";
                     this->amount = 10;
