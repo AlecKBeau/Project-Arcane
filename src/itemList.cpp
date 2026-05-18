@@ -22,9 +22,9 @@ void itemList::fillList() {
     for(unsigned i = 0; i < numItems; i++) {
         if(i < 1) {
             itemArray[i] = new item(i);
-        } else if(i < 2) {
+        } else if(i < 9) {
             itemArray[i] = new weapon(i);
-        } else if(i < 3) {
+        } else if(i < 15) {
             itemArray[i] = new armor(i);
         } else if(i < numItems) {
             itemArray[i] = new consumable(i);

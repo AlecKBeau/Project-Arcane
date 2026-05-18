@@ -9,7 +9,7 @@ TEST(itemTests, falseItem) {
 TEST(itemListTests, description) {
     itemList firstTest;
     item* itemZero = firstTest.findItem(0);
-    EXPECT_EQ(itemZero->getDesc(), "Placeholder: itemID #0");
+    EXPECT_EQ(itemZero->getDesc(), "\"The forest is getting dangerous. We need help\"");
 }
 
 TEST(itemListTests, name) {
@@ -43,13 +43,13 @@ TEST(itemListTests, weapon) {
 
 TEST(itemListTests, armor) {
     itemList seventhTest;
-    item* itemTwo = seventhTest.findItem(2);
+    item* itemTwo = seventhTest.findItem(9);
     EXPECT_EQ(itemTwo->getEquipability(), 1);
 }
 
 TEST(itemListTests, consumable) {
     itemList eighthTest;
-    consumable* itemThree = dynamic_cast<consumable*>(eighthTest.findItem(3));
+    consumable* itemThree = dynamic_cast<consumable*>(eighthTest.findItem(15));
     EXPECT_EQ(itemThree->getAction(), "Heals");
 }
 
@@ -60,5 +60,5 @@ TEST(printTests, printItem) {
     testing::internal::CaptureStdout();
     printer.printItem(itemZero);
     std::string output = testing::internal::GetCapturedStdout();
-    EXPECT_EQ(output, "\033[1m\033[4mOld Letter\033[0m:\n\nPlaceholder: itemID #0.\n\nThis item is \033[31mnot \033[0musable.\n\nThis item is \033[31mnot \033[0mequipable.\n");
+    EXPECT_EQ(output, "\033[1m\033[4mOld Letter\033[0m:\n\n\"The forest is getting dangerous. We need help\".\n\nThis item is \033[31mnot \033[0musable.\n\nThis item is \033[31mnot \033[0mequipable.\n");
 }

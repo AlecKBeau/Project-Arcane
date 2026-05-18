@@ -12,7 +12,7 @@ item::item() {
 item::item(int itemID) {
     switch(itemID) {
         case 0 :    this->itemName = "Old Letter"; // This will be a small lore/story note that will stay in the full build
-                    this->description = "Placeholder: itemID #0"; // TODO: Add real description
+                    this->description = "\"The forest is getting dangerous. We need help\"";
                     this->usable = 0;
                     this->equipable = 0;
                     break; // Don't "bleed-through" to next case

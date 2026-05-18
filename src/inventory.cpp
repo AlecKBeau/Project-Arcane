@@ -8,11 +8,11 @@ void inventory::addItem(int itemID) {
     if(nextSlot < 16) {
         if(itemID < 1) {
             itemArray[nextSlot] = new item(itemID);
-        } else if(itemID < 2) {
+        } else if(itemID < 9) {
             itemArray[nextSlot] = new weapon(itemID);
-        } else if(itemID < 3) {
+        } else if(itemID < 15) {
             itemArray[nextSlot] = new armor(itemID);
-        } else if(itemID < numItems) {
+        } else if(itemID < GAME_ITEMS) {
             itemArray[nextSlot] = new consumable(itemID);
         }
         this->nextSlot++;
