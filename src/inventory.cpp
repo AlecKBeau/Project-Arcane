@@ -39,3 +39,17 @@ item* inventory::findSlot(int slot) {
     if(slot > -1 && slot < nextSlot) return this->itemArray[slot];
     else return nullptr;
 }
+
+void inventory::addGold(int amount) {
+    if(this->gold + amount <= 999) this->gold += amount;
+    else this->gold = 999; // Max gold amount
+}
+
+void inventory::removeGold(int amount) {
+    this->gold -= amount;
+    // Negative amounts will be handled in shops; aka the game physically won't let this function occur if it would indebt you
+}
+
+int inventory::getGold() {
+    return this->gold;
+}

@@ -16,6 +16,9 @@ class inventory : public itemList {
         void removeItem(int slot);
         int getStatus();
         item* findSlot(int slot);
+        void addGold(int amount);
+        void removeGold(int amount);
+        int getGold();
 };
 
 #endif // INVENTORY_H

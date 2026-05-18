@@ -60,5 +60,5 @@ TEST(printTests, printItem) {
     testing::internal::CaptureStdout();
     printer.printItem(itemZero);
     std::string output = testing::internal::GetCapturedStdout();
-    EXPECT_EQ(output, "Old Letter:\n\nPlaceholder: itemID #0.\n\nThis item is not usable.\n\nThis item is not equipable.\n");
+    EXPECT_EQ(output, "\033[1m\033[4mOld Letter\033[0m:\n\nPlaceholder: itemID #0.\n\nThis item is \033[31mnot \033[0musable.\n\nThis item is \033[31mnot \033[0mequipable.\n");
 }

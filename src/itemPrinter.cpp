@@ -1,14 +1,22 @@
 #include "../header/itemPrinter.h"
 #include <iostream>
 
+// ANSI Color Codes - Terminal Colors
+#define RESET  "\033[0m"
+#define BOLD   "\033[1m"
+#define UNDER  "\033[4m"
+#define RED    "\033[31m"
+#define YELLOW "\033[33m"
+#define PURPLE "\033[35m"
+
 void itemPrinter::printItem(item* toPrint) {
-    std::cout << toPrint->getName() << ':' << "\n\n";
+    std::cout << BOLD << UNDER << toPrint->getName() << RESET << ':' << "\n\n";
     std::cout << toPrint->getDesc() << '.' << "\n\n";
     std::cout << "This item is ";
-    if (!toPrint->getUsability()) std::cout << "not ";
+    if (!toPrint->getUsability()) std::cout << RED << "not " << RESET;
     std::cout << "usable.\n\n";
     std::cout << "This item is ";
-    if (!toPrint->getEquipability()) std::cout << "not ";
+    if (!toPrint->getEquipability()) std::cout << RED << "not " << RESET;
     std::cout << "equipable.\n";
     if(weapon* weaponPtr = dynamic_cast<weapon*>(toPrint)) this->printWeapon(weaponPtr);
     else if(armor* armorPtr = dynamic_cast<armor*>(toPrint)) this->printArmor(armorPtr);
@@ -16,25 +24,29 @@ void itemPrinter::printItem(item* toPrint) {
 }
 
 void itemPrinter::printWeapon(weapon* toPrint) {
-    std::cout << "\nDamage: " << toPrint->getLow() << '-' << toPrint->getHigh() << "\n";
+    std::cout << PURPLE << "\nDamage: " << toPrint->getLow() << '-' << toPrint->getHigh() << RESET << "\n";
 }
 
 void itemPrinter::printArmor(armor* toPrint) {
-    std::cout << "\nDefense: " << toPrint->getDef() << "\n";
+    std::cout << PURPLE << "\nDefense: " << toPrint->getDef() << RESET << "\n";
 }
 
 void itemPrinter::printConsumable(consumable* toPrint) {
-    std:: cout << '\n' << toPrint->getAction() << ' ' << toPrint->getStat() << " by " << toPrint->getAmount() << "\n";
+    std:: cout << PURPLE << '\n' << toPrint->getAction() << ' ' << toPrint->getStat() << " by ";
+    std::cout << toPrint->getAmount() << RESET << "\n";
 }
 
-void itemPrinter::printInventory(inventory* toPrint) {
+void itemPrinter::printInventory(inventory* toPrint, char person) { // P = player, S = shopkeeper
     int end = toPrint->getStatus();
     std::cout << "--------------------------------------------------\n"; // 50 dashes
     for(unsigned i = 0; i < end; i++) {
-        std::cout << "Inventory Slot #" << (i + 1) << std::endl;
+        if(person == 'P') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
         this->printItem(toPrint->findSlot(i));
         std::cout << "--------------------------------------------------\n"; // 50 dashes
     }
-    std::cout << end << " Inventory slots taken\n";
-    std::cout << (16 - end) << " Slots remain\n";
+    if(person == 'P') {
+        std::cout << "Gold: " << YELLOW << toPrint->getGold() << RESET << std::endl;
+        std::cout << end << " Inventory slots taken\n";
+        std::cout << (16 - end) << " Slots remain\n";
+    }
 }

@@ -9,6 +9,8 @@
 #define GAME_ITEMS 4 // Holds the amount of items in the game; will be updated as items are added
 
 class itemList {
+    private:
+        void fillList(); // Only used in constructor upon creation
     protected:
         int numItems; // Allow children to modify
         item** itemArray; // Pointer to array of item*
@@ -18,7 +20,6 @@ class itemList {
         itemList(); // Constructor
         virtual ~itemList(); // Destructor
 
-        void fillList();
         item* findItem(int itemID); // Return an item pointer
 };
 

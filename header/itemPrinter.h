@@ -13,7 +13,7 @@ class itemPrinter {
         void printWeapon(weapon* toPrint);
         void printArmor(armor* toPrint);
         void printConsumable(consumable* toPrint);
-        void printInventory(inventory* toPrint);
+        void printInventory(inventory* toPrint, char person);
 };
 
 #endif // ITEMPRINTER_H
