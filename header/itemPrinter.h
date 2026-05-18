@@ -5,6 +5,7 @@
 #include "weapon.h"
 #include "armor.h"
 #include "consumable.h"
+#include "inventory.h"
 
 class itemPrinter {
     public:
@@ -12,6 +13,7 @@ class itemPrinter {
         void printWeapon(weapon* toPrint);
         void printArmor(armor* toPrint);
         void printConsumable(consumable* toPrint);
+        void printInventory(inventory* toPrint);
 };
 
 #endif // ITEMPRINTER_H

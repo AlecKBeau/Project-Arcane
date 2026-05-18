@@ -6,14 +6,19 @@
 #include "armor.h"
 #include "consumable.h"
 
+#define GAME_ITEMS 4 // Holds the amount of items in the game; will be updated as items are added
+
 class itemList {
-    private:
-        const int numItems = 4; // Holds the amount of items in the game; will be updated as items are added
-        item** itemArray = new item*[numItems]; // Pointer to array of item*
+    protected:
+        int numItems; // Allow children to modify
+        item** itemArray; // Pointer to array of item*
+
+        itemList(int size); // Constructor for inherited classes
     public:
         itemList(); // Constructor
-        ~itemList(); // Destructor
+        virtual ~itemList(); // Destructor
 
+        void fillList();
         item* findItem(int itemID); // Return an item pointer
 };
 

@@ -1,0 +1,41 @@
+#include "../header/inventory.h"
+
+inventory::inventory() : itemList(INV_SIZE) { // Force the parameterized constructor to avoid loading every item available
+    for(unsigned i = 0; i < numItems; i++) itemArray[i] = nullptr; // Initialize empty inventory
+}
+
+void inventory::addItem(int itemID) {
+    if(nextSlot < 16) {
+        if(itemID < 1) {
+            itemArray[nextSlot] = new item(itemID);
+        } else if(itemID < 2) {
+            itemArray[nextSlot] = new weapon(itemID);
+        } else if(itemID < 3) {
+            itemArray[nextSlot] = new armor(itemID);
+        } else if(itemID < numItems) {
+            itemArray[nextSlot] = new consumable(itemID);
+        }
+        this->nextSlot++;
+    }
+}
+
+void inventory::removeItem(int slot) {
+    if(slot < nextSlot) {
+        delete itemArray[slot];
+        itemArray[slot] = nullptr;
+        for(unsigned i = slot; i < nextSlot - 1; i++) {
+            itemArray[i] = itemArray[i+1];
+            itemArray[i+1] = nullptr;
+        }
+        this->nextSlot--;
+    }
+}
+
+int inventory::getStatus() {
+    return this->nextSlot;
+}
+
+item* inventory::findSlot(int slot) {
+    if(slot > -1 && slot < nextSlot) return this->itemArray[slot];
+    else return nullptr;
+}

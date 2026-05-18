@@ -26,3 +26,15 @@ void itemPrinter::printArmor(armor* toPrint) {
 void itemPrinter::printConsumable(consumable* toPrint) {
     std:: cout << '\n' << toPrint->getAction() << ' ' << toPrint->getStat() << " by " << toPrint->getAmount() << "\n";
 }
+
+void itemPrinter::printInventory(inventory* toPrint) {
+    int end = toPrint->getStatus();
+    std::cout << "--------------------------------------------------\n"; // 50 dashes
+    for(unsigned i = 0; i < end; i++) {
+        std::cout << "Inventory Slot #" << (i + 1) << std::endl;
+        this->printItem(toPrint->findSlot(i));
+        std::cout << "--------------------------------------------------\n"; // 50 dashes
+    }
+    std::cout << end << " Inventory slots taken\n";
+    std::cout << (16 - end) << " Slots remain\n";
+}

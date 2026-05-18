@@ -1,5 +1,5 @@
 #include "gtest/gtest.h"
-#include "../header/itemList.h"
+#include "../header/inventory.h"
 #include "../header/itemPrinter.h"
 
 TEST(itemTests, falseItem) {

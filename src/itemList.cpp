@@ -1,6 +1,24 @@
 #include "../header/itemList.h"
 
+itemList::itemList(int size) {
+    this->numItems = size;
+    this->itemArray = new item*[numItems];
+}
+
 itemList::itemList() {
+    this->numItems = GAME_ITEMS;
+    this->itemArray = new item*[numItems];
+    if(numItems == GAME_ITEMS) this->fillList();
+}
+
+itemList::~itemList() {
+    for(unsigned i = 0; i < numItems; i++) {
+        delete itemArray[i]; // Delete each item in itemArray
+    }
+    delete[] itemArray; // Delete the array itself
+}
+
+void itemList::fillList() {
     for(unsigned i = 0; i < numItems; i++) {
         if(i < 1) {
             itemArray[i] = new item(i);
@@ -12,13 +30,6 @@ itemList::itemList() {
             itemArray[i] = new consumable(i);
         }
     }
-}
-
-itemList::~itemList() {
-    for(unsigned i = 0; i < numItems; i++) {
-        delete itemArray[i]; // Delete each item in itemArray
-    }
-    delete[] itemArray; // Delete the array itself
 }
 
 item* itemList::findItem(int itemID) {
