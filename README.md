@@ -196,10 +196,6 @@ The children classes of the Area abstract class are currently empty as there is 
 
  
 ## Phase III
- > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
- > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
- >   * A new class diagram incorporating your changes after considering the SOLID principles.
-
 In our project, we plan to apply three of the SOLID priciples: Single Responsibility, Liskov's Substitution, and Interface Segregation.
 
 In the single responsibility principle, we're going to make sure that each of our classes follows one responsibility. For example, we will implement a class for printing items and inventories to the screen, rather than implementing this within the items classes. This creates a separation of tasks between each class, making it so that each has it's own responsibility. This will help us write better code because each class will be more concise, as they have simpler tasks.
