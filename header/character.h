@@ -1,3 +1,5 @@
+// Character is a base class where when a character is made
+// the parameters you take in are the type of character : player or npc or enemy
 #ifndef CHARACTER_H
 #define CHARACTER_H
 #include <string>;
@@ -6,9 +8,10 @@ using namespace std;
 class Character {
     public:
         Character();
-        Character(string type, int level);
         void modifyHealth(int);
         int getHealth();
+        void setMaxHealth(int);
+        int getMaxHealth();
         void increaseLevel();
         int getLevel();
         void modifyXP(int);
@@ -18,7 +21,8 @@ class Character {
 
     private:
         string type;
-        int health;
+        int currentHealth;
+        int maxHealth;
         int level;
         int currentXP;
         int requiredXP;

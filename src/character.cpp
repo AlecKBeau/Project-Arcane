@@ -3,23 +3,26 @@
 using namespace std;
 
 Character::Character(){
-    health = 1;
+    currentHealth = 1;
     level = 1;
     currentXP = 0;
     requiredXP = 10;
 }
 
-Character::Character(string cType, int cLevel){
-    type = cType;
-    level = cLevel;
-}
-
 void Character::modifyHealth(int value){
-    this->health += value;
+    this->currentHealth += value;
 }
 
 int Character::getHealth(){
-    return health;
+    return currentHealth;
+}
+
+void Character::setMaxHealth(int value) {
+    this->maxHealth = value;
+}
+
+int Character::getMaxHealth () {
+    return maxHealth;
 }
 
 void Character::increaseLevel() {
