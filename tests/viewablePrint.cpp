@@ -21,6 +21,8 @@ int main() {
     std::cout << "\nCreating player inventory\n...\n";
     inventory playerInventory;
     inventory* invPtr = &playerInventory;
+    inventory shopInventory;
+    inventory* shopPtr = &shopInventory;
     invPtr->addItem(0);
     invPtr->addItem(5);
     invPtr->addItem(12);
@@ -28,16 +30,28 @@ int main() {
     invPtr->addItem(16);
     invPtr->addItem(16);
     invPtr->addGold(1200); // Arbitrary number greater than 999 to test limit
+    shopPtr->addItem(7);
+    shopPtr->addItem(15);
     std::cout << "Created!\n\n";
     generalPrinter.printInventory(invPtr, 'P');
-    invPtr->removeItem(3);
-    invPtr->removeGold(199);
+    generalPrinter.printInventory(shopPtr, 'S');
+    generalPrinter.printBuy(testList.findItem(7));
+    invPtr->buyItem(7);
+    shopPtr->removeItem(0);
     dynamic_cast<weapon*>(invPtr->findItem(1))->enhance();
+    generalPrinter.printEnhance(invPtr->findItem(1));
     generalPrinter.printInventory(invPtr, 'P');
-    invPtr->removeItem(3);
-    invPtr->removeGold(364);
+    generalPrinter.printInventory(shopPtr, 'S');
+    generalPrinter.printSell(invPtr->findSlot(3));
+    invPtr->sellItem(3);
+    generalPrinter.printSell(invPtr->findSlot(3));
+    invPtr->sellItem(3);
+    shopPtr->addItem(16);
+    shopPtr->addItem(16);
     dynamic_cast<weapon*>(invPtr->findItem(1))->enhance();
+    generalPrinter.printEnhance(invPtr->findItem(1));
     generalPrinter.printInventory(invPtr, 'P');
+    generalPrinter.printInventory(shopPtr, 'S');
     std::cout << GREEN << "\nTest complete; Terminating\n" << RESET;
     return 0;
 }

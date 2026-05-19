@@ -53,3 +53,14 @@ void inventory::removeGold(int amount) {
 int inventory::getGold() {
     return this->gold;
 }
+
+void inventory::sellItem(int slot) {
+    item* sell = this->findSlot(slot);
+    this->addGold(sell->getValue());
+    this->removeItem(slot);
+}
+
+void inventory::buyItem(int itemID) {
+    this->addItem(itemID);
+    this->removeGold(this->findSlot(this->getStatus() - 1)->getValue());
+}
