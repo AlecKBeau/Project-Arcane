@@ -20,4 +20,4 @@ jobs:
 
     # Runs Character Tests
     - name: run character tests 
-      run : ./bin/runCharacterTests
+      run: ./bin/runCharacterTests
