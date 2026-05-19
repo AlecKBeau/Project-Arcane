@@ -6,6 +6,7 @@ Wizard::Wizard() : Player("Wizard") {
     this->setMaxHealth(8);
     this->modifyHealth(getMaxHealth());
     this->modifyReqXP(50);
+    this->setAbility();
 }
 
 void Wizard::setAbility() {

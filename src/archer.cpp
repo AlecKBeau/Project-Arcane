@@ -6,6 +6,7 @@ Archer::Archer() : Player("Archer") {
     this->setMaxHealth(12);
     this->modifyHealth(getMaxHealth());
     this->modifyReqXP(50);
+    this->setAbility();
 }
 
 void Archer::setAbility() {
