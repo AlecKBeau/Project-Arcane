@@ -14,6 +14,9 @@ class itemPrinter {
         void printArmor(armor* toPrint);
         void printConsumable(consumable* toPrint);
         void printInventory(inventory* toPrint, char person);
+        void printSell(item* toPrint);
+        void printBuy(item* toPrint);
+        void printEnhance(item* toPrint);
 };
 
 #endif // ITEMPRINTER_H

@@ -90,3 +90,23 @@ int weapon::getHigh() {
 std::string weapon::getType() {
     return this->type;
 }
+
+int weapon::getLev() {
+    return this->level;
+}
+
+void weapon::enhance() {
+    if(this->type == "Sword" || this->type == "Staff") {
+        this->low_range += 1;
+        this->high_range += 2;
+        this->level++;
+    } else if(this->type == "Bow") {
+        this->low_range += 1;
+        this->high_range += 3;
+        this->level++;
+    } else { // A fifth type is physically impossible with current implementation
+        this->low_range += 2;
+        this->high_range += 3;
+        this->level++;
+    }
+}

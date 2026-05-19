@@ -6,11 +6,15 @@
 #define BOLD   "\033[1m"
 #define UNDER  "\033[4m"
 #define RED    "\033[31m"
+#define GREEN  "\033[32m"
 #define YELLOW "\033[33m"
 #define PURPLE "\033[35m"
 
 void itemPrinter::printItem(item* toPrint) {
-    std::cout << BOLD << UNDER << toPrint->getName() << RESET << ':' << "\n\n";
+    std::cout << BOLD << UNDER << toPrint->getName();
+    if(weapon* weaponPtr = dynamic_cast<weapon*>(toPrint)) std::cout << " Tier " << weaponPtr->getLev();
+    if(armor* armorPtr = dynamic_cast<armor*>(toPrint)) std::cout << " Tier " << armorPtr->getLev();
+    std::cout << RESET << ':' << "\n\n";
     std::cout << toPrint->getDesc() << '.' << "\n\n";
     std::cout << "This item is ";
     if (!toPrint->getUsability()) std::cout << RED << "not " << RESET;
@@ -40,6 +44,7 @@ void itemPrinter::printConsumable(consumable* toPrint) {
 void itemPrinter::printInventory(inventory* toPrint, char person) { // P = player, S = shopkeeper
     int end = toPrint->getStatus();
     if(person == 'P') std::cout << BOLD << "Your Inventory" << RESET << std::endl;
+    else if(person == 'S') std::cout << BOLD << "Shopkeeper Inventory" << RESET << std::endl;
     std::cout << "--------------------------------------------------\n"; // 50 dashes
     for(unsigned i = 0; i < end; i++) {
         if(person == 'P') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
@@ -49,6 +54,21 @@ void itemPrinter::printInventory(inventory* toPrint, char person) { // P = playe
     if(person == 'P') {
         std::cout << "Gold: " << YELLOW << toPrint->getGold() << RESET << std::endl;
         std::cout << end << " Inventory slots taken\n";
-        std::cout << (16 - end) << " Slots remain\n";
-    }
+        std::cout << (16 - end) << " Slots remain\n\n";
+    } else std::cout << std::endl;
+}
+
+void itemPrinter::printSell(item* toPrint) {
+    std::cout << "Selling " << GREEN << toPrint->getName() << RESET << " for " << YELLOW << toPrint->getValue() << RESET << " gold.\n\n";
+}
+
+void itemPrinter::printBuy(item* toPrint) {
+    std::cout << "Buying " << GREEN << toPrint->getName() << RESET << " for " << YELLOW << toPrint->getValue() << RESET << " gold.\n\n";
+}
+
+void itemPrinter::printEnhance(item* toPrint) {
+    std::cout << "Enhanced " << GREEN << toPrint->getName() << RESET << " to level " << PURPLE;
+    if(weapon* weaponPtr = dynamic_cast<weapon*>(toPrint)) std::cout << weaponPtr->getLev();
+    else if(armor* armorPtr = dynamic_cast<armor*>(toPrint)) std::cout << armorPtr->getLev();
+    std::cout << RESET << ".\n\n";
 }
