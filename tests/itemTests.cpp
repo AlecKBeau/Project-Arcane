@@ -1,0 +1,64 @@
+#include "gtest/gtest.h"
+#include "../header/inventory.h"
+#include "../header/itemPrinter.h"
+
+TEST(itemTests, falseItem) {
+    EXPECT_ANY_THROW(item noItem(999));
+}
+
+TEST(itemListTests, description) {
+    itemList firstTest;
+    item* itemZero = firstTest.findItem(0);
+    EXPECT_EQ(itemZero->getDesc(), "\"The forest is getting dangerous. We need help\"");
+}
+
+TEST(itemListTests, name) {
+    itemList secondTest;
+    item* itemZero = secondTest.findItem(0);
+    EXPECT_EQ(itemZero->getName(), "Old Letter");
+}
+
+TEST(itemListTests, usability) {
+    itemList thirdTest;
+    item* itemZero = thirdTest.findItem(0);
+    EXPECT_EQ(itemZero->getUsability(), 0);
+}
+
+TEST(itemListTests, equipability) {
+    itemList fourthTest;
+    item* itemZero = fourthTest.findItem(0);
+    EXPECT_EQ(itemZero->getEquipability(), 0);
+}
+
+TEST(itemListTests, falseItem) {
+    itemList fifthTest;
+    EXPECT_EQ(fifthTest.findItem(999), nullptr);
+}
+
+TEST(itemListTests, weapon) {
+    itemList sixthTest;
+    item* itemOne = sixthTest.findItem(1);
+    EXPECT_EQ(itemOne->getName(), "Rusty Shortsword");
+}
+
+TEST(itemListTests, armor) {
+    itemList seventhTest;
+    item* itemTwo = seventhTest.findItem(9);
+    EXPECT_EQ(itemTwo->getEquipability(), 1);
+}
+
+TEST(itemListTests, consumable) {
+    itemList eighthTest;
+    consumable* itemThree = dynamic_cast<consumable*>(eighthTest.findItem(15));
+    EXPECT_EQ(itemThree->getAction(), "Heals");
+}
+
+TEST(printTests, printItem) {
+    itemList printTest;
+    item* itemZero = printTest.findItem(0);;
+    itemPrinter printer;
+    testing::internal::CaptureStdout();
+    printer.printItem(itemZero);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "\033[1m\033[4mOld Letter\033[0m:\n\n\"The forest is getting dangerous. We need help\".\n\nThis item is \033[31mnot \033[0musable.\n\nThis item is \033[31mnot \033[0mequipable.\n\nValue: \033[33m0\033[0m\n");
+}

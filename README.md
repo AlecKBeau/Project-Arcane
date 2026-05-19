@@ -16,7 +16,7 @@
 ## User Interface Specification
 
 ### Navigation Diagram
-![](navigation.png)
+![](images/navigation.png)
 
 ### Screen Layouts
 Main Menu Output: 
@@ -129,7 +129,7 @@ Item Inspect Menu Input:
 
 
 ## Class Diagram
-![](class_diagram.png)
+![](images/class_diagram.png)
 Character Abstract Class:
 	Attributes include:
 Character name return type string
