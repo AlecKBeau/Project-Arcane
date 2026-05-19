@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, abeau010/items ]
+    branches: [ master, abeau010/items, jcomb008/characters ]
   pull_request:
     branches: [ master ]
 
@@ -17,3 +17,7 @@ jobs:
     steps: 
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v2
+
+    # Runs Character Tests
+    - name: run character tests 
+      run : ./bin/runCharacterTests
