@@ -17,3 +17,11 @@ jobs:
     steps: 
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v2
+
+    # Runs the item tests
+    - name: Run item tests
+      run: ./bin/runItemTests
+
+    # Runs the view test
+    - name: Run view test
+      run: ./bin/runViewTest
