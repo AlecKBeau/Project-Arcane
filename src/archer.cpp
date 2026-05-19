@@ -2,20 +2,21 @@
 #include "../header/player.h"
 using namespace std;
 
-Archer::Archer () : Player("Archer") {
-    setMaxHealth(12);
-    modifyHealth(getMaxHealth());
-    modifyReqXP(50);
+Archer::Archer() : Player("Archer") {
+    this->setMaxHealth(12);
+    this->modifyHealth(getMaxHealth());
+    this->modifyReqXP(50);
 }
 
 void Archer::setAbility() {
-    ability = "Multi Arrow Attack!";
+    this->ability = "Multi Arrow Attack!";
 }
 
 string Archer::getAbility() {
-    return ability;
+    return this->ability;
 }
 
 int Archer::getAbilityDamage() {
     // weapon damage needed from Items class
+    return 0;
 }

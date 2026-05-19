@@ -3,19 +3,19 @@
 using namespace std;
 
 Thief::Thief() : Player("Thief") {
-    setMaxHealth(10);
-    modifyHealth(getMaxHealth());
-    modifyReqXP(50);
+    this->setMaxHealth(10);
+    this->modifyHealth(getMaxHealth());
+    this->modifyReqXP(50);
 }
 
 void Thief::setAbility() {
-    ability = "Stealth!";
+    this->ability = "Stealth!";
 }
 
 string Thief::getAbility() {
-    return ability;
+    return this->ability;
 }
 
 int Thief::getAbilityChance() {
-    return abilityChance;
+    return this->abilityChance;
 }

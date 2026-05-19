@@ -3,20 +3,21 @@
 using namespace std;
 
 Warrior::Warrior () : Player("Warrior") {
-    setMaxHealth(16);
-    modifyHealth(getMaxHealth());
-    modifyReqXP(50);
+    this->setMaxHealth(16);
+    this->modifyHealth(getMaxHealth());
+    this->modifyReqXP(50);
 }
 
 void Warrior::setAbility() {
-    ability = "Smite!";
+    this->ability = "Smite!";
 }
 
 string Warrior::getAbility() {
-    return ability;
+    return this->ability;
 }
 
 int Warrior::getAbilityDamage() {
     // weapon damage needed from Items class
     // 2x the weapon damage for their ability
+    return 0;
 }

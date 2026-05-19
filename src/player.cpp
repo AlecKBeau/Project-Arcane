@@ -6,9 +6,9 @@ Player::Player(string playerType) {
 }
 
 string Player::getName() {
-    return name;
+    return this->name;
 }
 
 int Player::getCurrentGold() {
-    return currentGold;
+    return this->currentGold;
 }

@@ -3,10 +3,10 @@
 using namespace std;
 
 Character::Character(){
-    currentHealth = 1;
-    level = 1;
-    currentXP = 0;
-    requiredXP = 10;
+    this->currentHealth = 1;
+    this->level = 1;
+    this->currentXP = 0;
+    this->requiredXP = 10;
 }
 
 void Character::modifyHealth(int value){
@@ -14,7 +14,7 @@ void Character::modifyHealth(int value){
 }
 
 int Character::getHealth(){
-    return currentHealth;
+    return this->currentHealth;
 }
 
 void Character::setMaxHealth(int value) {
@@ -22,7 +22,7 @@ void Character::setMaxHealth(int value) {
 }
 
 int Character::getMaxHealth () {
-    return maxHealth;
+    return this->maxHealth;
 }
 
 void Character::increaseLevel() {
@@ -30,23 +30,23 @@ void Character::increaseLevel() {
 }
 
 int Character::getLevel() {
-    return level;
+    return this->level;
 }
 
 void Character::modifyXP (int value) {
-    currentXP += value;
+    this->currentXP += value;
 }
 
 int Character::getXP() {
-    return currentXP;
+    return this->currentXP;
 }
 
 void Character::modifyReqXP (int value) {
-    requiredXP += value;
+    this->requiredXP = value;
 }
 
 int Character::getReqXP() {
-    return requiredXP;
+    return this->requiredXP;
 }
 
 

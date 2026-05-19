@@ -2,7 +2,7 @@
 // the parameters you take in are the type of character : player or npc or enemy
 #ifndef CHARACTER_H
 #define CHARACTER_H
-#include <string>;
+#include <string>
 using namespace std;
 
 class Character {

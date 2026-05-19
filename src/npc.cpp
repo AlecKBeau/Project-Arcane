@@ -6,9 +6,9 @@ NPC::NPC(string npcType) {
 }
 
 string NPC::getName() {
-    return name;
+    return this->name;
 }
 
 string NPC::getPurpose() {
-    return purpose;
+    return this->purpose;
 }

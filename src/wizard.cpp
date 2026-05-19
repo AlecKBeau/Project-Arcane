@@ -3,20 +3,21 @@
 using namespace std;
 
 Wizard::Wizard() : Player("Wizard") {
-    setMaxHealth(8);
-    modifyHealth(getMaxHealth());
-    modifyReqXP(50);
+    this->setMaxHealth(8);
+    this->modifyHealth(getMaxHealth());
+    this->modifyReqXP(50);
 }
 
 void Wizard::setAbility() {
-    ability = "Spell Book!";
+    this->ability = "Spell Book!";
 }
 
 string Wizard::getAbility() {
-    return ability;
+    return this->ability;
 }
 
 int Wizard::getAbilityDamage() {
     // weapons needed for ability damage
     // ability damage = weapon damage + spell damage
+    return 0;
 }

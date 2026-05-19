@@ -6,9 +6,9 @@ Enemy::Enemy(string playerType) {
 }
 
 string Enemy::getName() {
-    return name;
+    return this->name;
 }
 
 int Enemy::getAttackDamage() {
-    return attackDamage;
+    return this->attackDamage;
 }
