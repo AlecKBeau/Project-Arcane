@@ -199,6 +199,7 @@ The children classes of the Area abstract class are currently empty as there is 
  > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
  > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
  >   * A new class diagram incorporating your changes after considering the SOLID principles.
+![](phase3_class_diagram.png)
 
 In our project, we plan to apply three of the SOLID priciples: Single Responsibility, Liskov's Substitution, and Interface Segregation.
 
