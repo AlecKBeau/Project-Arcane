@@ -10,7 +10,10 @@
 #define PURPLE "\033[35m"
 
 void itemPrinter::printItem(item* toPrint) {
-    std::cout << BOLD << UNDER << toPrint->getName() << RESET << ':' << "\n\n";
+    std::cout << BOLD << UNDER << toPrint->getName();
+    if(weapon* weaponPtr = dynamic_cast<weapon*>(toPrint)) std::cout << " Tier " << weaponPtr->getLev();
+    if(armor* armorPtr = dynamic_cast<armor*>(toPrint)) std::cout << " Tier " << armorPtr->getLev();
+    std::cout << RESET << ':' << "\n\n";
     std::cout << toPrint->getDesc() << '.' << "\n\n";
     std::cout << "This item is ";
     if (!toPrint->getUsability()) std::cout << RED << "not " << RESET;

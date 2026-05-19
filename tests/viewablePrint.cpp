@@ -32,9 +32,11 @@ int main() {
     generalPrinter.printInventory(invPtr, 'P');
     invPtr->removeItem(3);
     invPtr->removeGold(199);
+    dynamic_cast<weapon*>(invPtr->findItem(1))->enhance();
     generalPrinter.printInventory(invPtr, 'P');
     invPtr->removeItem(3);
     invPtr->removeGold(364);
+    dynamic_cast<weapon*>(invPtr->findItem(1))->enhance();
     generalPrinter.printInventory(invPtr, 'P');
     std::cout << GREEN << "\nTest complete; Terminating\n" << RESET;
     return 0;

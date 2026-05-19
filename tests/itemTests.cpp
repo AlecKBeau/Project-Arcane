@@ -6,6 +6,21 @@ TEST(itemTests, falseItem) {
     EXPECT_ANY_THROW(item noItem(999));
 }
 
+TEST(itemTests, enhanceWeapon) {
+    itemList gameList;
+    weapon* testWeapon = dynamic_cast<weapon*>(gameList.findItem(1));
+    testWeapon->enhance();
+    EXPECT_EQ(testWeapon->getLev(), 1);
+}
+
+TEST(itemTests, enhanceArmor) {
+    itemList gameList;
+    armor* testArmor = dynamic_cast<armor*>(gameList.findItem(13));
+    testArmor->enhance();
+    testArmor->enhance();
+    EXPECT_EQ(testArmor->getLev(), 2);
+}
+
 TEST(itemListTests, description) {
     itemList firstTest;
     item* itemZero = firstTest.findItem(0);
