@@ -52,3 +52,12 @@ armor::armor(int itemID) {
 int armor::getDef() {
     return this->defense;
 }
+
+int armor::getLev() {
+    return this->level;
+}
+
+void armor::enhance() {
+    defense++;
+    level++;
+}
