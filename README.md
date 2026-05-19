@@ -16,7 +16,7 @@
 ## User Interface Specification
 
 ### Navigation Diagram
-![](navigation.png)
+![](images/navigation.png)
 
 ### Screen Layouts
 Main Menu Output: 
@@ -129,7 +129,7 @@ Item Inspect Menu Input:
 
 
 ## Class Diagram
-![](class_diagram.png)
+![](images/class_diagram.png)
 Character Abstract Class:
 	Attributes include:
 Character name return type string
@@ -195,27 +195,16 @@ changeEnmC changes the number of enemies available in the area, either increment
 The children classes of the Area abstract class are currently empty as there is no clear vision on what to do with them, but each area has its own level and the player will unlock them as he progresses and reaches the end. 
 
  
- > ## Phase III
- > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
- 
- > BEFORE the meeting you should do the following:
- > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
- > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
- >   * A new class diagram incorporating your changes after considering the SOLID principles.
- >   * For each update in your class diagram, you must explain in 3-4 sentences:
- >     * What SOLID principle(s) did you apply?
- >     * How did you apply it? i.e. describe the change.
- >     * How did this change help you write better code?
- > * Perform a new sprint plan like you did in Phase II.
- > * You should also make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
- 
-> During the meeting with your reader you will discuss: 
- > * How effective your last sprint was (each member should talk about what they did)
- > * Any tasks that did not get completed last sprint, and how you took them into consideration for this sprint
- > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
- > * What tasks you are planning for this next sprint.
+## Phase III
+![](images/phase3_class_diagram.png)
+In our project, we plan to apply three of the SOLID priciples: Single Responsibility, Liskov's Substitution, and Interface Segregation.
 
- 
+In the single responsibility principle, we're going to make sure that each of our classes follows one responsibility. For example, we will implement a class for printing items and inventories to the screen, rather than implementing this within the items classes. This creates a separation of tasks between each class, making it so that each has it's own responsibility. This will help us write better code because each class will be more concise, as they have simpler tasks.
+
+In Liskov's substituiton principle, it can be apllied towards any of the classes we made within our program: such as area class, character class, and item class. Applying this change helps us write better code because as we create base classes and inherited classes, we become more mindful of how we implement each inherited class. If we are able to create a subclass and realize that we can replace our base class with said subclass, any possible error we might encounter prior using this principle could be avoided. 
+
+The interface segregation priciple is applied to any of the base classes we created in our program as well. The change helps us write better code because as we implement classes we are conscious of how complex we are making them out to be. We don't want our subclasses to have function they don't need and with this principle, it helps prevent bad code.
+
  > ## Final deliverable
  > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
  > Before the demo, you should do the following:

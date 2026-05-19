@@ -16,7 +16,32 @@ ADD_EXECUTABLE(runCharacterTests
     tests/characterTests.cpp
 )
 
+ADD_EXECUTABLE(runItemTests
+    src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
+    src/consumable.cpp
+    src/itemList.cpp
+    src/inventory.cpp
+    src/itemPrinter.cpp
+    tests/itemTests.cpp
+)
+
+ADD_EXECUTABLE(runViewTest
+    src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
+    src/consumable.cpp
+    src/itemList.cpp
+    src/inventory.cpp
+    src/itemPrinter.cpp
+    tests/viewablePrint.cpp
+)
+
+TARGET_COMPILE_OPTIONS(runItemTests PRIVATE -g)
 TARGET_COMPILE_OPTIONS(runCharacterTests PRIVATE -g)
 
+TARGET_LINK_LIBRARIES(runItemTests gtest_main)
 TARGET_LINK_LIBRARIES(runCharacterTests gtest_main)
+TARGET_COMPILE_DEFINITIONS(runItemTests PRIVATE gtest_disable_pthreads=ON)
 TARGET_COMPILE_DEFINITIONS(runCharacterTests PRIVATE gtest_disable_pthreads=ON)
