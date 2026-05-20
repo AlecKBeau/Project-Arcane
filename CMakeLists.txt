@@ -26,6 +26,12 @@ ADD_EXECUTABLE(runViewTest
     tests/viewablePrint.cpp
 )
 
+ADD_EXECUTABLE(runMenuTests
+    src/menu.cpp
+    src/mainMenu.cpp
+    tests/menuTests.cpp
+)
+
 TARGET_COMPILE_OPTIONS(runItemTests PRIVATE -g)
 
 TARGET_LINK_LIBRARIES(runItemTests gtest_main)

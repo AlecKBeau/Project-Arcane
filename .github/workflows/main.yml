@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, abeau010/items ]
+    branches: [ master, abeau010/gameEnginePrototype ]
   pull_request:
     branches: [ master ]
 
@@ -18,6 +18,12 @@ jobs:
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v2
 
+    # cmake. and make
+    - name: Create executables
+      run: |
+        cmake -B build
+        cmake --build build
+
     # Runs the item tests
     - name: Run item tests
       run: ./bin/runItemTests
@@ -25,3 +31,7 @@ jobs:
     # Runs the view test
     - name: Run view test
       run: ./bin/runViewTest
+
+    # Runs the menu test
+    - name: Run menu test
+      run: ./bin/runMenuTests
