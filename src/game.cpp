@@ -15,6 +15,7 @@ bool game::run() {
             } while(!main_menu.getValidity());
 
             if(this->userIn == '2') this->changeState("new");
+            else if(this->userIn == '3') this->changeState("options");
             else if(this->userIn == '4') this->changeState("quit");
             this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
         } else if(this->game_state == "new") {
@@ -24,6 +25,13 @@ bool game::run() {
             } while(!(new_game.getValidity() && this->userIn == '5'));
             this->changeState("main");
             this->bufferTimeMs(1500);
+        } else if(this->game_state == "options") {
+            options settings;
+            do {
+                this->userIn = settings.getInput();
+            } while(this->userIn != 27);
+            this->changeState("main");
+            this->bufferTimeMs(1000);
         }
         return 1;
     }

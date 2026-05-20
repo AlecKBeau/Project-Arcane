@@ -3,6 +3,7 @@
 
 #include "mainMenu.h"
 #include "newFile.h"
+#include "options.h"
 
 class game {
     private:

@@ -32,6 +32,7 @@ ADD_EXECUTABLE(runMenuTests
     src/menu.cpp
     src/mainMenu.cpp
     src/newFile.cpp
+    src/options.cpp
     src/game.cpp
     tests/menuTests.cpp
 )

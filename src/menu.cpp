@@ -10,7 +10,8 @@ char menu::getInput() {
     this->input = getchar();
     system("stty cooked"); // Go back to normal
     std::cout << "\b \b"; // Remove the input from screen -> this will get replaced by something else after
-    this->processCommand(this->input);
+    if(this->input == 'r' || this->input == 'R') this->resetScreen(); // If R is pressed ever, it resets the screen
+    else this->processCommand(this->input);
     return this->input;
 }
 
