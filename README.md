@@ -195,9 +195,7 @@ changeEnmC changes the number of enemies available in the area, either increment
 The children classes of the Area abstract class are currently empty as there is no clear vision on what to do with them, but each area has its own level and the player will unlock them as he progresses and reaches the end. 
 
  
- > ## Phase III
- > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
- 
+## Phase III
  > BEFORE the meeting you should do the following:
  > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
  > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
@@ -206,6 +204,12 @@ The children classes of the Area abstract class are currently empty as there is 
  >     * What SOLID principle(s) did you apply?
  >     * How did you apply it? i.e. describe the change.
  >     * How did this change help you write better code?
+In our project, we plan to apply three of the SOLID priciples: Single Responsibility, Liskov's Substitution, and Interface Segregation. In the single responsibility principle,
+
+In Liskov's substituiton principle, it can be apllied towards any of the classes we made within our program: such as area class, character class, and item class. Applying this change helps us write better code because as we create base classes and inherited classes, we become more mindful of how we implement each inherited class. If we are able to create a subclass and realize that we can replace our base class with said subclass, any possible error we might encounter prior using this principle could be avoided. 
+
+The interface segregation priciple is applied to any of the base classes we created in our program as well. The change helps us write better code because as we implement classes we are conscious of how complex we are making them out to be. We don't want our subclasses to have function they don't need and with this principle, it helps prevent bad code. 
+
  > * Perform a new sprint plan like you did in Phase II.
  > * You should also make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
  
