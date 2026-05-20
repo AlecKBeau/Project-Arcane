@@ -4,6 +4,8 @@
 #include "menu.h"
 
 class newFile : public menu {
+    private:
+        char prevIn = 0;
     public:
         newFile();
 

@@ -18,7 +18,7 @@ int main() {
             newFile new_game;
             do {
                 userIn = new_game.getInput();
-            } while(userIn != '5');
+            } while(!(new_game.getValidity() && userIn == '5'));
             game_state = "main";
             std::this_thread::sleep_for(std::chrono::seconds(1));
         } else if(game_state == "quit") {
