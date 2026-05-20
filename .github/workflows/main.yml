@@ -28,12 +28,12 @@ jobs:
 
     # Runs the item tests
     - name: Run item tests
-      run: ./bin/runItemTests
+      run: ./build/runItemTests
 
     # Runs the view test
     - name: Run view test
-      run: ./bin/runViewTest
+      run: ./build/runViewTest
 
-    # Runs the menu test
+    # Runs the menu test with a fake terminal
     - name: Run menu test
-      run: echo "Q" | ./bin/runMenuTests
+      run: echo "Q" | script -q -c "./build/runMenuTests" /dev/null
