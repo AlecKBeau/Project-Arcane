@@ -23,17 +23,17 @@ jobs:
     # cmake. and make
     - name: Create executables
       run: |
-        cmake -B build -S .
-        cmake --build build
+        cmake .
+        make
 
     # Runs the item tests
     - name: Run item tests
-      run: ./build/runItemTests
+      run: ./bin/runItemTests
 
     # Runs the view test
     - name: Run view test
-      run: ./build/runViewTest
+      run: ./bin/runViewTest
 
     # Runs the menu test with a fake terminal
     - name: Run menu test
-      run: echo "Q" | script -q -c "./build/runMenuTests" /dev/null
+      run: echo "Q" | script -q -c "./bin/runMenuTests" /dev/null
