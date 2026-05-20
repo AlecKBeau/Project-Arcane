@@ -12,7 +12,7 @@ class Character {
         int getHealth();
         void setMaxHealth(int);
         int getMaxHealth();
-        void increaseLevel();
+        void setLevel(int);
         int getLevel();
         void modifyXP(int);
         int getXP();

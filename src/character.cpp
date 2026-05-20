@@ -25,8 +25,8 @@ int Character::getMaxHealth () {
     return this->maxHealth;
 }
 
-void Character::increaseLevel() {
-    this->level++;
+void Character::setLevel(int value) {
+    this->level = value;
 }
 
 int Character::getLevel() {

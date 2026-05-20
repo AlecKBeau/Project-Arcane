@@ -1,0 +1,12 @@
+#include "../header/shopkeeper.h"
+#include "../header/npc.h"
+using namespace std;
+
+Shopkeeper::Shopkeeper() : NPC("Shopkeeper") {
+    this->setLevel(1);
+    this->purpose = "Sells or trades tools!";
+}
+
+string Shopkeeper::getPurpose() {
+    return purpose;
+}

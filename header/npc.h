@@ -12,7 +12,7 @@ class NPC : public Character {
         virtual string getPurpose() = 0;
         string getName();
 
-    private:
+    protected:
         string name;
         string purpose;
 
