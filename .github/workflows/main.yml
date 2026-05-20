@@ -37,3 +37,4 @@ jobs:
     # Runs the menu test with a fake terminal
     - name: Run menu test
       run: echo "Q" | script -q -c "./bin/runMenuTests" /dev/null
+      # echo "Q" types Q into the terminal. -q and /dev/null prevent extra wording and files when it runs
