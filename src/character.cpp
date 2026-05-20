@@ -1,0 +1,52 @@
+#include "../header/character.h"
+
+using namespace std;
+
+Character::Character(){
+    this->currentHealth = 1;
+    this->level = 1;
+    this->currentXP = 0;
+    this->requiredXP = 10;
+}
+
+void Character::modifyHealth(int value){
+    this->currentHealth += value;
+}
+
+int Character::getHealth(){
+    return this->currentHealth;
+}
+
+void Character::setMaxHealth(int value) {
+    this->maxHealth = value;
+}
+
+int Character::getMaxHealth () {
+    return this->maxHealth;
+}
+
+void Character::increaseLevel() {
+    this->level++;
+}
+
+int Character::getLevel() {
+    return this->level;
+}
+
+void Character::modifyXP (int value) {
+    this->currentXP += value;
+}
+
+int Character::getXP() {
+    return this->currentXP;
+}
+
+void Character::modifyReqXP (int value) {
+    this->requiredXP = value;
+}
+
+int Character::getReqXP() {
+    return this->requiredXP;
+}
+
+

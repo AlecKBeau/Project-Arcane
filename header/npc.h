@@ -1,0 +1,21 @@
+// class for general npc characters like shopkeeper, witches, blacksmiths, strangers, companions.
+#ifndef NPC_H
+#define NPC_H
+#include "character.h"
+#include <string>
+using namespace std;
+
+
+class NPC : public Character {
+    public:
+        NPC(string name);
+        virtual string getPurpose() = 0;
+        string getName();
+
+    private:
+        string name;
+        string purpose;
+
+};
+
+#endif //NPC_H
