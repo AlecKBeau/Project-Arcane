@@ -31,6 +31,7 @@ ADD_EXECUTABLE(runViewTest
 ADD_EXECUTABLE(runMenuTests
     src/menu.cpp
     src/mainMenu.cpp
+    src/newFile.cpp
     tests/menuTests.cpp
 )
 

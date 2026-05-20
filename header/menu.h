@@ -2,11 +2,26 @@
 #define MENU_H
 
 #include <iostream>
+#include <sys/ioctl.h> // Used for terminal width
+#include <unistd.h> // Also used for terminal width
+#include <iomanip> // Need to set width
+#include <thread> // Needed to pause time
+#include <chrono> // Needed for time
+
+#define RESET   "\033[0m"
+#define CLEAR   "\033[2J"
+#define CLRSCRL "\033[3J"
+#define ERASE   "\033[K"
+#define HOME    "\033[H"
+#define BLUE    "\033[34m"
+#define GREEN   "\033[32m"
+#define RED     "\033[31m"
 
 class menu {
     protected:
         char input;
         bool valid;
+        struct winsize w;
     public:
         menu();
 
@@ -14,6 +29,7 @@ class menu {
         virtual void processCommand(char) = 0; // Will modify the screen depending on input
         char getInput(); // Will get the user input
         bool getValidity(); // Will return the valid bool
+        void resetScreen(); // Finds terminal size and resizes
 };
 
 #endif // MENU_H

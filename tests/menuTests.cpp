@@ -1,6 +1,5 @@
 #include "../header/mainMenu.h"
-#include <thread> // Needed to pause time
-#include <chrono> // Needed for time
+#include "../header/newFile.h"
 
 int main() {
     mainMenu main_menu;
@@ -9,5 +8,8 @@ int main() {
         userIn = main_menu.getInput();
     } while(!main_menu.getValidity());
     std::this_thread::sleep_for(std::chrono::seconds(1)); // Keep output for 1 second before changing screen
+    if(userIn == '2') {
+        newFile new_game;
+    }
     return 0;
 }

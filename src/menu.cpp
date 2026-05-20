@@ -20,3 +20,8 @@ bool menu::getValidity() {
     this->valid = 0; // Remove validity, as the input has been used now
     return copy; // Return the old value
 }
+
+void menu::resetScreen() {
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &w); // Get terminal size
+    this->outputMenu();
+}
