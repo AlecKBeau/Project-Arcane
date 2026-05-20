@@ -19,6 +19,13 @@ void inventory::addItem(int itemID) {
     }
 }
 
+void inventory::addItem(item* newItem) {
+    if (nextSlot < 16) {
+        itemArray[nextSlot] = newItem;
+        this->nextSlot++;
+    }
+}
+
 void inventory::removeItem(int slot) {
     if(slot < nextSlot) {
         delete itemArray[slot];

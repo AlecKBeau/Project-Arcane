@@ -5,6 +5,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 #include "character.h"
+#include "inventory.h"
 #include <string>
 using namespace std;
 
@@ -16,12 +17,18 @@ class Player : public Character {
         virtual void setAbility() = 0;          // responsible for implementing the ability functions
         string getName();
         int getCurrentGold();
-
+        inventory* getInventory();
+        weapon* getWeapon();
+        void setWeapon(int slot);
+        armor* getArmor();
+        void setArmor(int slot);
 
     private:
         string name;
         string ability;
-        int currentGold;
+        inventory* myInventory;
+        weapon* myWeapon;
+        armor* myArmor;
 
 };
 

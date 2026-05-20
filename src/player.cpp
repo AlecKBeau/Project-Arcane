@@ -10,5 +10,31 @@ string Player::getName() {
 }
 
 int Player::getCurrentGold() {
-    return this->currentGold;
+    return this->myInventory->getGold();
+}
+
+inventory* Player::getInventory() {
+    return this->myInventory;
+}
+
+weapon* Player::getWeapon() {
+    return this->myWeapon;
+}
+
+void Player::setWeapon(int slot) {
+    weapon* oldWeapon = this->myWeapon;
+    this->myWeapon = dynamic_cast<weapon*>(this->myInventory->findSlot(slot));
+    this->myInventory->removeItem(slot);
+    this->myInventory->addItem(oldWeapon);
+}
+
+armor* Player::getArmor() {
+    return this->myArmor;
+}
+
+void Player::setArmor(int slot) {
+    armor* oldArmor = this->myArmor;
+    this->myArmor = dynamic_cast<armor*>(this->myInventory->findSlot(slot));
+    this->myInventory->removeItem(slot);
+    this->myInventory->addItem(oldArmor);
 }

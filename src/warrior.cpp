@@ -18,7 +18,5 @@ string Warrior::getAbility() {
 }
 
 int Warrior::getAbilityDamage() {
-    // weapon damage needed from Items class
-    // 2x the weapon damage for their ability
-    return 0;
+    return 2*(this->getWeapon()->getHigh());
 }

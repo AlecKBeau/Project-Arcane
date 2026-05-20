@@ -18,6 +18,5 @@ string Archer::getAbility() {
 }
 
 int Archer::getAbilityDamage() {
-    // weapon damage needed from Items class
-    return 0;
+    return this->getWeapon()->getHigh();
 }

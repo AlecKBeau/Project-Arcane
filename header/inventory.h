@@ -13,6 +13,7 @@ class inventory : public itemList {
         inventory();
 
         void addItem(int itemID);
+        void addItem(item* newItem);
         void removeItem(int slot);
         int getStatus();
         item* findSlot(int slot);
