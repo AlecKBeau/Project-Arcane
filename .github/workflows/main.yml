@@ -24,7 +24,7 @@ jobs:
     - name: Create executables
       run: |
         cmake -B build -S .
-        make --build build
+        cmake --build build
 
     # Runs the item tests
     - name: Run item tests
