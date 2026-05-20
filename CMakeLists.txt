@@ -13,6 +13,10 @@ ADD_EXECUTABLE(runCharacterTests
     src/wizard.cpp
     src/character.cpp
     src/player.cpp
+    src/shopkeeper.cpp
+    src/blacksmith.cpp
+    src/witch.cpp
+    src/commoner.cpp
     tests/characterTests.cpp
 )
 
