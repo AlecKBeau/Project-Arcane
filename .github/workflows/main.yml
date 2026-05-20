@@ -19,5 +19,13 @@ jobs:
     - uses: actions/checkout@v2
 
     # Runs Character Tests
-    - name: run character tests 
+    - name: Run character tests 
       run: ./bin/runCharacterTests
+      
+    # Runs the item tests
+    - name: Run item tests
+      run: ./bin/runItemTests
+
+    # Runs the view test
+    - name: Run view test
+      run: ./bin/runViewTest
