@@ -36,4 +36,4 @@ jobs:
 
     # Runs the menu test
     - name: Run menu test
-      run: echo -e 'Q' | ./bin/runMenuTests
+      run: echo "Q" | ./bin/runMenuTests
