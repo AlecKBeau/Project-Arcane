@@ -8,6 +8,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 9;
                     this->defense = 3; // Depends on max HP range
                     break;
         case 10 :   this->setName("Light Leather Tunic"); // Archer and Thief starter armor
@@ -15,6 +16,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 10;
                     this->defense = 2;
                     break;
         case 11 :   this->setName("Simple Robe"); // Wizard starter armor
@@ -22,6 +24,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 11;
                     this->defense = 1;
                     break;
         case 12 :   this->setName("Iron Platemail");
@@ -29,6 +32,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(35);
+                    this->ID = 12;
                     this->defense = 7;
                     break;
         case 13 :   this->setName("Padded Hide Armor");
@@ -36,6 +40,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(35);
+                    this->ID = 13;
                     this->defense = 5;
                     break;
         case 14 :   this->setName("Threaded Robe");
@@ -43,6 +48,7 @@ armor::armor(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(35);
+                    this->ID = 14;
                     this->defense = 3;
                     break;
         default : throw std::invalid_argument("Error: this item does not exist!"); break;

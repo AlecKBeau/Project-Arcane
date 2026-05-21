@@ -25,3 +25,7 @@ void menu::resetScreen() {
     ioctl(STDOUT_FILENO, TIOCGWINSZ, &w); // Get terminal size
     this->outputMenu();
 }
+
+void menu::softReset() {
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &w); // Get terminal size
+}

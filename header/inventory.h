@@ -13,6 +13,7 @@ class inventory : public itemList {
         inventory();
 
         void addItem(int itemID);
+        void addItem(item*);
         void removeItem(int slot);
         int getStatus();
         item* findSlot(int slot);
@@ -22,6 +23,25 @@ class inventory : public itemList {
 
         void sellItem(int slot);
         void buyItem(int itemID);
+
+        friend void to_json(nlohmann::json& j, inventory* inv) {
+            nlohmann::json jsonArray = nlohmann::json::array();
+            for(unsigned i = 0; i < inv->nextSlot; i++) {
+                jsonArray.push_back(inv->findSlot(i));
+            }
+            j = nlohmann::json{
+                {"gold", inv->getGold()},
+                {"slot", inv->getStatus()},
+                {"items", jsonArray}
+            };
+        }
+        friend void from_json(const nlohmann::json& j, inventory* inv) {
+            inv->addGold(j.value("gold", 0));
+            for(const auto& itemJson : j["items]"]) {
+                item* loaded = itemJson.get<item*>();
+                inv->addItem(loaded);
+            }
+        }
 };
 
 #endif // INVENTORY_H

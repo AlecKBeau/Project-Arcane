@@ -30,7 +30,8 @@ class menu {
         virtual void processCommand(char) = 0; // Will modify the screen depending on input
         char getInput(); // Will get the user input
         bool getValidity(); // Will return the valid bool
-        void resetScreen(); // Finds terminal size and resizes
+        void resetScreen(); // Finds terminal size and resizes, also reoutputs full menu
+        void softReset(); // Finds terminal size and resizes, without altering screen yet
 };
 
 #endif // MENU_H

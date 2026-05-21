@@ -1,10 +1,8 @@
 #include "../header/newFile.h"
 
 newFile::newFile() {
-    this->resetScreen();
-}
+    this->softReset();
 
-void newFile::outputMenu() {
     std::cout << CLEAR << CLRSCRL << HOME;
     std::cout << std::setw((w.ws_col - 19) / 2 + 19) << "Starting A New Game" << std::flush; // Outputs without waiting for \n
     for(unsigned i = 0; i < 3; i++) {
@@ -12,7 +10,11 @@ void newFile::outputMenu() {
         std::cout << '.' << std::flush;
     }
     std::this_thread::sleep_for(std::chrono::seconds(1));
+    
+    this->resetScreen();
+}
 
+void newFile::outputMenu() {
     std::cout << CLEAR << CLRSCRL << HOME;
     std::cout << std::setw((w.ws_col - 18) / 2 + 18) << "Choose Your Class:\n\n";
 

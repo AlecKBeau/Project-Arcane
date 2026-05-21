@@ -2,6 +2,7 @@
 #define ITEM_H
 
 #include <string>
+#include "../jsonCompatibility/json.hpp"
 
 class item {
     private:
@@ -10,6 +11,9 @@ class item {
         bool usable;
         bool equipable;
         int value;
+    protected:
+        int ID;
+        int level = 0;
     public:
         item(); // Default constructor, only used for inherited items (does nothing)
         item(int itemID); // Creates the item object
@@ -26,6 +30,17 @@ class item {
         void setUsability(bool use);
         void setEquipability(bool equip);
         void setValue(int val);
+
+        friend void to_json(nlohmann::json& j, item* item) {
+            j = nlohmann::json{
+                {"id", item->ID},
+                {"item_level", item->level}
+            };
+        }
+        friend void from_json(const nlohmann::json& j, item* item) {
+            item->ID = j.value("id", -1);
+            item->level = j.value("item_level", 0);
+        }
 };
 
 #endif // ITEM_H
