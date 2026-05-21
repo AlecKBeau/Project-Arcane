@@ -1,10 +1,14 @@
 #include "gtest/gtest.h"
 #include "../header/archer.h"
 #include "../header/enemy.h"
-#include "../header/npc.h"
 #include "../header/thief.h"
 #include "../header/warrior.h"
 #include "../header/wizard.h"
+#include "../header/shopkeeper.h"
+#include "../header/blacksmith.h"
+#include "../header/witch.h"
+#include "../header/commoner.h"
+
 
 TEST(archerTest, createArcher) {
     Archer newArcher;
@@ -44,4 +48,24 @@ TEST(characterTest, checkXP) {
 TEST(characterTest, checkReqXP) {
     Character REQXPcheck;
     EXPECT_EQ(REQXPcheck.getReqXP(), 10);
+}
+
+TEST(shopkeeperTest, createShopkeeper) {
+    Shopkeeper newShopkeeper;
+    EXPECT_EQ(newShopkeeper.getPurpose(), "Sells or trades tools!");
+}
+
+TEST(blacksmithTest, createBlacksmith) {
+    Blacksmith newBlacksmith;
+    EXPECT_EQ(newBlacksmith.getPurpose(), "Sells or upgrades weapons!");
+}
+
+TEST(witchTest, createWitch) {
+    Witch newWitch;
+    EXPECT_EQ(newWitch.getPurpose(), "Sells or trades potions and spells!");
+}
+
+TEST(commonerTest, createCommoner) {
+    Commoner newCommoner;
+    EXPECT_EQ(newCommoner.getPurpose(), "Provides backgound information of journey or the storyline!");
 }
