@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, abeau010/gameEnginePrototype ]
+    branches: [ master, abeau010/items, jcomb008/characters, abeau010/gameEnginePrototype ]
   pull_request:
     branches: [ master ]
 
@@ -26,6 +26,10 @@ jobs:
         cmake .
         make
 
+    # Runs Character Tests
+    - name: Run character tests 
+      run: ./bin/runCharacterTests
+      
     # Runs the item tests
     - name: Run item tests
       run: ./bin/runItemTests

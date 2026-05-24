@@ -1,0 +1,28 @@
+// inherit from character
+// add a virtual ability functions
+// private inventory
+// archer, wizard, warrior, and thief will inherit from player
+#ifndef PLAYER_H
+#define PLAYER_H
+#include "character.h"
+#include <string>
+using namespace std;
+
+
+class Player : public Character {
+    public:
+        Player(string name);
+        virtual string getAbility() = 0;        // archer, thief, warrior, and wizard classes are 
+        virtual void setAbility() = 0;          // responsible for implementing the ability functions
+        string getName();
+        int getCurrentGold();
+
+
+    private:
+        string name;
+        string ability;
+        int currentGold;
+
+};
+
+#endif //PLAYER_H

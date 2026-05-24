@@ -48,7 +48,7 @@ void game::bufferTimeMs(int time) {
     std::this_thread::sleep_for(std::chrono::milliseconds(time));
 }
 
-void game::saveGame(const std::string folder, const std::string fileName/*, Player* pc*/) {
+/*void game::saveGame(const std::string folder, const std::string fileName/*, Player* pc/) {
     std::filesystem::create_directories(folder); // If file is in a read-only directory it'll crash
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
@@ -64,7 +64,7 @@ void game::saveGame(const std::string folder, const std::string fileName/*, Play
     }
 }
 
-void game::loadGame(const std::string folder, const std::string fileName/*, Player* pc*/) {
+void game::loadGame(const std::string folder, const std::string fileName/*, Player* pc/) {
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     std::ifstream file(savePath);
@@ -79,4 +79,4 @@ void game::loadGame(const std::string folder, const std::string fileName/*, Play
     //pc->level = saveJson.value("player_level", 1)
     //pc->health = saveJson.value("health", 10)
     //pc->inv = saveJson.value("inventory", )
-}
+}*/

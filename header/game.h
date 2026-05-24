@@ -20,8 +20,8 @@ class game {
         bool run();
         void changeState(std::string nextState);
         void bufferTimeMs(int time);
-        void saveGame(const std::string folder, const std::string fileName/*, Player* pc*/);
-        void loadGame(const std::string folder, const std::string fileName/*, Player* pc*/);
+        //void saveGame(const std::string folder, const std::string fileName/*, Player* pc*/);
+        //void loadGame(const std::string folder, const std::string fileName/*, Player* pc*/);
 };
 
 #endif // GAME_H
