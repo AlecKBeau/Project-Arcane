@@ -25,12 +25,19 @@ bool game::run() {
             this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
         } else if(this->game_state == "new") {
             newFile new_game;
-            PC = new Archer;
-            this->saveGame(folderName, fileName, PC);
+            std::string playerChoice;
             do {
                 this->userIn = new_game.getInput();
-            } while(!(new_game.getValidity() && this->userIn == '5'));
-            this->changeState("main");
+            } while(!new_game.getValidity());
+            if(this->userIn == '5') this->changeState("main");
+            else {
+                if(new_game.getClass() == "Archer") PC = new Archer;
+                else if(new_game.getClass() == "Warrior") PC = new Warrior;
+                else if(new_game.getClass() == "Wizard") PC = new Wizard;
+                else if(new_game.getClass() == "Thief") PC = new Thief;
+                this->changeState("quit"); // Change when implemented
+            }
+            this->saveGame(folderName, fileName, PC);
             this->bufferTimeMs(1500);
         } else if(this->game_state == "options") {
             options settings;
