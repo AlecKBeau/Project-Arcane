@@ -19,16 +19,24 @@ bool game::run() {
                 this->userIn = main_menu.getInput();
             } while(!main_menu.getValidity());
 
-            if(this->userIn == '2') this->changeState("new");
+            if(this->userIn == '1') this->changeState("continue");
+            else if(this->userIn == '2') this->changeState("new");
             else if(this->userIn == '3') this->changeState("options");
             else if(this->userIn == '4') this->changeState("quit");
             this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
+        } else if(this->game_state == "continue") {
+            loadGame(folderName, fileName, PC);
+            loadFile loadGame;
+            loadGame.loadChar(PC);
+            loadGame.outputMenu();
+            this->changeState("quit"); // Change later
         } else if(this->game_state == "new") {
             newFile new_game;
             std::string playerChoice;
             do {
                 this->userIn = new_game.getInput();
             } while(!new_game.getValidity());
+
             if(this->userIn == '5') this->changeState("main");
             else {
                 if(new_game.getClass() == "Archer") PC = new Archer;
@@ -37,6 +45,7 @@ bool game::run() {
                 else if(new_game.getClass() == "Thief") PC = new Thief;
                 this->changeState("quit"); // Change when implemented
             }
+
             this->saveGame(folderName, fileName, PC);
             this->bufferTimeMs(1500);
         } else if(this->game_state == "options") {
@@ -44,6 +53,7 @@ bool game::run() {
             do {
                 this->userIn = settings.getInput();
             } while(!settings.getValidity());
+
             this->changeState("main");
             this->bufferTimeMs(1500);
         }
@@ -97,5 +107,4 @@ void game::loadGame(const std::string folder, const std::string fileName, Player
     pc->setMaxHealth(saveJson.value("max_HP", 10));
     pc->setHealth(saveJson.value("health", 1));
     saveJson.at("inventory").get_to(*(pc->getInventory()));
-    //pc->setInventory(saveJson.value("inventory", nullptr));
 }
