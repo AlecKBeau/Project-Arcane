@@ -4,7 +4,7 @@ using namespace std;
 
 Warrior::Warrior () : Player("Warrior") {
     this->setMaxHealth(16);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }
