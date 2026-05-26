@@ -13,6 +13,8 @@ using namespace std;
 class Player : public Character {
     public:
         Player(string name);
+        virtual ~Player();
+
         virtual string getAbility() = 0;        // archer, thief, warrior, and wizard classes are 
         virtual void setAbility() = 0;          // responsible for implementing the ability functions
         string getName();
@@ -23,7 +25,7 @@ class Player : public Character {
         string name;
         string ability;
         int currentGold;
-        inventory* myInventory;
+        inventory* myInventory = new inventory;
 };
 
 #endif //PLAYER_H

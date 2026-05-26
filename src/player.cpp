@@ -5,6 +5,10 @@ Player::Player(string playerType) {
     this->name = playerType;
 }
 
+Player::~Player() {
+    delete this->myInventory;
+}
+
 string Player::getName() {
     return this->name;
 }

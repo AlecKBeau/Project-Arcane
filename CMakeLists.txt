@@ -22,6 +22,12 @@ ADD_EXECUTABLE(runCharacterTests
     src/blacksmith.cpp
     src/witch.cpp
     src/commoner.cpp
+    src/inventory.cpp
+    src/itemList.cpp
+    src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
+    src/consumable.cpp
     tests/characterTests.cpp
 )
 

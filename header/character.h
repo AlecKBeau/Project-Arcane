@@ -21,7 +21,7 @@ class Character {
         int getReqXP();
 
     private:
-        string type;
+        //string type;
         int currentHealth;
         int maxHealth;
         int level;

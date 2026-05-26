@@ -1,6 +1,10 @@
 {
     "health": 12,
-    "inventory": null,
+    "inventory": {
+        "gold": 0,
+        "items": [],
+        "slot": 0
+    },
     "max_HP": 12,
     "player_level": 1,
     "player_name": "Archer"
