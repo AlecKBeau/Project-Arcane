@@ -27,8 +27,14 @@ string area::getBossName(){
     return bossName;
 }
 
-string area::getEnemyType(){
+vector<string> area::getEnemyType(){
     return enemyType;
+}
+
+area::area(){
+    areaName = "def";
+    areaLevel = 0;
+    bossName = "def";
 }
 
 // talk thing

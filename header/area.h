@@ -1,24 +1,28 @@
 #pragma once
 #include <string>
+#include <vector>
 
 using std::string;
+using std::vector;
 
 class area {
     public:
+    area();
     area(string aName, unsigned int aLev, string bName);
-    string areaName;
-    unsigned int areaLevel;
-    string bossName;
-    string enemyType;
     string getName();
     unsigned int getLev();
     string getBossName();
-    string getEnemyType();
+    vector<string> getEnemyType();
+    bool areaAccess(int); // To be implemented, would result in instant death of player lev < area lev
     // string override talk();
 
     protected:
     unsigned int enemyCount;
     unsigned int getEnmC();
     void changeEnmC(int);
+    string bossName;
+    vector<string> enemyType;
+    string areaName;
+    unsigned int areaLevel;
 
 };
