@@ -1,7 +1,7 @@
 #include "../header/game.h"
 
-#define FOLDER "saveGame"
-#define FILE   "savegame.json"
+const std::string folderName = "saveGame";
+const std::string fileName = "savegame.json";
 
 game::game() {
     this->game_state = "main";
@@ -9,8 +9,10 @@ game::game() {
 }
 
 bool game::run() {
-    if(this->game_state == "quit") return 0;
-    else {
+    if(this->game_state == "quit") {
+        delete PC;
+        return 0;
+    } else {
         if(this->game_state == "main") {
             mainMenu main_menu;
             do {
@@ -23,6 +25,8 @@ bool game::run() {
             this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
         } else if(this->game_state == "new") {
             newFile new_game;
+            PC = new Archer;
+            this->saveGame(folderName, fileName, PC);
             do {
                 this->userIn = new_game.getInput();
             } while(!(new_game.getValidity() && this->userIn == '5'));
@@ -48,15 +52,17 @@ void game::bufferTimeMs(int time) {
     std::this_thread::sleep_for(std::chrono::milliseconds(time));
 }
 
-/*void game::saveGame(const std::string folder, const std::string fileName/*, Player* pc/) {
+void game::saveGame(const std::string folder, const std::string fileName, Player* pc) {
     std::filesystem::create_directories(folder); // If file is in a read-only directory it'll crash
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     nlohmann::json saveJson;
-    //saveJson["player_name"] = pc->name;
-    //saveJson["player_level"] = pc->level
-    //saveJson["health"] = pc->health
-    //saveJson["inventory"] = pc->getInventory()
+    saveJson["player_name"] = pc->getName();
+    saveJson["player_level"] = pc->getLevel();
+    saveJson["health"] = pc->getHealth();
+    saveJson["max_HP"] = pc->getMaxHealth();
+    if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
+    else saveJson["inventory"] = nullptr;
 
     std::ofstream file(savePath);
     if(file.is_open()) {
@@ -64,7 +70,7 @@ void game::bufferTimeMs(int time) {
     }
 }
 
-void game::loadGame(const std::string folder, const std::string fileName/*, Player* pc/) {
+void game::loadGame(const std::string folder, const std::string fileName, Player*& pc) { // Will modify the PC pointer
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     std::ifstream file(savePath);
@@ -75,8 +81,14 @@ void game::loadGame(const std::string folder, const std::string fileName/*, Play
     nlohmann::json saveJson;
     file >> saveJson;
 
-    //pc->name = saveJson.value("player_name", "Bob")
-    //pc->level = saveJson.value("player_level", 1)
-    //pc->health = saveJson.value("health", 10)
-    //pc->inv = saveJson.value("inventory", )
-}*/
+    std::string name = saveJson.value("player_name", "Bob");
+    if(name == "Archer") pc = new Archer;
+    else if(name == "Warrior") pc = new Warrior;
+    else if (name == "Wizard") pc = new Wizard;
+    else pc = new Thief;
+    pc->setLevel(saveJson.value("player_level", 1));
+    pc->setMaxHealth(saveJson.value("max_HP", 10));
+    pc->setHealth(saveJson.value("health", 1));
+    saveJson.at("inventory").get_to(*(pc->getInventory()));
+    //pc->setInventory(saveJson.value("inventory", nullptr));
+}

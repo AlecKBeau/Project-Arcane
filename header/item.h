@@ -24,6 +24,8 @@ class item {
         bool getUsability(); // Returns usability as a bool
         bool getEquipability(); // Returns the equipability as a bool
         int getValue(); // Returns the value of the item as an int
+        int getID();
+        int getLev();
 
         void setName(std::string name);
         void setDesc(std::string desc);
@@ -31,15 +33,15 @@ class item {
         void setEquipability(bool equip);
         void setValue(int val);
 
-        friend void to_json(nlohmann::json& j, item* item) {
+        friend void to_json(nlohmann::json& j, const item& item) {
             j = nlohmann::json{
-                {"id", item->ID},
-                {"item_level", item->level}
+                {"id", item.ID},
+                {"item_level", item.level}
             };
         }
-        friend void from_json(const nlohmann::json& j, item* item) {
-            item->ID = j.value("id", -1);
-            item->level = j.value("item_level", 0);
+        friend void from_json(const nlohmann::json& j, item& item) {
+            item.ID = j.value("id", -1);
+            item.level = j.value("item_level", 0);
         }
 };
 

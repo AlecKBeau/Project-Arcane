@@ -44,6 +44,14 @@ int item::getValue() {
     return this->value;
 }
 
+int item::getID() {
+    return this->ID;
+}
+
+int item::getLev() {
+    return this->level;
+}
+
 void item::setName(std::string name) {
     this->itemName = name;
 }

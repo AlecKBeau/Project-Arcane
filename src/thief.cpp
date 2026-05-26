@@ -4,7 +4,7 @@ using namespace std;
 
 Thief::Thief() : Player("Thief") {
     this->setMaxHealth(10);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }

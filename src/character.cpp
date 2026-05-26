@@ -17,6 +17,10 @@ int Character::getHealth(){
     return this->currentHealth;
 }
 
+void Character::setHealth(int hp) {
+    this->currentHealth = hp;
+}
+
 void Character::setMaxHealth(int value) {
     this->maxHealth = value;
 }

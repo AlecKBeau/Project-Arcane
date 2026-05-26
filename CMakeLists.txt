@@ -2,8 +2,8 @@ CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
 
 PROJECT(ProjectArcane)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+SET(CMAKE_CXX_STANDARD 17)
+SET(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 ADD_SUBDIRECTORY(googletest)
 
@@ -53,6 +53,18 @@ ADD_EXECUTABLE(runMenuTests
     src/newFile.cpp
     src/options.cpp
     src/game.cpp
+    src/character.cpp
+    src/player.cpp
+    src/archer.cpp
+    src/warrior.cpp
+    src/wizard.cpp
+    src/thief.cpp
+    src/itemList.cpp
+    src/inventory.cpp
+    src/item.cpp
+    src/weapon.cpp
+    src/armor.cpp
+    src/consumable.cpp
     tests/menuTests.cpp
 )
 
@@ -63,3 +75,5 @@ TARGET_LINK_LIBRARIES(runItemTests gtest_main)
 TARGET_LINK_LIBRARIES(runCharacterTests gtest_main)
 TARGET_COMPILE_DEFINITIONS(runItemTests PRIVATE gtest_disable_pthreads=ON)
 TARGET_COMPILE_DEFINITIONS(runCharacterTests PRIVATE gtest_disable_pthreads=ON)
+
+TARGET_LINK_LIBRARIES(runMenuTests PRIVATE stdc++fs)
