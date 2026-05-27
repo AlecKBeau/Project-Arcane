@@ -8,7 +8,7 @@ using std::vector;
 class area {
     public:
     area();
-    area(string aName, unsigned int aLev, string bName);
+    area(string aName);
     string getName();
     unsigned int getLev();
     string getBossName();
