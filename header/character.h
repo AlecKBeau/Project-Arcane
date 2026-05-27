@@ -8,6 +8,7 @@ using namespace std;
 class Character {
     public:
         Character();
+        virtual ~Character() = default;
         void modifyHealth(int);
         int getHealth();
         void setHealth(int);

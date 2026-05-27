@@ -56,6 +56,8 @@ bool game::run() {
 
             this->changeState("main");
             this->bufferTimeMs(1500);
+        } else if(this->game_state == "play") {
+            
         }
         return 1;
     }
@@ -78,6 +80,10 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
     saveJson["player_level"] = pc->getLevel();
     saveJson["health"] = pc->getHealth();
     saveJson["max_HP"] = pc->getMaxHealth();
+    saveJson["XP"] = pc->getXP();
+    saveJson["level_Up_XP"] = pc->getReqXP();
+    saveJson["weapon"] = *(pc->getWeapon());
+    saveJson["armor"] = *(pc->getArmor());
     if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
     else saveJson["inventory"] = nullptr;
 
@@ -106,5 +112,10 @@ void game::loadGame(const std::string folder, const std::string fileName, Player
     pc->setLevel(saveJson.value("player_level", 1));
     pc->setMaxHealth(saveJson.value("max_HP", 10));
     pc->setHealth(saveJson.value("health", 1));
+    pc->modifyXP(-(pc->getXP()));
+    pc->modifyXP(saveJson.value("XP", 0));
+    pc->modifyReqXP(saveJson.value("level_Up_XP", 50));
+    saveJson.at("weapon").get_to(*(pc->getWeapon()));
+    saveJson.at("armor").get_to(*(pc->getArmor()));
     saveJson.at("inventory").get_to(*(pc->getInventory()));
 }

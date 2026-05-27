@@ -7,6 +7,8 @@ Archer::Archer() : Player("Archer") {
     this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
+    this->myWeapon = new weapon(2);
+    this->myArmor = new armor(10);
 }
 
 void Archer::setAbility() {

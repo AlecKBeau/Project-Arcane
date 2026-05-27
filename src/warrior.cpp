@@ -7,6 +7,8 @@ Warrior::Warrior () : Player("Warrior") {
     this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
+    this->myWeapon = new weapon(1);
+    this->myArmor = new armor(9);
 }
 
 void Warrior::setAbility() {

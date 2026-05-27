@@ -1,11 +1,21 @@
 {
-    "health": 8,
+    "XP": 0,
+    "armor": {
+        "id": 10,
+        "item_level": 0
+    },
+    "health": 10,
     "inventory": {
         "gold": 0,
         "items": [],
         "slot": 0
     },
-    "max_HP": 8,
+    "level_Up_XP": 50,
+    "max_HP": 10,
     "player_level": 1,
-    "player_name": "Wizard"
+    "player_name": "Thief",
+    "weapon": {
+        "id": 4,
+        "item_level": 0
+    }
 }

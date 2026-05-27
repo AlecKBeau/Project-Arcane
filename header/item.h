@@ -33,15 +33,17 @@ class item {
         void setEquipability(bool equip);
         void setValue(int val);
 
-        friend void to_json(nlohmann::json& j, const item& item) {
+        friend void to_json(nlohmann::json& j, const item& anItem) {
             j = nlohmann::json{
-                {"id", item.ID},
-                {"item_level", item.level}
+                {"id", anItem.ID},
+                {"item_level", anItem.level}
             };
         }
-        friend void from_json(const nlohmann::json& j, item& item) {
-            item.ID = j.value("id", -1);
-            item.level = j.value("item_level", 0);
+        friend void from_json(const nlohmann::json& j, item& anItem) {
+            int ID = j.value("id", -1);
+            int level = j.value("item_level", 0);
+            anItem = item(ID);
+            anItem.level = level;
         }
 };
 

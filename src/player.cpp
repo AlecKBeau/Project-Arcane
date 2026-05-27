@@ -7,6 +7,8 @@ Player::Player(string playerType) {
 
 Player::~Player() {
     delete this->myInventory;
+    delete this->myWeapon;
+    delete this->myArmor;
 }
 
 string Player::getName() {

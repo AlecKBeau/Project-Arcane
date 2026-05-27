@@ -7,6 +7,8 @@ Wizard::Wizard() : Player("Wizard") {
     this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
+    this->myWeapon = new weapon(3);
+    this->myArmor = new armor(11);
 }
 
 void Wizard::setAbility() {

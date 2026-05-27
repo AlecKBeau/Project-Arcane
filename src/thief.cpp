@@ -7,6 +7,8 @@ Thief::Thief() : Player("Thief") {
     this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
+    this->myWeapon = new weapon(4);
+    this->myArmor = new armor(10);
 }
 
 void Thief::setAbility() {

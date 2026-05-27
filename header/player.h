@@ -30,8 +30,9 @@ class Player : public Character {
         string name;
         string ability;
         inventory* myInventory = new inventory;
-        weapon* myWeapon;
-        armor* myArmor;
+    protected:
+        weapon* myWeapon = nullptr;
+        armor* myArmor = nullptr;
 
 };
 

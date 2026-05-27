@@ -22,6 +22,10 @@ void loadFile::outputMenu() {
     std::cout << "Level: " << this->loadedChar->getLevel() << std::endl;
     std::cout << "Max HP: " << this->loadedChar->getMaxHealth() << std::endl;
     std::cout << "Current HP: " << this->loadedChar->getHealth() << std::endl;
+    std::cout << "Req XP: " << this->loadedChar->getReqXP() << std::endl;
+    std::cout << "Current XP: " << this->loadedChar->getXP() << std::endl;
+    std::cout << "Weapon: " << this->loadedChar->getWeapon()->getName() << std::endl;
+    std::cout << "Armor: " << this->loadedChar->getArmor()->getName() << std::endl;
     std::cout << "Ability: " << this->loadedChar->getAbility() << std::endl << std::endl;
     statPrint.printInventory(this->loadedChar->getInventory(), 'P');
 }
