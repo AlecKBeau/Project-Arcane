@@ -13,7 +13,7 @@ class area {
     unsigned int getLev();
     //Boss* getBoss();
     //vector<enemy> getEnemies();
-    bool areaAccess(int); // To be implemented, would result in instant death of player lev < area lev
+    
     // string override talk();
 
     protected:
