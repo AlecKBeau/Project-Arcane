@@ -1,6 +1,11 @@
 #include "../header/area.h"
 
-area::area(string aName, unsigned int aLev, string bName){
+area::area(string aName){
+areaName = aName;
+if(areaName == "King's Departure") {
+areaLevel = 1;
+} // Add the rest
+}
     areaName = aName;
     areaLevel = aLev;
     bossName = bName;
