@@ -11,7 +11,7 @@ class area {
     area(string aName);
     string getName();
     unsigned int getLev();
-    string getBossName();
+    //Boss* getBoss();
     vector<string> getEnemyType();
     bool areaAccess(int); // To be implemented, would result in instant death of player lev < area lev
     // string override talk();
