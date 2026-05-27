@@ -58,6 +58,7 @@ ADD_EXECUTABLE(runMenuTests
     src/menu.cpp
     src/mainMenu.cpp
     src/newFile.cpp
+    src/loadFile.cpp
     src/options.cpp
     src/game.cpp
     src/character.cpp
@@ -72,6 +73,7 @@ ADD_EXECUTABLE(runMenuTests
     src/weapon.cpp
     src/armor.cpp
     src/consumable.cpp
+    src/itemPrinter.cpp
     tests/menuTests.cpp
 )
 

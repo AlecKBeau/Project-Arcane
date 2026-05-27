@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "mainMenu.h"
+#include "loadFile.h"
 #include "newFile.h"
 #include "options.h"
 #include "inventory.h"

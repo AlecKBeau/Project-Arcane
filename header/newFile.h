@@ -6,11 +6,13 @@
 class newFile : public menu {
     private:
         char prevIn = 0;
+        std::string playerClass = "";
     public:
         newFile();
 
         void outputMenu() override;
         void processCommand(char in) override;
+        std::string getClass();
 };
 
 #endif // NEWFILE_H
