@@ -19,6 +19,32 @@ void inventory::addItem(int itemID) {
     }
 }
 
+void inventory::addItem(item* newItem) {
+    if (nextSlot < 16) {
+        itemArray[nextSlot] = newItem;
+        this->nextSlot++;
+    }
+}
+
+void inventory::addItem(item newItem) {
+    if(nextSlot < 16) {
+        if(newItem.getID() < 1) {
+            itemArray[nextSlot] = new item(newItem.getID());
+        } else if(newItem.getID() < 9) {
+            itemArray[nextSlot] = new weapon(newItem.getID());
+            weapon* newWeapon = dynamic_cast<weapon*>(itemArray[nextSlot]);
+            for(unsigned i = 0; i < newItem.getLev(); i++) newWeapon->enhance();
+        } else if(newItem.getID() < 15) {
+            itemArray[nextSlot] = new armor(newItem.getID());
+            armor* newArmor = dynamic_cast<armor*>(itemArray[nextSlot]);
+            for(unsigned i = 0; i < newItem.getLev(); i++) newArmor->enhance();
+        } else if(newItem.getID() < GAME_ITEMS) {
+            itemArray[nextSlot] = new consumable(newItem.getID());
+        }
+        this->nextSlot++;
+    }
+}
+
 void inventory::removeItem(int slot) {
     if(slot < nextSlot) {
         delete itemArray[slot];
@@ -31,11 +57,11 @@ void inventory::removeItem(int slot) {
     }
 }
 
-int inventory::getStatus() {
+int inventory::getStatus() const {
     return this->nextSlot;
 }
 
-item* inventory::findSlot(int slot) {
+item* inventory::findSlot(int slot) const {
     if(slot > -1 && slot < nextSlot) return this->itemArray[slot];
     else return nullptr;
 }
@@ -50,7 +76,7 @@ void inventory::removeGold(int amount) {
     // Negative amounts will be handled in shops; aka the game physically won't let this function occur if it would indebt you
 }
 
-int inventory::getGold() {
+int inventory::getGold() const {
     return this->gold;
 }
 

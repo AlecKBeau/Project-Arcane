@@ -4,7 +4,7 @@ using namespace std;
 
 Archer::Archer() : Player("Archer") {
     this->setMaxHealth(12);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }
@@ -18,6 +18,5 @@ string Archer::getAbility() {
 }
 
 int Archer::getAbilityDamage() {
-    // weapon damage needed from Items class
-    return 0;
+    return this->getWeapon()->getHigh();
 }

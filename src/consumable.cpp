@@ -8,6 +8,7 @@ consumable::consumable(int itemID) {
                     this->setUsability(1);
                     this->setEquipability(0);
                     this->setValue(5);
+                    this->ID = 15;
                     this->action = "Heals";
                     this->stat = "HP";
                     this->amount = 5;
@@ -17,6 +18,7 @@ consumable::consumable(int itemID) {
                     this->setUsability(1);
                     this->setEquipability(0);
                     this->setValue(12);
+                    this->ID = 16;
                     this->action = "Heals";
                     this->stat = "HP";
                     this->amount = 10;

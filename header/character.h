@@ -10,6 +10,7 @@ class Character {
         Character();
         void modifyHealth(int);
         int getHealth();
+        void setHealth(int);
         void setMaxHealth(int);
         int getMaxHealth();
         void setLevel(int);
@@ -20,7 +21,7 @@ class Character {
         int getReqXP();
 
     private:
-        string type;
+        //string type;
         int currentHealth;
         int maxHealth;
         int level;

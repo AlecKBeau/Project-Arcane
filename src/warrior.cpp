@@ -4,7 +4,7 @@ using namespace std;
 
 Warrior::Warrior () : Player("Warrior") {
     this->setMaxHealth(16);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }
@@ -18,7 +18,5 @@ string Warrior::getAbility() {
 }
 
 int Warrior::getAbilityDamage() {
-    // weapon damage needed from Items class
-    // 2x the weapon damage for their ability
-    return 0;
+    return 2*(this->getWeapon()->getHigh());
 }

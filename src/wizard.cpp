@@ -4,7 +4,7 @@ using namespace std;
 
 Wizard::Wizard() : Player("Wizard") {
     this->setMaxHealth(8);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }

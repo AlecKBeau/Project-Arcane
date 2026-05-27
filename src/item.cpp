@@ -8,6 +8,7 @@ item::item() {
     this->usable = 0;
     this->equipable = 0;
     this->value = 0;
+    this->ID = -1;
 }
 
 item::item(int itemID) {
@@ -17,6 +18,7 @@ item::item(int itemID) {
                     this->usable = 0;
                     this->equipable = 0;
                     this->value = 0;
+                    this->ID = 0;
                     break; // Don't "bleed-through" to next case
         default : throw std::invalid_argument("Error: this item does not exist!"); break;
     }
@@ -40,6 +42,14 @@ bool item::getEquipability() {
 
 int item::getValue() {
     return this->value;
+}
+
+int item::getID() {
+    return this->ID;
+}
+
+int item::getLev() {
+    return this->level;
 }
 
 void item::setName(std::string name) {

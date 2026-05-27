@@ -1,0 +1,110 @@
+#include "../header/game.h"
+
+const std::string folderName = "saveGame";
+const std::string fileName = "savegame.json";
+
+game::game() {
+    this->game_state = "main";
+    this->userIn = 0;
+}
+
+bool game::run() {
+    if(this->game_state == "quit") {
+        delete PC;
+        return 0;
+    } else {
+        if(this->game_state == "main") {
+            mainMenu main_menu;
+            do {
+                this->userIn = main_menu.getInput();
+            } while(!main_menu.getValidity());
+
+            if(this->userIn == '1') this->changeState("continue");
+            else if(this->userIn == '2') this->changeState("new");
+            else if(this->userIn == '3') this->changeState("options");
+            else if(this->userIn == '4') this->changeState("quit");
+            this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
+        } else if(this->game_state == "continue") {
+            loadGame(folderName, fileName, PC);
+            loadFile loadGame;
+            loadGame.loadChar(PC);
+            loadGame.outputMenu();
+            this->changeState("quit"); // Change later
+        } else if(this->game_state == "new") {
+            newFile new_game;
+            std::string playerChoice;
+            do {
+                this->userIn = new_game.getInput();
+            } while(!new_game.getValidity());
+
+            if(this->userIn == '5') this->changeState("main");
+            else {
+                if(new_game.getClass() == "Archer") PC = new Archer;
+                else if(new_game.getClass() == "Warrior") PC = new Warrior;
+                else if(new_game.getClass() == "Wizard") PC = new Wizard;
+                else if(new_game.getClass() == "Thief") PC = new Thief;
+                this->changeState("quit"); // Change when implemented
+            }
+
+            this->saveGame(folderName, fileName, PC);
+            this->bufferTimeMs(1500);
+        } else if(this->game_state == "options") {
+            options settings;
+            do {
+                this->userIn = settings.getInput();
+            } while(!settings.getValidity());
+
+            this->changeState("main");
+            this->bufferTimeMs(1500);
+        }
+        return 1;
+    }
+}
+
+void game::changeState(std::string nextState) {
+    this->game_state = nextState;
+}
+
+void game::bufferTimeMs(int time) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(time));
+}
+
+void game::saveGame(const std::string folder, const std::string fileName, Player* pc) {
+    std::filesystem::create_directories(folder); // If file is in a read-only directory it'll crash
+    std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
+
+    nlohmann::json saveJson;
+    saveJson["player_name"] = pc->getName();
+    saveJson["player_level"] = pc->getLevel();
+    saveJson["health"] = pc->getHealth();
+    saveJson["max_HP"] = pc->getMaxHealth();
+    if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
+    else saveJson["inventory"] = nullptr;
+
+    std::ofstream file(savePath);
+    if(file.is_open()) {
+        file << saveJson.dump(4);
+    }
+}
+
+void game::loadGame(const std::string folder, const std::string fileName, Player*& pc) { // Will modify the PC pointer
+    std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
+
+    std::ifstream file(savePath);
+    if(!file.is_open()) {
+        // throw error
+    }
+
+    nlohmann::json saveJson;
+    file >> saveJson;
+
+    std::string name = saveJson.value("player_name", "Bob");
+    if(name == "Archer") pc = new Archer;
+    else if(name == "Warrior") pc = new Warrior;
+    else if (name == "Wizard") pc = new Wizard;
+    else pc = new Thief;
+    pc->setLevel(saveJson.value("player_level", 1));
+    pc->setMaxHealth(saveJson.value("max_HP", 10));
+    pc->setHealth(saveJson.value("health", 1));
+    saveJson.at("inventory").get_to(*(pc->getInventory()));
+}
