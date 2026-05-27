@@ -9,80 +9,86 @@ ADD_SUBDIRECTORY(googletest)
 
 SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-ADD_EXECUTABLE(runCharacterTests
+ADD_LIBRARY(CHAR_SOURCES OBJECT
     src/archer.cpp
-    src/enemy.cpp
-    src/npc.cpp
-    src/thief.cpp
-    src/warrior.cpp
-    src/wizard.cpp
-    src/character.cpp
-    src/player.cpp
-    src/shopkeeper.cpp
     src/blacksmith.cpp
-    src/witch.cpp
+    src/character.cpp
     src/commoner.cpp
     src/companion.cpp
-    src/weapon.cpp
-    src/item.cpp
+    src/enemy.cpp
+    src/npc.cpp
+    src/player.cpp
+    src/shopkeeper.cpp
+    src/thief.cpp
+    src/warrior.cpp
+    src/witch.cpp
+    src/wizard.cpp
+)
+
+ADD_LIBRARY(ITEM_SOURCES OBJECT
+    src/armor.cpp
     src/consumable.cpp
     src/inventory.cpp
+    src/item.cpp
     src/itemList.cpp
-    src/armor.cpp
+    src/itemPrinter.cpp
+    src/weapon.cpp
+)
+
+ADD_LIBRARY(COMBAT_SOURCES OBJECT
+    src/combat.cpp
+    src/combatPrint.cpp
+)
+
+ADD_LIBRARY(MENU_SOURCES OBJECT
+    src/game.cpp
+    src/loadFile.cpp
+    src/mainMenu.cpp
+    src/menu.cpp
+    src/newFile.cpp
+    src/options.cpp
+)
+
+ADD_EXECUTABLE(runCharacterTests
+    $<TARGET_OBJECTS:CHAR_SOURCES>
+    $<TARGET_OBJECTS:ITEM_SOURCES>
     tests/characterTests.cpp
 )
 
 ADD_EXECUTABLE(runItemTests
-    src/item.cpp
-    src/weapon.cpp
-    src/armor.cpp
-    src/consumable.cpp
-    src/itemList.cpp
-    src/inventory.cpp
-    src/itemPrinter.cpp
+    $<TARGET_OBJECTS:ITEM_SOURCES>
     tests/itemTests.cpp
 )
 
+ADD_EXECUTABLE(runCombatTests
+    $<TARGET_OBJECTS:CHAR_SOURCES>
+    $<TARGET_OBJECTS:ITEM_SOURCES>
+    $<TARGET_OBJECTS:COMBAT_SOURCES>
+    tests/combatTests.cpp
+)
+
 ADD_EXECUTABLE(runViewTest
-    src/item.cpp
-    src/weapon.cpp
-    src/armor.cpp
-    src/consumable.cpp
-    src/itemList.cpp
-    src/inventory.cpp
-    src/itemPrinter.cpp
+    $<TARGET_OBJECTS:CHAR_SOURCES>
+    $<TARGET_OBJECTS:ITEM_SOURCES>
     tests/viewablePrint.cpp
 )
 
 ADD_EXECUTABLE(runMenuTests
-    src/menu.cpp
-    src/mainMenu.cpp
-    src/newFile.cpp
-    src/loadFile.cpp
-    src/options.cpp
-    src/game.cpp
-    src/character.cpp
-    src/player.cpp
-    src/archer.cpp
-    src/warrior.cpp
-    src/wizard.cpp
-    src/thief.cpp
-    src/itemList.cpp
-    src/inventory.cpp
-    src/item.cpp
-    src/weapon.cpp
-    src/armor.cpp
-    src/consumable.cpp
-    src/itemPrinter.cpp
+    $<TARGET_OBJECTS:CHAR_SOURCES>
+    $<TARGET_OBJECTS:ITEM_SOURCES>
+    $<TARGET_OBJECTS:MENU_SOURCES>
     tests/menuTests.cpp
 )
 
 TARGET_COMPILE_OPTIONS(runItemTests PRIVATE -g)
 TARGET_COMPILE_OPTIONS(runCharacterTests PRIVATE -g)
+TARGET_COMPILE_OPTIONS(runCombatTests PRIVATE -g)
 
 TARGET_LINK_LIBRARIES(runItemTests gtest_main)
 TARGET_LINK_LIBRARIES(runCharacterTests gtest_main)
+TARGET_LINK_LIBRARIES(runCombatTests gtest_main)
 TARGET_COMPILE_DEFINITIONS(runItemTests PRIVATE gtest_disable_pthreads=ON)
 TARGET_COMPILE_DEFINITIONS(runCharacterTests PRIVATE gtest_disable_pthreads=ON)
+TARGET_COMPILE_DEFINITIONS(runCombatTests PRIVATE gtest_disable_pthreads=ON)
 
 TARGET_LINK_LIBRARIES(runMenuTests PRIVATE stdc++fs)

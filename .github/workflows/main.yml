@@ -34,6 +34,10 @@ jobs:
     - name: Run item tests
       run: ./bin/runItemTests
 
+    # Runs the combat tests
+    - name: Run combat tests
+      run: ./bin/runCombatTests
+
     # Runs the view test
     - name: Run view test
       run: ./bin/runViewTest
