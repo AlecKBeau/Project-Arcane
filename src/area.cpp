@@ -1,15 +1,30 @@
 #include "../header/area.h"
 
 area::area(string aName){
-areaName = aName;
-if(areaName == "King's Departure") {
-areaLevel = 1;
-} // Add the rest
-}
     areaName = aName;
-    areaLevel = aLev;
-    bossName = bName;
+    if(areaName == "King's Departure") {
+        areaLevel = 1;
+        bossName = "King Boss";
+    } 
+
+    if(areaName == "Forest") {
+        areaLevel = 2;
+        bossName = "Forest Boss";
+    } 
+
+    if(areaName == "Desert") {
+        areaLevel = 3;
+        bossName = "Desert Boss";
+    } 
+
+    if(areaName == "Dungeon") {
+        areaLevel = 4;
+        bossName = "Dungeon Boss";
+    } 
+
 }
+    
+
 
 string area::getName(){
     return areaName;
@@ -28,13 +43,13 @@ void area::changeEnmC(int newEnmC){
     else enemyCount =0;
 }
 
-string area::getBossName(){
+/*string area::getBossName(){
     return bossName;
 }
 
 vector<string> area::getEnemyType(){
     return enemyType;
-}
+}*/
 
 area::area(){
     areaName = "def";
