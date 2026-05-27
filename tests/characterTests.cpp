@@ -8,6 +8,7 @@
 #include "../header/blacksmith.h"
 #include "../header/witch.h"
 #include "../header/commoner.h"
+#include "../header/companion.h"
 
 
 TEST(archerTest, createArcher) {
@@ -68,4 +69,9 @@ TEST(witchTest, createWitch) {
 TEST(commonerTest, createCommoner) {
     Commoner newCommoner;
     EXPECT_EQ(newCommoner.getPurpose(), "Provides backgound information of journey or the storyline!");
+}
+
+TEST(companionTest, createCompanion) {
+    Companion newCompanion("Archer");
+    EXPECT_EQ(newCompanion.getCompanion()->getAbility(), "Multi Arrow Attack!");
 }

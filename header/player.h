@@ -20,12 +20,19 @@ class Player : public Character {
         string getName();
         int getCurrentGold();
         inventory* getInventory();
+        weapon* getWeapon();
+        void setWeapon(int slot);
+        armor* getArmor();
+        void setArmor(int slot);
         void setInventory(inventory);
+
     private:
         string name;
         string ability;
-        int currentGold;
         inventory* myInventory = new inventory;
+        weapon* myWeapon;
+        armor* myArmor;
+
 };
 
 #endif //PLAYER_H
