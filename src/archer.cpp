@@ -4,7 +4,7 @@ using namespace std;
 
 Archer::Archer() : Player("Archer") {
     this->setMaxHealth(12);
-    this->modifyHealth(getMaxHealth());
+    this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
 }

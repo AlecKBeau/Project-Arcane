@@ -8,6 +8,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 1;
                     this->low_range = 2; // Randomized damage within these two values
                     this->high_range = 4;
                     this->type = "Sword";
@@ -17,6 +18,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 2;
                     this->low_range = 1; // Damage against melee targets
                     this->high_range = 5; // Damage against ranged targets
                     this->type = "Bow";
@@ -26,6 +28,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 3;
                     this->low_range = 2; // Melee damage
                     this->high_range = 2; // Bonus to magic damage (spells have their own damage, this is merely extra)
                     this->type = "Staff";
@@ -35,6 +38,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(2);
+                    this->ID = 4;
                     this->low_range = 3; // Average damage - regular attack
                     this->high_range = 6; // Major damage - stealth attack
                     this->type = "Dagger";
@@ -44,6 +48,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(45);
+                    this->ID = 5;
                     this->low_range = 8; // Old weapon will be upgraded during the interim, hence the jump in power
                     this->high_range = 11;
                     this->type = "Sword";
@@ -53,6 +58,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(45);
+                    this->ID = 6;
                     this->low_range = 5;
                     this->high_range = 14;
                     this->type = "Bow";
@@ -62,6 +68,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(45);
+                    this->ID = 7;
                     this->low_range = 4; // Diminishing returns for staves
                     this->high_range = 8; // Magic outweighs melee
                     this->type = "Staff";
@@ -71,6 +78,7 @@ weapon::weapon(int itemID) {
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(45);
+                    this->ID = 8;
                     this->low_range = 8;
                     this->high_range = 16; // Incredibly powerful in stealth
                     this->type = "Dagger";

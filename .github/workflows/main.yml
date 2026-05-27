@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, abeau010/items, jcomb008/characters ]
+    branches: [ master, abeau010/items, jcomb008/characters, abeau010/gameEnginePrototype ]
   pull_request:
     branches: [ master ]
 
@@ -17,6 +17,14 @@ jobs:
     steps: 
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v2
+      with: 
+        submodules: recursive # make sure to get googletest
+
+    # cmake. and make
+    - name: Create executables
+      run: |
+        cmake .
+        make
 
     # Runs Character Tests
     - name: Run character tests 
@@ -29,3 +37,8 @@ jobs:
     # Runs the view test
     - name: Run view test
       run: ./bin/runViewTest
+
+    # Runs the menu test with a fake terminal
+    - name: Run menu test
+      run: echo -e "13\e23\n\e\e\e" | script -q -c "./bin/runMenuTests" /dev/null
+      # echo types into the terminal. -e allows escape. -q and /dev/null prevent extra wording and files when it runs

@@ -5,6 +5,10 @@ Player::Player(string playerType) {
     this->name = playerType;
 }
 
+Player::~Player() {
+    delete this->myInventory;
+}
+
 string Player::getName() {
     return this->name;
 }
@@ -37,4 +41,7 @@ void Player::setArmor(int slot) {
     this->myArmor = dynamic_cast<armor*>(this->myInventory->findSlot(slot));
     this->myInventory->removeItem(slot);
     this->myInventory->addItem(oldArmor);
+}
+void Player::setInventory(inventory inv) {
+    *(this->myInventory) = inv;
 }
