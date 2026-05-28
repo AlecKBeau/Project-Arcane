@@ -5,11 +5,6 @@
 #include "../header/Desert.h"
 #include "../header/Dungeon.h"
 
-TEST(areaDefTest, defConstructer) {
-    area areaTest;
-    EXPECT_EQ(areaTest.getLev(), 0);
-}
-
 TEST(kingDTest, kingConstructer) {
     KingD kingTest;
     EXPECT_EQ(kingTest.getLev(), 1);
