@@ -7,20 +7,26 @@ area::area(string aName){
         bossName = "King Boss";
     } 
 
-    if(areaName == "Forest") {
+    else if(areaName == "Forest") {
         areaLevel = 2;
         bossName = "Forest Boss";
     } 
 
-    if(areaName == "Desert") {
+    else if(areaName == "Desert") {
         areaLevel = 3;
         bossName = "Desert Boss";
     } 
 
-    if(areaName == "Dungeon") {
+    else if(areaName == "Dungeon") {
         areaLevel = 4;
         bossName = "Dungeon Boss";
     } 
+
+    else {
+        areaLevel=0;
+        areaName = "Invalid";
+        bossName = "Invalid";
+    }
 
 }
     

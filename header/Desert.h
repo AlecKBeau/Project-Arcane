@@ -3,9 +3,11 @@
 #include "area.h"
 #include "shopkeeper.h"
 
-class Desert : public area {
+class Desert : public area  {
     protected:
+    
 
     public:
       Desert();
+      
 };

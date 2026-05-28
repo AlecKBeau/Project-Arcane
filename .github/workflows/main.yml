@@ -38,6 +38,10 @@ jobs:
     - name: Run view test
       run: ./bin/runViewTest
 
+    # Runs the area test
+    - name: Run are test
+      run: ./bin/runAreaTests
+
     # Runs the menu test with a fake terminal
     - name: Run menu test
       run: echo -e "13\e23\n\e\e\e" | script -q -c "./bin/runMenuTests" /dev/null

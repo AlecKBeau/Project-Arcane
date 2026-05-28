@@ -1,10 +1,31 @@
 #include "gtest/gtest.h"
 #include "../header/area.h"
+#include "../header/KingD.h"
+#include "../header/Forest.h"
+#include "../header/Desert.h"
+#include "../header/Dungeon.h"
 
-TEST(areaTest, constructer) {
-    area areaTest("fland",2,"cs111");
-    EXPECT_EQ(areaTest.getLev(), 2);
-    EXPECT_EQ(areaTest.getName(), "fland");
-    EXPECT_EQ(areaTest.getBossName(), "cs111");
+TEST(areaDefTest, defConstructer) {
+    area areaTest;
+    EXPECT_EQ(areaTest.getLev(), 0);
 }
 
+TEST(kingDTest, kingConstructer) {
+    KingD kingTest;
+    EXPECT_EQ(kingTest.getLev(), 1);
+}
+
+TEST(forestTest, forestConstructer) {
+   Forest forestTest;
+    EXPECT_EQ(forestTest.getName(), "Forest");
+}
+
+TEST(desertTest, desertConstructer) {
+   Desert desertTest;
+    EXPECT_EQ(desertTest.getLev(), 3);
+}
+
+TEST(dungeonTest, dungeonConstructer) {
+    Dungeon dungeonTest;
+    EXPECT_EQ(dungeonTest.getLev(), 4);
+}
