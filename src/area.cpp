@@ -41,12 +41,7 @@ unsigned int area::getLev(){
 }
 
 unsigned int area::getEnmC(){
-    return enemyCount;
-}
-
-void area::changeEnmC(int newEnmC){
-    if (enemyCount + newEnmC >= 0) enemyCount += newEnmC;
-    else enemyCount =0;
+    return Enemies.size();
 }
 
 /*string area::getBossName(){
@@ -61,6 +56,22 @@ area::area(){
     areaName = "def";
     areaLevel = 0;
     bossName = "def";
+}
+
+void area::commonSubAreas(int selection){
+    switch (selection){
+        case 1:
+        cout << "Welcome to Cire's point and gold reduction shop!" << endl;
+        // Calls shop keeper, has selections
+        break;
+
+        case 2:
+        // Battle arena, or for combats generally
+        break;
+        
+        default:
+        break;
+    }
 }
 
 // talk thing

@@ -8,6 +8,7 @@ class KingD : public area {
 
     public:
       KingD();
+      void subAreas(int) override;
 };
 
 // add shopkeeper object for shop

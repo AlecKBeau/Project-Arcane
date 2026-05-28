@@ -8,4 +8,5 @@ class Dungeon : public area {
 
     public:
       Dungeon();
+      void subAreas(int) override;
 };

@@ -9,5 +9,6 @@ class Desert : public area  {
 
     public:
       Desert();
+      void subAreas(int) override;
       
 };
