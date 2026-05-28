@@ -17,7 +17,8 @@ class combatMenu : public menu {
 
         void outputMenu() override;
         void processCommand(char in) override;
-        void outputWeapons();
+        void outputBoxes();
+        void outputEquips();
         void outputHP();
 };
 

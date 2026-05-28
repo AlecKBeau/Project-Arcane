@@ -8,12 +8,14 @@ class Enemy : public Character {
     public:
         Enemy(string name);
         virtual int getAttackDamage();
+        virtual int getDefense();
         string getName();
         
     private:
         string name;
         string ability;
         int attackDamage;
+        int defense;
 };
 
 
