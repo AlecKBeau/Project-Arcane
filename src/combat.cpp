@@ -18,6 +18,7 @@ Combat::Combat(Player* player, Enemy* enemy) {
     this->currentTurn = 1;
 
 }
+
 void Combat::attack() {
 
     int damage = (rand() % 5) + 3;
@@ -107,5 +108,6 @@ bool Combat::flee() {
     return false;
 }
 
-
-
+int Combat::getTurn() {
+    return this->currentTurn;
+}

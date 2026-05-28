@@ -29,6 +29,10 @@ bool game::run() {
             loadFile loadGame;
             loadGame.loadChar(PC);
             loadGame.outputMenu();
+            this->bufferTimeMs(2000);
+            Enemy* enemy = new Enemy("Goblin");
+            combatMenu(PC, enemy);
+            delete enemy;
             this->changeState("quit"); // Change later
         } else if(this->game_state == "new") {
             newFile new_game;

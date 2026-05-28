@@ -41,6 +41,7 @@ ADD_LIBRARY(COMBAT_SOURCES OBJECT
 )
 
 ADD_LIBRARY(MENU_SOURCES OBJECT
+    src/combatMenu.cpp
     src/game.cpp
     src/loadFile.cpp
     src/mainMenu.cpp
@@ -76,6 +77,7 @@ ADD_EXECUTABLE(runViewTest
 ADD_EXECUTABLE(runMenuTests
     $<TARGET_OBJECTS:CHAR_SOURCES>
     $<TARGET_OBJECTS:ITEM_SOURCES>
+    $<TARGET_OBJECTS:COMBAT_SOURCES>
     $<TARGET_OBJECTS:MENU_SOURCES>
     tests/menuTests.cpp
 )

@@ -4,6 +4,7 @@ using namespace std;
 
 Character::Character(){
     this->currentHealth = 1;
+    this->maxHealth = 1;
     this->level = 1;
     this->currentXP = 0;
     this->requiredXP = 10;

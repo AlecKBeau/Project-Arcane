@@ -27,6 +27,20 @@ void combatPrint::printEnemyHP(string enemyName, int hp) {
     std::cout << enemyName << " HP: " << RED 
     << hp << RESET << std::endl;
 }
+
+void combatPrint::printHP(int HP, int MaxHP) { // HP output for both sides
+    std::cout << "HP: " << RESET << '<' << RED;
+    if(HP <= (1.0/8) * MaxHP) std::cout << "=       ";
+    else if(HP <= (1.0/4) * MaxHP) std::cout << "==      ";
+    else if(HP <= (3.0/8) * MaxHP) std::cout << "===     ";
+    else if(HP <= (1.0/2) * MaxHP) std::cout << "====    ";
+    else if(HP <= (5.0/8) * MaxHP) std::cout << "=====   ";
+    else if(HP <= (3.0/4) * MaxHP) std::cout << "======  ";
+    else if(HP < MaxHP) std::cout << "======= ";
+    else std::cout << "========";
+    std::cout << RESET << "> " << RESET << RED << HP << RESET << '/' << RED << MaxHP << RESET;
+}
+
 void combatPrint::printEnemyDefeated() {
     std::cout << GREEN << "Enemy defeated!\n" << RESET;
 }

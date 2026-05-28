@@ -10,6 +10,8 @@
 #include "warrior.h"
 #include "wizard.h"
 #include "thief.h"
+#include "enemy.h"
+#include "combatMenu.h"
 #include <fstream> // Needed to read and write files
 #include <filesystem> // Needed for proper folder/file placement
 #include "../jsonCompatibility/json.hpp" // Needed for c++ json integration

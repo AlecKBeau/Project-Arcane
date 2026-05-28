@@ -13,6 +13,7 @@
 #define CLRSCRL "\033[3J"
 #define ERASE   "\033[K"
 #define HOME    "\033[H"
+#define PURPLE  "\033[35m"
 #define BLUE    "\033[34m"
 #define YELLOW  "\033[33m"
 #define GREEN   "\033[32m"

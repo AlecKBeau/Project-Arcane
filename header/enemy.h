@@ -7,7 +7,7 @@ using namespace std;
 class Enemy : public Character {
     public:
         Enemy(string name);
-        virtual int getAttackDamage() = 0;
+        virtual int getAttackDamage();
         string getName();
         
     private:

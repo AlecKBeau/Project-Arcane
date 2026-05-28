@@ -11,9 +11,9 @@ class Combat {
 
         void attack(); //basic attack action
         void useSpecialAbility(); //player's ability based on character class (wizard, warrior, etc)
-
         bool flee(); //random chance to succeed
 
+        int getTurn(); // Return the current turn as an int
     private:
         int currentTurn; 
 
