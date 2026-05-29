@@ -1,17 +1,18 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "mainMenu.h"
-#include "loadFile.h"
-#include "newFile.h"
-#include "options.h"
-#include "inventory.h"
-#include "archer.h"
-#include "warrior.h"
-#include "wizard.h"
-#include "thief.h"
-#include "enemy.h"
-#include "combatMenu.h"
+#include "menus/mainMenu.h"
+#include "menus/loadFile.h"
+#include "menus/newFile.h"
+#include "menus/options.h"
+#include "items/inventory.h"
+#include "characters/archer.h"
+#include "characters/warrior.h"
+#include "characters/wizard.h"
+#include "characters/thief.h"
+#include "characters/enemy.h"
+#include "menus/combatMenu.h"
+
 #include <fstream> // Needed to read and write files
 #include <filesystem> // Needed for proper folder/file placement
 #include "../jsonCompatibility/json.hpp" // Needed for c++ json integration

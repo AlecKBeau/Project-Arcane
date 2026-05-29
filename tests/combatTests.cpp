@@ -1,10 +1,10 @@
 #include "gtest/gtest.h"
 
-#include "../header/combat.h"
-#include "../header/warrior.h"
-#include "../header/wizard.h"
-#include "../header/thief.h"
-#include "../header/archer.h"
+#include "../header/combat/combat.h"
+#include "../header/characters/warrior.h"
+#include "../header/characters/wizard.h"
+#include "../header/characters/thief.h"
+#include "../header/characters/archer.h"
 
 // --------------------------------------------------
 // Combat constructor test

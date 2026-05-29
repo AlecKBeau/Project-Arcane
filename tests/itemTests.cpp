@@ -1,6 +1,6 @@
 #include "gtest/gtest.h"
-#include "../header/inventory.h"
-#include "../header/itemPrinter.h"
+#include "../header/items/inventory.h"
+#include "../header/items/itemPrinter.h"
 
 TEST(itemTests, falseItem) {
     EXPECT_ANY_THROW(item noItem(999));

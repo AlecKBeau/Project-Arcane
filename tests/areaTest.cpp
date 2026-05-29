@@ -1,9 +1,9 @@
 #include "gtest/gtest.h"
-#include "../header/area.h"
-#include "../header/KingD.h"
-#include "../header/Forest.h"
-#include "../header/Desert.h"
-#include "../header/Dungeon.h"
+#include "../header/areas/area.h"
+#include "../header/areas/KingD.h"
+#include "../header/areas/Forest.h"
+#include "../header/areas/Desert.h"
+#include "../header/areas/Dungeon.h"
 
 TEST(kingDTest, kingConstructer) {
     KingD kingTest;

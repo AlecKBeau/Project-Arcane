@@ -1,5 +1,5 @@
-#include "../header/itemPrinter.h"
-#include "../header/inventory.h"
+#include "../header/items/itemPrinter.h"
+#include "../header/items/inventory.h"
 #include <iostream>
 
 #define RESET   "\033[0m"
