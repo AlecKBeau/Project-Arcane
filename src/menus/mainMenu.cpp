@@ -7,6 +7,8 @@ mainMenu::mainMenu() {
 void mainMenu::outputMenu() {
     std::cout << CLEAR << CLRSCRL << HOME; // Clear current screen, clear everything above screen, move cursor top left (home)
 
+    std::cout << BPURPLE << "\033[" << ((w.ws_col - 12) / 2) << "G" << "PROJECT ARCANE\n\n\n";
+
     std::cout << BLUE << std::setw((w.ws_col - 8) / 2 + 8) << "Continue" << RESET << std::endl;
     std::cout << std::setw((w.ws_col - 14) / 2 + 14) << "(Press 1 or C)";
 

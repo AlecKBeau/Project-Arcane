@@ -5,6 +5,7 @@ const std::string fileName = "savegame.json";
 
 game::game() {
     this->game_state = "main";
+    this->old_state = "";
     this->userIn = 0;
 }
 
@@ -14,68 +15,15 @@ bool game::run() {
         return 0;
     } else {
         if(this->game_state == "main") {
-            mainMenu main_menu;
-            do {
-                this->userIn = main_menu.getInput();
-            } while(!main_menu.getValidity());
-
-            if(this->userIn == '1') this->changeState("continue");
-            else if(this->userIn == '2') this->changeState("new");
-            else if(this->userIn == '3') this->changeState("options");
-            else if(this->userIn == '4') this->changeState("quit");
-            this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
+            this->runMainMenu();
         } else if(this->game_state == "continue") {
-            bool loaded = loadGame(folderName, fileName, PC);
-            loadFile loadGame;
-            if(loaded) {
-                loadGame.loadChar(PC);
-                loadGame.outputMenu();
-                this->bufferTimeMs(2000);
-                this->changeState("combat");
-            } else {
-                loadGame.noFile();
-                this->bufferTimeMs(1500);
-                this->changeState("main");
-            }
+            this->runContinue();
         } else if(this->game_state == "new") {
-            newFile new_game;
-            std::string playerChoice;
-            do {
-                this->userIn = new_game.getInput();
-            } while(!new_game.getValidity());
-
-            if(this->userIn == '5') this->changeState("main");
-            else {
-                if(new_game.getClass() == "Archer") PC = new Archer;
-                else if(new_game.getClass() == "Warrior") PC = new Warrior;
-                else if(new_game.getClass() == "Wizard") PC = new Wizard;
-                else if(new_game.getClass() == "Thief") PC = new Thief;
-                this->changeState("combat");
-            }
-
-            this->saveGame(folderName, fileName, PC);
-            this->bufferTimeMs(1500);
+            this->runNew();
         } else if(this->game_state == "options") {
-            options settings;
-            do {
-                this->userIn = settings.getInput();
-            } while(!settings.getValidity());
-
-            this->changeState("main");
-            this->bufferTimeMs(1500);
+            this->runOptions();
         } else if(this->game_state == "combat") {
-            Enemy* enemy = new Enemy("Goblin");
-            combatMenu thisCombat(PC, enemy);
-            do {
-                thisCombat.outputMenu();
-                this->userIn = thisCombat.getInput();
-                this->bufferTimeMs(5000);
-            } while(!(thisCombat.getValidity() || PC->getHealth() == 0));
-            delete enemy;
-            if(PC->getHealth() == 0) {
-                this->changeState("main");
-            } else this->changeState("quit"); // Change later
-            this->saveGame(folderName, fileName, PC); // If the player died, the save will be emptied out, otherwise it'll be saved
+            this->runCombat();
         }
         return 1;
     }
@@ -105,7 +53,10 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
         saveJson["armor"] = *(pc->getArmor());
         if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
         else saveJson["inventory"] = nullptr;
-    } else delete pc;
+    } else {
+        delete PC;
+        PC = nullptr;
+    }
 
     std::ofstream file(savePath);
     if(file.is_open()) {
@@ -143,5 +94,89 @@ bool game::loadGame(const std::string folder, const std::string fileName, Player
         return true;
     } else {
         return false;
+    }
+}
+
+void game::runMainMenu() {
+    mainMenu main_menu;
+    do {
+        this->userIn = main_menu.getInput();
+    } while(!main_menu.getValidity());
+
+    if(this->userIn == '1') this->changeState("continue");
+    else if(this->userIn == '2') this->changeState("new");
+    else if(this->userIn == '3') this->changeState("options");
+    else if(this->userIn == '4') this->changeState("quit");
+    this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
+}
+
+void game::runOptions() {
+    options settings;
+    do {
+        this->userIn = settings.getInput();
+    } while(!settings.getValidity());
+
+    this->changeState("main");
+    this->bufferTimeMs(1500);
+}
+
+void game::runContinue() {
+    bool loaded = loadGame(folderName, fileName, PC);
+    loadFile loadGame;
+    if(loaded) {
+        loadGame.loadChar(PC);
+        loadGame.outputMenu();
+        this->bufferTimeMs(2000);
+        this->changeState("combat");
+    } else {
+        loadGame.noFile();
+        this->bufferTimeMs(1500);
+        this->changeState("main");
+    }
+}
+
+void game::runNew() {
+    newFile new_game;
+    std::string playerChoice;
+    do {
+        this->userIn = new_game.getInput();
+    } while(!new_game.getValidity());
+
+    if(this->userIn == '5') this->changeState("main");
+    else {
+        if(new_game.getClass() == "Archer") PC = new Archer;
+        else if(new_game.getClass() == "Warrior") PC = new Warrior;
+        else if(new_game.getClass() == "Wizard") PC = new Wizard;
+        else if(new_game.getClass() == "Thief") PC = new Thief;
+        this->changeState("combat");
+    }
+
+    this->saveGame(folderName, fileName, PC);
+    this->bufferTimeMs(1500);
+}
+
+void game::runCombat() {
+    Enemy* enemy = new Enemy("Goblin");
+    combatMenu thisCombat(PC, enemy);
+    do {
+        thisCombat.outputMenu();
+        this->userIn = thisCombat.getInput();
+        if(this->userIn == 27) this->runPause();
+        else this->bufferTimeMs(3000);
+    } while(!(thisCombat.getValidity() || PC->getHealth() == 0));
+    delete enemy;
+    if(PC->getHealth() == 0) {
+        this->changeState("main");
+    } else this->changeState("quit"); // Change later
+    this->saveGame(folderName, fileName, PC); // If the player died, the save will be emptied out, otherwise it'll be saved
+}
+
+void game::runPause() {
+    pauseMenu paused;
+    do {
+        this->userIn = paused.getInput();
+    } while(!paused.getValidity());
+    if(this->userIn != 27) {
+        this->bufferTimeMs(1000);
     }
 }

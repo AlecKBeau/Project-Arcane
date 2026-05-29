@@ -14,6 +14,7 @@
 #define ERASE    "\033[K"
 #define HOME     "\033[H"
 #define PURPLE   "\033[35m"
+#define BPURPLE  "\033[1;95m"
 #define BLUE     "\033[34m"
 #define YELLOW   "\033[33m"
 #define GREEN    "\033[32m"
