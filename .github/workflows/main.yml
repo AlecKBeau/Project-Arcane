@@ -42,7 +42,11 @@ jobs:
     - name: Run view test
       run: ./bin/runViewTest
 
+    # Runs the area test
+    - name: Run area test
+      run: ./bin/runAreaTests
+
     # Runs the menu test with a fake terminal
     - name: Run New Game
-      run: echo -e "3\e23\n\e2\n\n2222" | script -q -c "./bin/runMenuTests" /dev/null
+      run: echo -e "3 \e 2 3 \n \e 2 \n \n 2 2 2 2" | script -q -c "./bin/runMenuTests" /dev/null
       # echo types into the terminal. -e allows escape. -q and /dev/null prevent extra wording and files when it runs
