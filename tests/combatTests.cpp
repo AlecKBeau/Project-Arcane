@@ -7,26 +7,6 @@
 #include "../header/archer.h"
 
 // --------------------------------------------------
-// Mock enemy class for testing
-// --------------------------------------------------
-
-class TestEnemy : public Enemy {
-
-    public:
-
-        TestEnemy() : Enemy("Training Dummy") {
-
-            setMaxHealth(50);
-            modifyHealth(49); // total HP becomes 50
-        }
-
-        int getAttackDamage() override {
-
-            return 5;
-        }
-};
-
-// --------------------------------------------------
 // Combat constructor test
 // --------------------------------------------------
 
@@ -34,13 +14,13 @@ TEST(combatTests, constructorWorks) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Enemy enemy("Goblin");
 
     Combat battle(&player, &enemy);
 
     EXPECT_EQ(player.getHealth(), 16);
 
-    EXPECT_EQ(enemy.getHealth(), 50);
+    EXPECT_EQ(enemy.getHealth(), 10);
 }
 
 // --------------------------------------------------
@@ -51,7 +31,7 @@ TEST(combatTests, attackReducesHealth) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Enemy enemy("Goblin");
 
     Combat battle(&player, &enemy);
 
@@ -70,7 +50,7 @@ TEST(combatTests, abilityReducesHealth) {
 
     Wizard player;
 
-    TestEnemy enemy;
+    Enemy enemy("Goblin");
 
     Combat battle(&player, &enemy);
 
@@ -89,7 +69,7 @@ TEST(combatTests, gainXPAfterKill) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Enemy enemy("Goblin");
 
     Combat battle(&player, &enemy);
 
@@ -111,7 +91,7 @@ TEST(combatTests, fleeReturnsBool) {
 
     Archer player;
 
-    TestEnemy enemy;
+    Enemy enemy("Goblin");
 
     Combat battle(&player, &enemy);
 

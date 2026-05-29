@@ -5,7 +5,7 @@ Enemy::Enemy(string playerType) {
     this->name = playerType;
     this->ability = "Critical Attack!";
     this->attackDamage = 4;
-    this->defense = 2;
+    this->defense = 1;
     this->abilityDmg = 7;
     this->chance = 70;
     this->setMaxHealth(10);
