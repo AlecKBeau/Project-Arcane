@@ -105,7 +105,7 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
         saveJson["armor"] = *(pc->getArmor());
         if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
         else saveJson["inventory"] = nullptr;
-    }
+    } else delete pc;
 
     std::ofstream file(savePath);
     if(file.is_open()) {
