@@ -25,15 +25,18 @@ bool game::run() {
             else if(this->userIn == '4') this->changeState("quit");
             this->bufferTimeMs(1000); // Keep output for 1 second before changing screen
         } else if(this->game_state == "continue") {
-            loadGame(folderName, fileName, PC);
+            bool loaded = loadGame(folderName, fileName, PC);
             loadFile loadGame;
-            loadGame.loadChar(PC);
-            loadGame.outputMenu();
-            this->bufferTimeMs(2000);
-            Enemy* enemy = new Enemy("Goblin");
-            combatMenu(PC, enemy);
-            delete enemy;
-            this->changeState("quit"); // Change later
+            if(loaded) {
+                loadGame.loadChar(PC);
+                loadGame.outputMenu();
+                this->bufferTimeMs(2000);
+                this->changeState("combat");
+            } else {
+                loadGame.noFile();
+                this->bufferTimeMs(1500);
+                this->changeState("main");
+            }
         } else if(this->game_state == "new") {
             newFile new_game;
             std::string playerChoice;
@@ -47,7 +50,7 @@ bool game::run() {
                 else if(new_game.getClass() == "Warrior") PC = new Warrior;
                 else if(new_game.getClass() == "Wizard") PC = new Wizard;
                 else if(new_game.getClass() == "Thief") PC = new Thief;
-                this->changeState("quit"); // Change when implemented
+                this->changeState("combat");
             }
 
             this->saveGame(folderName, fileName, PC);
@@ -60,8 +63,19 @@ bool game::run() {
 
             this->changeState("main");
             this->bufferTimeMs(1500);
-        } else if(this->game_state == "play") {
-            
+        } else if(this->game_state == "combat") {
+            Enemy* enemy = new Enemy("Goblin");
+            combatMenu thisCombat(PC, enemy);
+            do {
+                thisCombat.outputMenu();
+                this->userIn = thisCombat.getInput();
+                this->bufferTimeMs(5000);
+            } while(!(thisCombat.getValidity() || PC->getHealth() == 0));
+            delete enemy;
+            if(PC->getHealth() == 0) {
+                this->changeState("main");
+            } else this->changeState("quit"); // Change later
+            this->saveGame(folderName, fileName, PC); // If the player died, the save will be emptied out, otherwise it'll be saved
         }
         return 1;
     }
@@ -80,16 +94,18 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     nlohmann::json saveJson;
-    saveJson["player_name"] = pc->getName();
-    saveJson["player_level"] = pc->getLevel();
-    saveJson["health"] = pc->getHealth();
-    saveJson["max_HP"] = pc->getMaxHealth();
-    saveJson["XP"] = pc->getXP();
-    saveJson["level_Up_XP"] = pc->getReqXP();
-    saveJson["weapon"] = *(pc->getWeapon());
-    saveJson["armor"] = *(pc->getArmor());
-    if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
-    else saveJson["inventory"] = nullptr;
+    if(pc->getHealth() > 0) {
+        saveJson["player_name"] = pc->getName();
+        saveJson["player_level"] = pc->getLevel();
+        saveJson["health"] = pc->getHealth();
+        saveJson["max_HP"] = pc->getMaxHealth();
+        saveJson["XP"] = pc->getXP();
+        saveJson["level_Up_XP"] = pc->getReqXP();
+        saveJson["weapon"] = *(pc->getWeapon());
+        saveJson["armor"] = *(pc->getArmor());
+        if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
+        else saveJson["inventory"] = nullptr;
+    }
 
     std::ofstream file(savePath);
     if(file.is_open()) {
@@ -97,7 +113,7 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
     }
 }
 
-void game::loadGame(const std::string folder, const std::string fileName, Player*& pc) { // Will modify the PC pointer
+bool game::loadGame(const std::string folder, const std::string fileName, Player*& pc) { // Will modify the PC pointer
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     std::ifstream file(savePath);
@@ -108,18 +124,24 @@ void game::loadGame(const std::string folder, const std::string fileName, Player
     nlohmann::json saveJson;
     file >> saveJson;
 
-    std::string name = saveJson.value("player_name", "Bob");
-    if(name == "Archer") pc = new Archer;
-    else if(name == "Warrior") pc = new Warrior;
-    else if (name == "Wizard") pc = new Wizard;
-    else pc = new Thief;
-    pc->setLevel(saveJson.value("player_level", 1));
-    pc->setMaxHealth(saveJson.value("max_HP", 10));
-    pc->setHealth(saveJson.value("health", 1));
-    pc->modifyXP(-(pc->getXP()));
-    pc->modifyXP(saveJson.value("XP", 0));
-    pc->modifyReqXP(saveJson.value("level_Up_XP", 50));
-    saveJson.at("weapon").get_to(*(pc->getWeapon()));
-    saveJson.at("armor").get_to(*(pc->getArmor()));
-    saveJson.at("inventory").get_to(*(pc->getInventory()));
+    if(!saveJson.empty()) {
+        std::string name = saveJson.value("player_name", "Bob");
+        if(name == "Archer") pc = new Archer;
+        else if(name == "Warrior") pc = new Warrior;
+        else if (name == "Wizard") pc = new Wizard;
+        else pc = new Thief;
+        pc->setLevel(saveJson.value("player_level", 1));
+        pc->setMaxHealth(saveJson.value("max_HP", 10));
+        pc->setHealth(saveJson.value("health", 1));
+        pc->modifyXP(-(pc->getXP()));
+        pc->modifyXP(saveJson.value("XP", 0));
+        pc->modifyReqXP(saveJson.value("level_Up_XP", 50));
+        saveJson.at("weapon").get_to(*(pc->getWeapon()));
+        saveJson.at("armor").get_to(*(pc->getArmor()));
+        saveJson.at("inventory").get_to(*(pc->getInventory()));
+
+        return true;
+    } else {
+        return false;
+    }
 }

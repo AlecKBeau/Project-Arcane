@@ -9,11 +9,13 @@ class Character {
     public:
         Character();
         virtual ~Character() = default;
+
         void modifyHealth(int);
         int getHealth();
         void setHealth(int);
         void setMaxHealth(int);
         int getMaxHealth();
+
         void setLevel(int);
         int getLevel();
         void modifyXP(int);

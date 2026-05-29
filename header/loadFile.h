@@ -19,6 +19,7 @@ class loadFile : public menu {
         void outputMenu() override;
         void processCommand(char in) override;
         void loadChar(Player* load);
+        void noFile();
 };
 
 #endif // LOADFILE_H

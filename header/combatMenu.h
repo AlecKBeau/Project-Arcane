@@ -4,6 +4,7 @@
 #include "menu.h"
 #include "combatPrint.h"
 #include "combat.h"
+#include "itemPrinter.h"
 
 class combatMenu : public menu {
     private:
@@ -11,15 +12,17 @@ class combatMenu : public menu {
         Enemy* enemy;
         Combat* thisCombat;
         combatPrint printer;
+
+        void outputBoxes();
+        void outputEquips();
+        void outputHP();
+        void combatBuffer();
     public:
         combatMenu(Player* aPlayer, Enemy* anEnemy);
         ~combatMenu();
 
         void outputMenu() override;
         void processCommand(char in) override;
-        void outputBoxes();
-        void outputEquips();
-        void outputHP();
 };
 
 #endif // COMBATMENU_H

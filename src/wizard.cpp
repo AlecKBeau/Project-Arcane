@@ -20,7 +20,6 @@ string Wizard::getAbility() {
 }
 
 int Wizard::getAbilityDamage() {
-    // weapons needed for ability damage
     // ability damage = weapon damage + spell damage
-    return 0;
+    return this->myWeapon->getHigh() + 5;
 }

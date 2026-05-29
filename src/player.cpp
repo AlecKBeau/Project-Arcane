@@ -47,3 +47,7 @@ void Player::setArmor(int slot) {
 void Player::setInventory(inventory inv) {
     *(this->myInventory) = inv;
 }
+
+void Player::takeDamage(int dmg) {
+    this->modifyHealth(-(dmg - this->getArmor()->getDef()));
+}

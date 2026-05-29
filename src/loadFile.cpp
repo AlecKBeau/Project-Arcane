@@ -37,3 +37,9 @@ void loadFile::processCommand(char in) {
 void loadFile::loadChar(Player* load) {
     this->loadedChar = load;
 }
+
+void loadFile::noFile() {
+    std::cout << CLEAR << CLRSCRL << HOME;
+    std::cout << RED << "\033[" << ((w.ws_col - 13) / 2) << "G" << "No File Found\n\n";
+    std::cout << "\033[" << ((w.ws_col - 22) / 2) << "G" << "Returning to Main Menu\n";
+}

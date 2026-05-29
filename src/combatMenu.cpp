@@ -4,7 +4,7 @@ combatMenu::combatMenu(Player* aPlayer, Enemy* anEnemy) {
     this->player = aPlayer;
     this->enemy = anEnemy;
     this->thisCombat = new Combat(this->player, this->enemy);
-    this->resetScreen();
+    this->softReset();
 }
 
 combatMenu::~combatMenu() {
@@ -23,11 +23,40 @@ void combatMenu::outputMenu() {
 
     this->outputEquips();
     this->outputHP();
-    std::cout << "\n\n\n\n";
+    std::cout << "\n\n";
+    
+    std::cout << std::setw((w.ws_col - 9) / 2 + 9) << "1. Attack" << "\n\n";
+    std::cout << std::setw((w.ws_col - 14) / 2 + 14) << "2. Use Ability" << "\n\n";
+    std::cout << std::setw((w.ws_col - 11) / 2 + 11) << "3. Use Item" << "\n\n";
+    std::cout << std::setw((w.ws_col - 7) / 2 + 7) << "4. Flee" << "\n\n";
+    std::cout << std::setw((w.ws_col - 13) / 2 + 13) << "Your Choice: ";
 }
 
 void combatMenu::processCommand(char in) {
-
+    if(in == '1') {
+        std::cout << '\r' << ERASE << BLUE << std::setw((w.ws_col - 7) / 2 + 7) << "Attack!" << RESET << "\n\n";
+        this->combatBuffer();
+        this->thisCombat->attack();
+        if(this->enemy->getHealth() == 0) this->valid = 1;
+        else this->thisCombat->enemyTurn();
+    } else if(in == '2') {
+        std::cout << '\r' << ERASE << BLUE << std::setw((w.ws_col - 8) / 2 + 8) << "Ability!" << RESET << "\n\n";
+        this->combatBuffer();
+        this->thisCombat->useSpecialAbility();
+        if(this->enemy->getHealth() == 0) this->valid = 1;
+        else this->thisCombat->enemyTurn();
+    } else if(in == '3') {
+        std::cout << '\r' << ERASE << BLUE << std::setw((w.ws_col - 17) / 2 + 17) << "Opening Inventory" << RESET << "\n\n";
+        this->combatBuffer();
+        itemPrinter print;
+        print.printInventory(this->player->getInventory(), 'P');
+    } else if(in == '4') {
+        std::cout << '\r' << ERASE << BLUE << std::setw((w.ws_col - 14) / 2 + 14) << "Trying to Flee" << RESET << "\n\n";
+        this->combatBuffer();
+        bool flee = this->thisCombat->flee();
+        if(flee) this->valid = 1;
+        else this->thisCombat->enemyTurn();
+    }
 }
 
 void combatMenu::outputBoxes() {
@@ -41,14 +70,14 @@ void combatMenu::outputBoxes() {
     for (unsigned i = 0; i < 40; i++) std::cout << SIDE;
     std::cout << TOPRIGHT;
 
-    for (unsigned i = 1; i <= 10; i++) { // Draw both vertical walls per row
+    for (unsigned i = 1; i <= 7; i++) { // Draw both vertical walls per row
         int currentRow = startRow + i;
         std::cout << "\033[" << currentRow << ";" << startCol << "H" << UPRIGHT; // left
         std::cout << "\033[" << currentRow << ";" << (startCol + 41) << "H" << UPRIGHT; // right
     }
 
     // Draw bottom row
-    int bottomRow = startRow + 11;
+    int bottomRow = startRow + 8;
     std::cout << "\033[" << bottomRow << ";" << startCol << "H" << BOTLEFT;
     for (unsigned i = 0; i < 40; i++) std::cout << SIDE;
     std::cout << BOTRIGHT;
@@ -68,7 +97,7 @@ void combatMenu::outputEquips() {
     std::cout << GREEN << "\033[21G" << "Armor: " << RESET << anArmor->getName() << " (" << PURPLE << anArmor->getDef();
     std::cout << RESET << ')';
     std::cout << RED << "\033[" << w.ws_col - 59 << "G" << "Defense: " << RESET;
-    std::cout << PURPLE << this->enemy->getDefense() << '-' << this->enemy->getDefense() + 2 << RESET << "\n\n";
+    std::cout << PURPLE << this->enemy->getDefense() << RESET << "\n\n";
 }
 
 void combatMenu::outputHP() {
@@ -81,4 +110,8 @@ void combatMenu::outputHP() {
     std::cout << RED << "\033[" << w.ws_col - 59 << "G";
     this->printer.printHP(HP, MaxHP);
     std::cout << std::endl;
+}
+
+void combatMenu::combatBuffer() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 }
