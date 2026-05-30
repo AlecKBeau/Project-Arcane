@@ -19,7 +19,6 @@ class area {
     //vector<Enemy> getEnemies();
     Enemy* getEnemy(); //Gives an enemy to fight from Enemies vector
     virtual void subAreas(int) = 0; // Unique sub sreas withen the class. Eg castle
-    void commonSubAreas(int); // Shared sub areas. Eg shop
     
     // string override talk();
 

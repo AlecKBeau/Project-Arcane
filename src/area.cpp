@@ -58,7 +58,7 @@ area::area(){
     bossName = "def";
 }
 
-void area::commonSubAreas(int selection){
+/*void area::commonSubAreas(int selection){
     switch (selection){
         case 1:
         cout << "Welcome to Cire's point and gold reduction shop!" << endl;
@@ -72,7 +72,7 @@ void area::commonSubAreas(int selection){
         default:
         break;
     }
-}
+}*/
 
 // talk thing
 // enemy type implementation

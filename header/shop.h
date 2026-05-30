@@ -1,0 +1,13 @@
+#pragma once
+#include <iostream>
+#include "shopkeeper.h"
+#include "itemList.h"
+
+// Shop area
+class shop {
+    public:
+    void insideShop(); // Takes the player to the shop
+
+    private:
+    Shopkeeper* shopK; // Holds the shopkeeper object
+};
