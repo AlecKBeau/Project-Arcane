@@ -6,6 +6,8 @@
 // Shop area
 class shop {
     public:
+    shop();
+    ~shop();
     void insideShop(); // Takes the player to the shop
 
     private:
