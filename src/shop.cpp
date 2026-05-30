@@ -2,12 +2,11 @@
 #include "../header/itemPrinter.h"
 
 shop::shop(){
-    shopK = new Shopkeeper();
+    
 }
 
 shop::~shop(){
-    delete shopK;
-    shopK = nullptr;
+   
 }
 
 void shop::insideShop(){

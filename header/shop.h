@@ -11,5 +11,5 @@ class shop {
     void insideShop(); // Takes the player to the shop
 
     private:
-    Shopkeeper* shopK; // Holds the shopkeeper object
+    Shopkeeper shopK(); // Holds the shopkeeper object
 };
