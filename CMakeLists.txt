@@ -83,6 +83,8 @@ ADD_EXECUTABLE(runAreaTests
     src/Desert.cpp
     src/Dungeon.cpp
     src/KingD.cpp
+    src/shop.cpp
+    src/battleArena.cpp
     tests/areaTest.cpp
 )
 
