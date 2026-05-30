@@ -17,6 +17,19 @@ class weapon : public item {
         std::string getType(); // Return the weapon type as a string
         int getLev(); // Returns the level as an int
         void enhance(); // Enhances the weapon
+
+        friend void to_json(nlohmann::json& j, const weapon& aWeapon) {
+            j = nlohmann::json{
+                {"id", aWeapon.ID},
+                {"item_level", aWeapon.level}
+            };
+        }
+        friend void from_json(const nlohmann::json& j, weapon& aWeapon) {
+            int ID = j.value("id", -1);
+            int level = j.value("item_level", 0);
+            aWeapon = weapon(ID);
+            for(unsigned i = 0; i < level; i++) aWeapon.enhance();
+        }
 };
 
 #endif // WEAPON_H

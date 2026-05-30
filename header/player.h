@@ -25,13 +25,14 @@ class Player : public Character {
         armor* getArmor();
         void setArmor(int slot);
         void setInventory(inventory);
-
+        void takeDamage(int);
     private:
         string name;
         string ability;
         inventory* myInventory = new inventory;
-        weapon* myWeapon;
-        armor* myArmor;
+    protected:
+        weapon* myWeapon = nullptr;
+        armor* myArmor = nullptr;
 
 };
 

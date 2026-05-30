@@ -1,10 +1,5 @@
 #include "../header/combat.h"
 
-#include "../header/warrior.h"
-#include "../header/wizard.h"
-#include "../header/thief.h"
-#include "../header/archer.h"
-
 #include <ctime>
 #include <cstdlib>
 
@@ -13,99 +8,109 @@ using namespace std;
 Combat::Combat(Player* player, Enemy* enemy) {
     this->player = player;
     this->enemy = enemy;
-
     //combat always starts at turn 1
+    srand(static_cast<unsigned int>(time(0))); // Creates actual random using time
     this->currentTurn = 1;
-
 }
+
 void Combat::attack() {
-
-    int damage = (rand() % 5) + 3;
-
-    enemy->modifyHealth(-damage);
-
-    printer.printAttack(player->getName(), 
-    enemy->getName(), damage);
-
-    printer.printEnemyHP(enemy->getName(), enemy->getHealth());
-
-    if(enemy->getHealth() <= 0) {
-        printer.printEnemyDefeated();
-
-        int xpGain = (rand() % 26) + 15;
-
-        player->modifyXP(xpGain);
-        
-        printer.printXP(xpGain, player->getXP());
+    int damage = 0;
+    if(this->player->getName() == "Warrior") {
+        int range = this->player->getWeapon()->getHigh() - this->player->getWeapon()->getLow();
+        damage = (rand() % range) + this->player->getWeapon()->getLow();
+    } else if(this->player->getName() == "Archer") {
+        // NEEDS FIXING FOR MELEE/RANGE
+        damage = this->player->getWeapon()->getLow();
+    } else if(this->player->getName() == "Wizard") {
+        // ALSO NEEDS FIXES FOR SPELLS
+        damage = this->player->getWeapon()->getLow();
+    } else {
+        damage = this->player->getWeapon()->getLow();
     }
 
-    currentTurn++;
+    enemy->takeDamage(damage);
+
+    printer.printAttack(player->getName(), enemy->getName(), damage - enemy->getDefense());
+    printer.printEnemyHP(enemy->getName(), enemy->getHealth(), enemy->getMaxHealth());
+
+    if(enemy->getHealth() == 0) {
+        printer.printEnemyDefeated();
+
+        int xpGain = (rand() % 15) + this->enemy->getXP();
+        player->modifyXP(xpGain);
+        printer.printXP(xpGain, player->getXP(), player->getReqXP());
+    }
 }
+
 void Combat::useSpecialAbility() {
     int damage = 0;
 
-    //warrior ability
-    if(dynamic_cast<Warrior*>(player)) {
+    if(Warrior* warrior = dynamic_cast<Warrior*>(player)) { // warrior ability
         //heavy attack
-        damage = (rand() % 6) + 8;
-    }
-    //archer ability
-    else if(dynamic_cast<Archer*>(player)) {
+        damage = warrior->getAbilityDamage();
+    } else if(Archer* archer = dynamic_cast<Archer*>(player)) { // archer ability
         //multi-arrow 
-        damage = (rand() % 8) + 6;
-    }
-    //wizard ability
-    else if(dynamic_cast<Wizard*>(player)) {
+        damage = archer->getAbilityDamage();
+    } else if(Wizard* wizard = dynamic_cast<Wizard*>(player)) { // wizard ability
         //magic burst
-        damage = (rand() % 10) + 10;
-    }
-    //thief ability
-    else if(dynamic_cast<Thief*>(player)) {
+        damage = wizard->getAbilityDamage();
+    } else if(Thief* thief = dynamic_cast<Thief*>(player)) { // thief ability
         //crit strike
-        int critChance = rand() % 100;
+        int crit = rand() % 100;
 
-        if(critChance < 50) {
-            damage = 20;
-        }
-        else {
-            damage = 8;
+        if(crit < thief->getAbilityChance()) {
+            damage = thief->getWeapon()->getHigh();
+        } else {
+            damage = thief->getWeapon()->getLow() / 2;
         }
     }
-    enemy->modifyHealth(-damage);
+    enemy->takeDamage(damage);
     
-    printer.printAbility(player->getName(),
-    player->getAbility(), damage);
-
-    printer.printEnemyHP(enemy->getName(), 
-    enemy->getHealth());
-
+    printer.printAbility(player->getName(), player->getAbility(), damage - enemy->getDefense());
+    printer.printEnemyHP(enemy->getName(), enemy->getHealth(), enemy->getMaxHealth());
     //reward xp
-    if(enemy->getHealth() <= 0) {
+    if(enemy->getHealth() == 0) {
         printer.printEnemyDefeated();
 
-        int xpGain = (rand() % 26) + 15;
-
+        int xpGain = (rand() % 15) + this->enemy->getXP();
         player->modifyXP(xpGain);
-
-        printer.printXP(xpGain, player->getXP());
-
+        printer.printXP(xpGain, player->getXP(), player->getReqXP());
     }
-    currentTurn++;
 }
-bool Combat::flee() {
 
+bool Combat::flee() {
     //random number from 0-99
     int fleeChance = rand() % 100;
 
     if(fleeChance < 50) {
         printer.printFleeSuccess();
-
         return true;
     }
     printer.printFleeFail();
-    
     return false;
 }
 
+void Combat::enemyTurn() {
+    int damage = 0;
+    if((rand() % 100) <= enemy->getChance()) {
+        damage = (rand() % 3) + enemy->getAttackDamage();
 
+        player->takeDamage(damage);
+        printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());
+        printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
+    } else {
+        damage = enemy->getAbilityDmg();
 
+        player->takeDamage(damage);
+        printer.printAbility(enemy->getName(), enemy->getAbility(), damage - player->getArmor()->getDef());
+        printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
+    }
+    if(player->getHealth() == 0) {
+        printer.printDeath();
+    }
+    currentTurn++; // Change turn after the enemy attacks
+}
+
+int Combat::getTurn() {
+    return this->currentTurn;
+}

@@ -7,6 +7,8 @@ Wizard::Wizard() : Player("Wizard") {
     this->setHealth(getMaxHealth());
     this->modifyReqXP(50);
     this->setAbility();
+    this->myWeapon = new weapon(3);
+    this->myArmor = new armor(11);
 }
 
 void Wizard::setAbility() {
@@ -18,7 +20,6 @@ string Wizard::getAbility() {
 }
 
 int Wizard::getAbilityDamage() {
-    // weapons needed for ability damage
     // ability damage = weapon damage + spell damage
-    return 0;
+    return this->myWeapon->getHigh() + 5;
 }

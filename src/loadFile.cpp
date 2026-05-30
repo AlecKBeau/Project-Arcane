@@ -22,6 +22,10 @@ void loadFile::outputMenu() {
     std::cout << "Level: " << this->loadedChar->getLevel() << std::endl;
     std::cout << "Max HP: " << this->loadedChar->getMaxHealth() << std::endl;
     std::cout << "Current HP: " << this->loadedChar->getHealth() << std::endl;
+    std::cout << "Req XP: " << this->loadedChar->getReqXP() << std::endl;
+    std::cout << "Current XP: " << this->loadedChar->getXP() << std::endl;
+    std::cout << "Weapon: " << this->loadedChar->getWeapon()->getName() << std::endl;
+    std::cout << "Armor: " << this->loadedChar->getArmor()->getName() << std::endl;
     std::cout << "Ability: " << this->loadedChar->getAbility() << std::endl << std::endl;
     statPrint.printInventory(this->loadedChar->getInventory(), 'P');
 }
@@ -32,4 +36,10 @@ void loadFile::processCommand(char in) {
 
 void loadFile::loadChar(Player* load) {
     this->loadedChar = load;
+}
+
+void loadFile::noFile() {
+    std::cout << CLEAR << CLRSCRL << HOME;
+    std::cout << RED << "\033[" << ((w.ws_col - 13) / 2) << "G" << "No File Found\n\n";
+    std::cout << "\033[" << ((w.ws_col - 22) / 2) << "G" << "Returning to Main Menu\n";
 }

@@ -2,25 +2,26 @@
 #define COMBATPRINT_H
 
 #include <string>
+#include <sys/ioctl.h>
+#include <unistd.h>
 
 using namespace std;
 
 class combatPrint {
+    private:
+        struct winsize w;
     public:
+        combatPrint();
+        
         void printAttack(string playerName, string enemyName, int damage);
-
         void printAbility(string playerName, string abilityName, int damage);
-
-        void printEnemyHP(string enemyName, int hp);
-
+        void printEnemyHP(string enemyName, int hp, int maxHP);
+        void printHP(int HP, int MaxHP);
         void printEnemyDefeated();
-
-        void printXP(int gainedXP, int totalXP);
-
+        void printXP(int gainedXP, int totalXP, int reqXP);
         void printFleeSuccess();
-
         void printFleeFail();
-    
+        void printDeath();
 };
 
 #endif

@@ -10,6 +10,8 @@
 #include "warrior.h"
 #include "wizard.h"
 #include "thief.h"
+#include "enemy.h"
+#include "combatMenu.h"
 #include <fstream> // Needed to read and write files
 #include <filesystem> // Needed for proper folder/file placement
 #include "../jsonCompatibility/json.hpp" // Needed for c++ json integration
@@ -26,7 +28,7 @@ class game {
         void changeState(std::string nextState);
         void bufferTimeMs(int time);
         void saveGame(const std::string folder, const std::string fileName, Player* pc);
-        void loadGame(const std::string folder, const std::string fileName, Player*& pc);
+        bool loadGame(const std::string folder, const std::string fileName, Player*& pc);
 };
 
 #endif // GAME_H

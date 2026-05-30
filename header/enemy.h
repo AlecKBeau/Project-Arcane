@@ -7,13 +7,20 @@ using namespace std;
 class Enemy : public Character {
     public:
         Enemy(string name);
-        virtual int getAttackDamage() = 0;
+        virtual int getAttackDamage();
+        virtual int getDefense();
         string getName();
-        
+        string getAbility();
+        void takeDamage(int);
+        int getAbilityDmg();
+        int getChance();
     private:
         string name;
         string ability;
         int attackDamage;
+        int defense;
+        int abilityDmg; // Change later
+        int chance; // Chance to pick between normal or special attack
 };
 
 
