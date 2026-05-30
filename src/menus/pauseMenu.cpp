@@ -27,10 +27,26 @@ void pauseMenu::outputMenu() {
 }
 
 void pauseMenu::processCommand(char in) {
-    if(in == 27) {
+    if(in == '5' || in == 'Q' || in == 'q') {
+        std::cout << '\r' << ERASE;
         this->valid = 1;
+        this->input = '5';
+    } else if(in == '4' || in == 'O' || in == 'o') {
+        std::cout << '\r' << ERASE;
+        this->input = '4';
+    } else if(in == '3' || in == 'L' || in == 'l') {
+        std::cout << '\r' << ERASE;
+        this->valid = 1;
+        this->input = '3';
+    } else if(in == '2' || in == 'S' || in == 's') {
+        std::cout << '\r' << ERASE;
+        this->valid = 1;
+        this->input = '2';
+    } else if(in == '1' || in == 'C' || in == 'c' || in == 27) {
+        std::cout << '\r' << ERASE;
+        this->valid = 1;
+        this->input = '1';
     }
-    // Other options
 }
 
 void pauseMenu::drawBox() {
@@ -41,14 +57,14 @@ void pauseMenu::drawBox() {
     for (unsigned i = 0; i < 60; i++) std::cout << SIDE;
     std::cout << TOPRIGHT;
 
-    for (unsigned i = 1; i <= 18; i++) { // Draw both vertical walls per row
+    for (unsigned i = 1; i <= 16; i++) { // Draw both vertical walls per row
         int currentRow = startRow + i;
         std::cout << "\033[" << currentRow << ";" << startCol << "H" << UPRIGHT; // left
         std::cout << "\033[" << currentRow << ";" << (startCol + 61) << "H" << UPRIGHT; // right
     }
 
     // Draw bottom row
-    int bottomRow = startRow + 19;
+    int bottomRow = startRow + 17;
     std::cout << "\033[" << bottomRow << ";" << startCol << "H" << BOTLEFT;
     for (unsigned i = 0; i < 60; i++) std::cout << SIDE;
     std::cout << BOTRIGHT;

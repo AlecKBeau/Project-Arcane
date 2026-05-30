@@ -4,7 +4,7 @@ loadFile::loadFile() {
     this->softReset();
 
     std::cout << CLEAR << CLRSCRL << HOME;
-    std::cout << std::setw((w.ws_col - 21) / 2 + 21) << "Continuing Saved File" << std::flush; // Outputs without waiting for \n
+    std::cout << "\033[" << ((w.ws_col - 19) / 2) << "G" << "Loading A Save File" << std::flush; // Outputs without waiting for \n
     for(unsigned i = 0; i < 3; i++) {
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
         std::cout << '.' << std::flush;
@@ -18,20 +18,41 @@ loadFile::loadFile() {
 void loadFile::outputMenu() {
     std::cout << CLEAR << CLRSCRL << HOME;
     itemPrinter statPrint;
-    std::cout << "Class: " << this->loadedChar->getName() << std::endl;
-    std::cout << "Level: " << this->loadedChar->getLevel() << std::endl;
-    std::cout << "Max HP: " << this->loadedChar->getMaxHealth() << std::endl;
-    std::cout << "Current HP: " << this->loadedChar->getHealth() << std::endl;
-    std::cout << "Req XP: " << this->loadedChar->getReqXP() << std::endl;
-    std::cout << "Current XP: " << this->loadedChar->getXP() << std::endl;
-    std::cout << "Weapon: " << this->loadedChar->getWeapon()->getName() << std::endl;
-    std::cout << "Armor: " << this->loadedChar->getArmor()->getName() << std::endl;
-    std::cout << "Ability: " << this->loadedChar->getAbility() << std::endl << std::endl;
-    statPrint.printInventory(this->loadedChar->getInventory(), 'P');
+    int spacing = 0;
+    std::cout << "\033[" << ((w.ws_col - 15) / 2) << "G" << "Your Character:\n";
+    std::cout << "\033[" << ((w.ws_col - 7 - this->loadedChar->getName().length()) / 2) << "G" << "Class: ";
+    std::cout << this->loadedChar->getName() << std::endl;
+    if(this->loadedChar->getLevel() >= 10) spacing++;
+    std::cout << "\033[" << ((w.ws_col - 8 - spacing) / 2) << "G" << "Level: " << this->loadedChar->getLevel() << std::endl;
+    spacing = 0;
+    if(this->loadedChar->getMaxHealth() >= 10) spacing++;
+    std::cout << "\033[" << ((w.ws_col - 9 - spacing) / 2) << "G" << "Max HP: " << this->loadedChar->getMaxHealth() << std::endl;
+    spacing = 0;
+    if(this->loadedChar->getHealth() >= 10) spacing++;
+    std::cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Current HP: " << this->loadedChar->getHealth() << std::endl;
+    spacing = 0;
+    if(this->loadedChar->getReqXP() >= 10) spacing++;
+    if(this->loadedChar->getReqXP() >= 100) spacing++;
+    std::cout << "\033[" << ((w.ws_col - 9 - spacing) / 2) << "G" << "Req XP: " << this->loadedChar->getReqXP() << std::endl;
+    spacing = 0;
+    if(this->loadedChar->getXP() >= 10) spacing++;
+    if(this->loadedChar->getXP() >= 100) spacing++;
+    std::cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Current XP: " << this->loadedChar->getXP() << std::endl;
+    std::cout << "\033[" << ((w.ws_col - 8 - this->loadedChar->getWeapon()->getName().length()) / 2) << "G" << "Weapon: ";
+    std::cout << this->loadedChar->getWeapon()->getName() << std::endl;
+    std::cout << "\033[" << ((w.ws_col - 7 - this->loadedChar->getArmor()->getName().length()) / 2) << "G" << "Armor: ";
+    std::cout << this->loadedChar->getArmor()->getName() << std::endl;
+    std::cout << "\033[" << ((w.ws_col - 9 - this->loadedChar->getAbility().length()) / 2) << "G" << "Ability: ";
+    std::cout << this->loadedChar->getAbility() << std::endl << std::endl;
+    statPrint.printInventory(this->loadedChar->getInventory(), 'M', w.ws_col);
+    std::cout << "\033[" << ((w.ws_col - 25) / 2) << "G" << "Press Any Key To Continue\n";
 }
 
 void loadFile::processCommand(char in) {
-    // Do nothing
+    if(in != 0) {
+        this->valid = 1;
+        std::cout << '\r' << ERASE;
+    }
 }
 
 void loadFile::loadChar(Player* load) {

@@ -15,12 +15,12 @@ void options::outputMenu() {
     std::cout << std::setw((w.ws_col - 94) / 2 + 94) << "Pressing ESC on new game screens will go back a step; in-game, ESC will bring up a pause menu." << "\n\n";
     std::cout << std::setw((w.ws_col - 111) / 2 + 111) << "Note that different classes utilize different equipment, so any equipment that doesn't pertain to your class or" << "\n";
     std::cout << std::setw((w.ws_col - 40) / 2 + 40) << "a companion's class can be sold freely." << "\n\n";
-    std::cout << std::setw((w.ws_col - 36) / 2 + 36) << "Press ESC to return to the main menu";
+    std::cout << "\033[" << ((w.ws_col - 19) / 2) << "G" << "Press ESC to return";
 }
 
 void options::processCommand(char in) {
     if(in == 27) {
-        std::cout << '\r' << ERASE << RED << std::setw((w.ws_col - 22) / 2 + 22) << "Returning To Main Menu" << RESET << '\n';
+        std::cout << '\r' << ERASE << RED << "\033[" << ((w.ws_col - 9) / 2) << "G" << "Returning" << RESET << '\n';
         this->valid = 1;
     }
 }

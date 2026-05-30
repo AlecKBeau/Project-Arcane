@@ -5,13 +5,13 @@ const std::string fileName = "savegame.json";
 
 game::game() {
     this->game_state = "main";
-    this->old_state = "";
     this->userIn = 0;
 }
 
 bool game::run() {
     if(this->game_state == "quit") {
         delete PC;
+        delete enemy;
         return 0;
     } else {
         if(this->game_state == "main") {
@@ -37,25 +37,35 @@ void game::bufferTimeMs(int time) {
     std::this_thread::sleep_for(std::chrono::milliseconds(time));
 }
 
-void game::saveGame(const std::string folder, const std::string fileName, Player* pc) {
+void game::saveGame(const std::string folder, const std::string fileName) {
     std::filesystem::create_directories(folder); // If file is in a read-only directory it'll crash
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     nlohmann::json saveJson;
-    if(pc->getHealth() > 0) {
-        saveJson["player_name"] = pc->getName();
-        saveJson["player_level"] = pc->getLevel();
-        saveJson["health"] = pc->getHealth();
-        saveJson["max_HP"] = pc->getMaxHealth();
-        saveJson["XP"] = pc->getXP();
-        saveJson["level_Up_XP"] = pc->getReqXP();
-        saveJson["weapon"] = *(pc->getWeapon());
-        saveJson["armor"] = *(pc->getArmor());
-        if(pc->getInventory() != nullptr) saveJson["inventory"] = *(pc->getInventory());
+    if(PC->getHealth() > 0) {
+        // Save Player
+        saveJson["player_name"] = PC->getName();
+        saveJson["player_level"] = PC->getLevel();
+        saveJson["health"] = PC->getHealth();
+        saveJson["max_HP"] = PC->getMaxHealth();
+        saveJson["XP"] = PC->getXP();
+        saveJson["level_Up_XP"] = PC->getReqXP();
+        saveJson["weapon"] = *(PC->getWeapon());
+        saveJson["armor"] = *(PC->getArmor());
+        if(PC->getInventory() != nullptr) saveJson["inventory"] = *(PC->getInventory());
         else saveJson["inventory"] = nullptr;
+
+        // Save Combat
+        if(enemy != nullptr) {
+            saveJson["in_combat"] = true;
+            saveJson["enemy_name"] = enemy->getName();
+            saveJson["enemy_health"] = enemy->getHealth();
+        } else saveJson["in_combat"] = false;
     } else {
         delete PC;
         PC = nullptr;
+        delete enemy;
+        enemy = nullptr;
     }
 
     std::ofstream file(savePath);
@@ -64,7 +74,7 @@ void game::saveGame(const std::string folder, const std::string fileName, Player
     }
 }
 
-bool game::loadGame(const std::string folder, const std::string fileName, Player*& pc) { // Will modify the PC pointer
+bool game::loadGame(const std::string folder, const std::string fileName) { // Will modify the PC pointer
     std::filesystem::path savePath = std::filesystem::path(folder) / fileName;
 
     std::ifstream file(savePath);
@@ -76,21 +86,31 @@ bool game::loadGame(const std::string folder, const std::string fileName, Player
     file >> saveJson;
 
     if(!saveJson.empty()) {
-        std::string name = saveJson.value("player_name", "Bob");
-        if(name == "Archer") pc = new Archer;
-        else if(name == "Warrior") pc = new Warrior;
-        else if (name == "Wizard") pc = new Wizard;
-        else pc = new Thief;
-        pc->setLevel(saveJson.value("player_level", 1));
-        pc->setMaxHealth(saveJson.value("max_HP", 10));
-        pc->setHealth(saveJson.value("health", 1));
-        pc->modifyXP(-(pc->getXP()));
-        pc->modifyXP(saveJson.value("XP", 0));
-        pc->modifyReqXP(saveJson.value("level_Up_XP", 50));
-        saveJson.at("weapon").get_to(*(pc->getWeapon()));
-        saveJson.at("armor").get_to(*(pc->getArmor()));
-        saveJson.at("inventory").get_to(*(pc->getInventory()));
+        // Load Player
+        delete PC;
+        PC = nullptr;
+        std::string name = saveJson.value("player_name", "");
+        if(name == "Archer") PC = new Archer;
+        else if(name == "Warrior") PC = new Warrior;
+        else if (name == "Wizard") PC = new Wizard;
+        else PC = new Thief;
+        PC->setLevel(saveJson.value("player_level", 1));
+        PC->setMaxHealth(saveJson.value("max_HP", 10));
+        PC->setHealth(saveJson.value("health", 1));
+        PC->modifyXP(-(PC->getXP()));
+        PC->modifyXP(saveJson.value("XP", 0));
+        PC->modifyReqXP(saveJson.value("level_Up_XP", 50));
+        saveJson.at("weapon").get_to(*(PC->getWeapon()));
+        saveJson.at("armor").get_to(*(PC->getArmor()));
+        saveJson.at("inventory").get_to(*(PC->getInventory()));
 
+        // Load Combat
+        delete enemy;
+        enemy = nullptr;
+        if(saveJson.value("in_combat", false) != false) {
+            enemy = new Enemy(saveJson.value("enemy_name", "Goblin"));
+            enemy->setHealth(saveJson.value("enemy_health", enemy->getMaxHealth()));
+        }
         return true;
     } else {
         return false;
@@ -121,7 +141,7 @@ void game::runOptions() {
 }
 
 void game::runContinue() {
-    bool loaded = loadGame(folderName, fileName, PC);
+    bool loaded = loadGame(folderName, fileName);
     loadFile loadGame;
     if(loaded) {
         loadGame.loadChar(PC);
@@ -148,35 +168,52 @@ void game::runNew() {
         else if(new_game.getClass() == "Warrior") PC = new Warrior;
         else if(new_game.getClass() == "Wizard") PC = new Wizard;
         else if(new_game.getClass() == "Thief") PC = new Thief;
+        this->saveGame(folderName, fileName);
         this->changeState("combat");
     }
-
-    this->saveGame(folderName, fileName, PC);
     this->bufferTimeMs(1500);
 }
 
 void game::runCombat() {
-    Enemy* enemy = new Enemy("Goblin");
+    if(enemy == nullptr) enemy = new Enemy("Goblin");
     combatMenu thisCombat(PC, enemy);
     do {
         thisCombat.outputMenu();
         this->userIn = thisCombat.getInput();
         if(this->userIn == 27) this->runPause();
         else this->bufferTimeMs(3000);
-    } while(!(thisCombat.getValidity() || PC->getHealth() == 0));
+    } while(!(thisCombat.getValidity() || PC->getHealth() == 0 || this->game_state == "quit" || this->game_state == "continue"));
     delete enemy;
+    enemy = nullptr;
     if(PC->getHealth() == 0) {
         this->changeState("main");
-    } else this->changeState("quit"); // Change later
-    this->saveGame(folderName, fileName, PC); // If the player died, the save will be emptied out, otherwise it'll be saved
+    } //else if(enemy->getHealth() == 0) this->changeState("quit"); // Change later
+    // If the player died, the save will be emptied out, otherwise it'll be saved
+    if(this->game_state != "quit" && this->game_state != "continue") this->saveGame(folderName, fileName);
+    if(this->game_state == "continue") this->runContinue();
 }
 
 void game::runPause() {
     pauseMenu paused;
     do {
         this->userIn = paused.getInput();
+        if(this->userIn == '4') {
+            this->runOptions();
+            paused.outputMenu();
+        }
     } while(!paused.getValidity());
-    if(this->userIn != 27) {
-        this->bufferTimeMs(1000);
+    if(this->userIn != '1') { // Leave menu otherwise
+        if(this->userIn == '2') {
+            this->saveGame(folderName, fileName);
+        } else if(this->userIn == '3') {
+            this->changeState("continue");
+        } else {
+            this->saveGame(folderName, fileName);
+            this->changeState("quit");
+        }
     }
+}
+
+void game::runInventory() {
+
 }

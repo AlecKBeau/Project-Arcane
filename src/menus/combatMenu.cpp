@@ -49,7 +49,7 @@ void combatMenu::processCommand(char in) {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 17) / 2) << "G" << "Opening Inventory" << RESET << "\n\n";
         this->combatBuffer();
         itemPrinter print;
-        print.printInventory(this->player->getInventory(), 'P');
+        print.printInventory(this->player->getInventory(), 'M', w.ws_col);
     } else if(in == '4') {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 14) / 2) << "G" << "Trying to Flee" << RESET << "\n\n";
         this->combatBuffer();

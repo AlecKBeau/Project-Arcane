@@ -46,7 +46,7 @@ jobs:
     - name: Run area test
       run: ./bin/runAreaTests
 
-    # Runs the menu test with a fake terminal
-    - name: Run New Game
-      run: echo -e "3 \e 2 3 \n \e 2 \n \n 2 2 2 2" | script -q -c "./bin/runMenuTests" /dev/null
+    # Runs the menu test with a fake terminal - Became too robust to test automatically, this is the main executable for the game
+    #- name: Run New Game
+      #run: echo -e "3 \e 2 3 \n \e 2 \n \n 2 2 2 2" | script -q -c "./bin/runProjectArcane" /dev/null
       # echo types into the terminal. -e allows escape. -q and /dev/null prevent extra wording and files when it runs

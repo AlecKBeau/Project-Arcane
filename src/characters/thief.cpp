@@ -13,6 +13,7 @@ Thief::Thief() : Player("Thief") {
 
 void Thief::setAbility() {
     this->ability = "Stealth!";
+    this->abilityChance = 60;
 }
 
 string Thief::getAbility() {

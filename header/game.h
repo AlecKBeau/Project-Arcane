@@ -22,9 +22,9 @@
 class game {
     private:
         std::string game_state;
-        std::string old_state;
         char userIn;
         Player* PC = nullptr; // Initialize player character to nothing until new game or continue
+        Enemy* enemy = nullptr;
     public:
         game();
 
@@ -35,10 +35,11 @@ class game {
         void runNew();
         void runCombat();
         void runPause();
+        void runInventory();
         void changeState(std::string nextState);
         void bufferTimeMs(int time);
-        void saveGame(const std::string folder, const std::string fileName, Player* pc);
-        bool loadGame(const std::string folder, const std::string fileName, Player*& pc);
+        void saveGame(const std::string folder, const std::string fileName);
+        bool loadGame(const std::string folder, const std::string fileName);
 
 };
 
