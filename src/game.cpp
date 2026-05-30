@@ -146,7 +146,9 @@ void game::runContinue() {
     if(loaded) {
         loadGame.loadChar(PC);
         loadGame.outputMenu();
-        this->bufferTimeMs(2000);
+        do {
+            this->userIn = loadGame.getInput();
+        } while(!loadGame.getValidity());
         this->changeState("combat");
     } else {
         loadGame.noFile();

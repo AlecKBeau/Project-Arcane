@@ -1,10 +1,10 @@
 {
-    "XP": 0,
+    "XP": 18,
     "armor": {
         "id": 10,
         "item_level": 0
     },
-    "enemy_health": 5,
+    "enemy_health": 10,
     "enemy_name": "Goblin",
     "health": 5,
     "in_combat": true,
