@@ -1,8 +1,8 @@
 #include "../header/KingD.h"
 
 KingD::KingD() : area("King's Departure"){
-    for (unsigned i = 0; i < 20; i++){
-        //Enemies.push_back();
+    for (unsigned i = 0; i < 10; i++){
+        //Enemies.push_back(Enemy("Troll"));
     }
     
 }

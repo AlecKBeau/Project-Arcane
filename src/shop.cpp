@@ -11,7 +11,7 @@ shop::~shop(){
 
 void shop::insideShop(){
 
-    cout << "Welcome to Cire's point and gold reduction shop!" << endl; 
+    cout << "Welcome to Cire's gold reduction shop!" << endl; 
     cout << "Are you 1. selling or 2. buying today?" << endl;
 
     int input;
