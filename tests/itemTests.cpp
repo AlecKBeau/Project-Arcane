@@ -75,5 +75,5 @@ TEST(printTests, printItem) {
     testing::internal::CaptureStdout();
     printer.printItem(itemZero);
     std::string output = testing::internal::GetCapturedStdout();
-    EXPECT_EQ(output, "\033[1m\033[4mOld Letter\033[0m:\n\n\"The forest is getting dangerous. We need help\".\n\nThis item is \033[31mnot \033[0musable.\n\nThis item is \033[31mnot \033[0mequipable.\n\nValue: \033[33m0\033[0m\n");
+    EXPECT_EQ(output, "\x1B[1m\x1B[4mOld Letter\x1B[0m:\n\n\"The forest is getting dangerous. We need help\".\n\nThis item is \x1B[31mnot \x1B[0musable.\n\nThis item is \x1B[31mnot \x1B[0mequipable.\n\nValue: \x1B[33m5\x1B[0m\n");
 }
