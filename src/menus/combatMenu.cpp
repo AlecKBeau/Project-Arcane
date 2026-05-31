@@ -40,16 +40,20 @@ void combatMenu::processCommand(char in) {
         if(this->enemy->getHealth() == 0) this->valid = 1;
         else this->thisCombat->enemyTurn();
     } else if(in == '2') {
-        std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 8) / 2) << "G" << "Ability!" << RESET << "\n\n";
-        this->combatBuffer();
-        this->thisCombat->useSpecialAbility();
-        if(this->enemy->getHealth() == 0) this->valid = 1;
-        else this->thisCombat->enemyTurn();
-    } else if(in == '3') {
+        if(this->player->getCooldown() != 0) {
+            std::cout << '\r' << ERASE << RED << "\033[" << ((w.ws_col - 34) / 2) << "G" << "Ability On Cooldown: ";
+            std::cout << this->player->getCooldown() << " Turn(s) Left\n" << RESET;
+        } else {
+            std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 8) / 2) << "G" << "Ability!" << RESET << "\n\n";
+            this->combatBuffer();
+            this->thisCombat->useSpecialAbility();
+            if(this->enemy->getHealth() == 0) this->valid = 1;
+            else this->thisCombat->enemyTurn();
+        }
+    } else if(in == '3' || in == 'i' || in == 'I') {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 17) / 2) << "G" << "Opening Inventory" << RESET << "\n\n";
         this->combatBuffer();
-        itemPrinter print;
-        print.printInventory(this->player->getInventory(), 'M', w.ws_col);
+        this->input = '3';
     } else if(in == '4') {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 14) / 2) << "G" << "Trying to Flee" << RESET << "\n\n";
         this->combatBuffer();

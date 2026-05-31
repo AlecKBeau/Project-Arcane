@@ -15,7 +15,6 @@ class inventory : public itemList {
 
         void addItem(int itemID);
         void addItem(item* newItem);
-        void addItem(item);
         void removeItem(int slot);
         int getStatus() const;
         item* findSlot(int slot) const;
@@ -42,7 +41,23 @@ class inventory : public itemList {
             inv.addGold(-inv.getGold()); // Reset to 0
             inv.addGold(j.value("gold", 0)); // Update
             for(const auto& itemJson : j["items"]) {
-                item loaded = itemJson.get<item>();
+                item* loaded = nullptr;
+                int id = itemJson.value("id", -1);
+                int level = itemJson.value("item_level", 0);
+
+                if(id < 1) {
+                    loaded = new item(id);
+                } else if(id < 9) {
+                    weapon* aWeapon = new weapon(id);
+                    for(unsigned i = 0; i < level; i++) aWeapon->enhance();
+                    loaded = aWeapon;
+                } else if(id <15) {
+                    armor* anArmor = new armor(id);
+                    for(unsigned i = 0; i < level; i++) anArmor->enhance();
+                    loaded = anArmor;
+                } else {
+                    loaded = new consumable(id);
+                }
                 inv.addItem(loaded);
             }
         }

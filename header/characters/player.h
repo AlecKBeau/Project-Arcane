@@ -18,18 +18,30 @@ class Player : public Character {
         virtual string getAbility() = 0;        // archer, thief, warrior, and wizard classes are 
         virtual void setAbility() = 0;          // responsible for implementing the ability functions
         string getName();
-        int getCurrentGold();
-        inventory* getInventory();
+        
         weapon* getWeapon();
         void setWeapon(int slot);
+        bool equipWeapon(int slot);
+
         armor* getArmor();
         void setArmor(int slot);
+        bool equipArmor(int slot);
+        
+        inventory* getInventory();
         void setInventory(inventory);
+        int getCurrentGold();
+
+        void useItem(int slot);
+
         void takeDamage(int);
+        void reduceCooldown();
+        void resetCooldown();
+        int getCooldown();
     private:
         string name;
         string ability;
         inventory* myInventory = new inventory;
+        int cooldown;
     protected:
         weapon* myWeapon = nullptr;
         armor* myArmor = nullptr;

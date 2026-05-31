@@ -7,10 +7,12 @@ class armor : public item {
     private:
         int defense; // How much damage is ignored on an attack
         int level = 0;
+        std::string type; // Armor type
     public:
         armor(int itemID);
 
         int getDef(); // Returns the defense stat as an int
+        std::string getType();
         int getLev(); // Returns the level as an int
         void enhance(); // "Levels up" the armor. Can only happen twice
 

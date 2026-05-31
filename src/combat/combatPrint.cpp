@@ -55,7 +55,7 @@ void combatPrint::printEnemyDefeated() {
 void combatPrint::printXP(int gainedXP, int totalXP, int reqXP) {
     int spacing = 0;
     if(gainedXP >= 10) spacing++;
-    cout << YELLOW << "\033[" << ((w.ws_col - 11 - spacing) / 2) << "G" << "Gained " << gainedXP << "XP!\n\n";
+    cout << YELLOW << "\033[" << ((w.ws_col - 12 - spacing) / 2) << "G" << "Gained " << gainedXP << " XP!\n\n";
     spacing = 0;
     if(totalXP >= 10) {
         spacing++;
@@ -72,6 +72,20 @@ void combatPrint::printXP(int gainedXP, int totalXP, int reqXP) {
         }
     }
     cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Total XP: " << totalXP << '/' << reqXP << RESET << std::endl;
+}
+
+void combatPrint::printGold(int gainedGold, int totalGold) {
+    int spacing = 0;
+    if(gainedGold >= 10) spacing++;
+    cout << YELLOW << "\033[" << ((w.ws_col - 14 - spacing) / 2) << "G" << "Gained " << gainedGold << " Gold!\n\n";
+    spacing = 0;
+    if(totalGold >= 10) {
+        spacing++;
+        if(totalGold >= 100) {
+            spacing++;
+        }
+    }
+    cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Total Gold: " << totalGold << RESET << std::endl;
 }
 
 void combatPrint::printFleeSuccess() {

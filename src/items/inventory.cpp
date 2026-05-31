@@ -26,25 +26,6 @@ void inventory::addItem(item* newItem) {
     }
 }
 
-void inventory::addItem(item newItem) {
-    if(nextSlot < 16) {
-        if(newItem.getID() < 1) {
-            itemArray[nextSlot] = new item(newItem.getID());
-        } else if(newItem.getID() < 9) {
-            itemArray[nextSlot] = new weapon(newItem.getID());
-            weapon* newWeapon = dynamic_cast<weapon*>(itemArray[nextSlot]);
-            for(unsigned i = 0; i < newItem.getLev(); i++) newWeapon->enhance();
-        } else if(newItem.getID() < 15) {
-            itemArray[nextSlot] = new armor(newItem.getID());
-            armor* newArmor = dynamic_cast<armor*>(itemArray[nextSlot]);
-            for(unsigned i = 0; i < newItem.getLev(); i++) newArmor->enhance();
-        } else if(newItem.getID() < GAME_ITEMS) {
-            itemArray[nextSlot] = new consumable(newItem.getID());
-        }
-        this->nextSlot++;
-    }
-}
-
 void inventory::removeItem(int slot) {
     if(slot < nextSlot) {
         delete itemArray[slot];

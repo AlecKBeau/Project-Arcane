@@ -102,6 +102,8 @@ bool game::loadGame(const std::string folder, const std::string fileName) { // W
         PC->modifyReqXP(saveJson.value("level_Up_XP", 50));
         saveJson.at("weapon").get_to(*(PC->getWeapon()));
         saveJson.at("armor").get_to(*(PC->getArmor()));
+        inventory* invEmpty = PC->getInventory();
+        for(unsigned i = invEmpty->getStatus(); i > 0; i--) invEmpty->removeItem(i - 1);
         saveJson.at("inventory").get_to(*(PC->getInventory()));
 
         // Load Combat
@@ -183,6 +185,7 @@ void game::runCombat() {
         thisCombat.outputMenu();
         this->userIn = thisCombat.getInput();
         if(this->userIn == 27) this->runPause();
+        else if(this->userIn == '3') this->runInventory();
         else this->bufferTimeMs(3000);
     } while(!(thisCombat.getValidity() || PC->getHealth() == 0 || this->game_state == "quit" || this->game_state == "continue"));
     delete enemy;
@@ -191,7 +194,10 @@ void game::runCombat() {
         this->changeState("main");
     } //else if(enemy->getHealth() == 0) this->changeState("quit"); // Change later
     // If the player died, the save will be emptied out, otherwise it'll be saved
-    if(this->game_state != "quit" && this->game_state != "continue") this->saveGame(folderName, fileName);
+    if(this->game_state != "quit" && this->game_state != "continue") {
+        this->saveGame(folderName, fileName);
+        this->bufferTimeMs(7000);
+    }
     if(this->game_state == "continue") this->runContinue();
 }
 
@@ -217,5 +223,9 @@ void game::runPause() {
 }
 
 void game::runInventory() {
-
+    inventoryMenu invMen(PC);
+    do {
+        this->userIn = invMen.getInput();
+    } while(!invMen.getValidity());
+    if(this->userIn != 27) this->bufferTimeMs(3000);
 }

@@ -7,7 +7,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Just an old rusty shortsword");
                     this->setUsability(0);
                     this->setEquipability(1);
-                    this->setValue(2);
+                    this->setValue(20);
                     this->ID = 1;
                     this->low_range = 2; // Randomized damage within these two values
                     this->high_range = 4;
@@ -17,7 +17,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Practically a stick and some twine");
                     this->setUsability(0);
                     this->setEquipability(1);
-                    this->setValue(2);
+                    this->setValue(20);
                     this->ID = 2;
                     this->low_range = 1; // Damage against melee targets
                     this->high_range = 5; // Damage against ranged targets
@@ -27,7 +27,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("Who knows where the other half went");
                     this->setUsability(0);
                     this->setEquipability(1);
-                    this->setValue(2);
+                    this->setValue(20);
                     this->ID = 3;
                     this->low_range = 2; // Melee damage
                     this->high_range = 2; // Bonus to magic damage (spells have their own damage, this is merely extra)
@@ -37,7 +37,7 @@ weapon::weapon(int itemID) {
                     this->setDesc("It's still mostly sharp.\n*Bonus damage in stealth");
                     this->setUsability(0);
                     this->setEquipability(1);
-                    this->setValue(2);
+                    this->setValue(20);
                     this->ID = 4;
                     this->low_range = 3; // Average damage - regular attack
                     this->high_range = 6; // Major damage - stealth attack

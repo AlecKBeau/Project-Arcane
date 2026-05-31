@@ -39,10 +39,16 @@ void Combat::attack() {
         int xpGain = (rand() % 15) + this->enemy->getXP();
         player->modifyXP(xpGain);
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
+
+        int goldGain = (rand() % 6) + 5;
+        player->getInventory()->addGold(goldGain);
+        printer.printGold(goldGain, player->getCurrentGold());
+        player->reduceCooldown();
     }
 }
 
 void Combat::useSpecialAbility() {
+    player->resetCooldown();
     int damage = 0;
 
     if(Warrior* warrior = dynamic_cast<Warrior*>(player)) { // warrior ability
@@ -75,6 +81,11 @@ void Combat::useSpecialAbility() {
         int xpGain = (rand() % 15) + this->enemy->getXP();
         player->modifyXP(xpGain);
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
+
+        int goldGain = (rand() % 6) + 5;
+        player->getInventory()->addGold(goldGain);
+        printer.printGold(goldGain, player->getCurrentGold());
+        player->reduceCooldown();
     }
 }
 
@@ -108,6 +119,7 @@ void Combat::enemyTurn() {
     if(player->getHealth() == 0) {
         printer.printDeath();
     }
+    player->reduceCooldown();
     currentTurn++; // Change turn after the enemy attacks
 }
 

@@ -17,7 +17,7 @@ item::item(int itemID) {
                     this->description = "\"The forest is getting dangerous. We need help\"";
                     this->usable = 0;
                     this->equipable = 0;
-                    this->value = 0;
+                    this->value = 5;
                     this->ID = 0;
                     break; // Don't "bleed-through" to next case
         default : throw std::invalid_argument("Error: this item does not exist!"); break;

@@ -19,6 +19,7 @@ class combatPrint {
         void printHP(int HP, int MaxHP);
         void printEnemyDefeated();
         void printXP(int gainedXP, int totalXP, int reqXP);
+        void printGold(int gainedGold, int totalGold);
         void printFleeSuccess();
         void printFleeFail();
         void printDeath();

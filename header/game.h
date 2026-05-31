@@ -7,6 +7,7 @@
 #include "menus/options.h"
 #include "menus/combatMenu.h"
 #include "menus/pauseMenu.h"
+#include "menus/inventoryMenu.h"
 
 #include "items/inventory.h"
 #include "characters/archer.h"
