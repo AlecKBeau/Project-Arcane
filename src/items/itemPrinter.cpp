@@ -62,7 +62,7 @@ void itemPrinter::printInventory(inventory* toPrint, char person, int cols) { //
     std::cout << "--------------------------------------------------\n"; // 50 dashes
     for(unsigned i = 0; i < end; i++) {
         if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
-        if(person == 'P') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
+        if(person == 'P' || person == 'M') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
         if(person == 'M') {
             middle = 1;
             columns = cols;

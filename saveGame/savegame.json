@@ -1,15 +1,15 @@
 {
-    "XP": 39,
+    "XP": 0,
     "armor": {
         "id": 9,
         "item_level": 0
     },
     "enemy_health": 10,
     "enemy_name": "Goblin",
-    "health": 4,
+    "health": 16,
     "in_combat": true,
     "inventory": {
-        "gold": 33,
+        "gold": 20,
         "items": [
             {
                 "id": 0,
