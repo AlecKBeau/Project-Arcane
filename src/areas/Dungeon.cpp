@@ -1,18 +1,9 @@
 #include "../../header/areas/Dungeon.h"
 
 Dungeon::Dungeon() : area("Dungeon"){
-    for (unsigned i = 0; i < 20; i++){
-        //Enemies.push_back();
-    }
-}
-
-void Dungeon::subAreas(int selection){
-    switch (selection){
-        case 1:
-        cout << "Upside Down gate" << endl;
-        break;
-    
-        default:
-        break;
-    }
+    areaLevel = 4;
+    //boss = new dragonSorcerer;
+    Enemies[0] = nullptr; // new Cerberus;
+    Enemies[1] = nullptr; // new Necromancer
+    Enemies[2] = nullptr; // No third enemy
 }

@@ -19,7 +19,7 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(20);
                     this->ID = 2;
-                    this->low_range = 1; // Damage against melee targets
+                    this->low_range = 2; // Damage against melee targets
                     this->high_range = 5; // Damage against ranged targets
                     this->type = "Bow";
                     break;

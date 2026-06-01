@@ -1,12 +1,11 @@
-#pragma once
+#ifndef DUNGEON_H
+#define DUNGEON_H
 
 #include "area.h"
-#include "../characters/shopkeeper.h"
 
 class Dungeon : public area {
-    protected:
-
     public:
-      Dungeon();
-      void subAreas(int) override;
+        Dungeon();
 };
+
+#endif // DUNGEON_H

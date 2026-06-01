@@ -36,7 +36,7 @@ armor::armor(int itemID) {
                     this->setEquipability(1);
                     this->setValue(35);
                     this->ID = 12;
-                    this->defense = 7;
+                    this->defense = 8;
                     this->type = "Heavy";
                     break;
         case 13 :   this->setName("Padded Hide Armor");
@@ -45,7 +45,7 @@ armor::armor(int itemID) {
                     this->setEquipability(1);
                     this->setValue(35);
                     this->ID = 13;
-                    this->defense = 5;
+                    this->defense = 6;
                     this->type = "Medium";
                     break;
         case 14 :   this->setName("Threaded Robe");
@@ -54,7 +54,7 @@ armor::armor(int itemID) {
                     this->setEquipability(1);
                     this->setValue(35);
                     this->ID = 14;
-                    this->defense = 3;
+                    this->defense = 4;
                     this->type = "Light";
                     break;
         default : throw std::invalid_argument("Error: this item does not exist!"); break;

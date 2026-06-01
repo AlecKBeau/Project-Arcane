@@ -1,14 +1,11 @@
-#pragma once
+#ifndef DESERT_H
+#define DESERT_H
 
 #include "area.h"
-#include "../characters/shopkeeper.h"
 
 class Desert : public area  {
-    protected:
-    
-
     public:
-      Desert();
-      void subAreas(int) override;
-      
+        Desert();      
 };
+
+#endif // DESERT_H
