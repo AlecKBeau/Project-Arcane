@@ -20,12 +20,13 @@ TEST(forestTest, forestConstructer) {
     EXPECT_EQ(forestTest.subAreas(0)->getName(),"Hut");
 }
 
-/*TEST(desertTest, desertConstructer) {
+TEST(desertTest, desertConstructer) {
    Desert desertTest;
     EXPECT_EQ(desertTest.getLev(), 3);
+    EXPECT_EQ(desertTest.subAreas(1)->getName(),"Sand Cave");
 }
 
-TEST(dungeonTest, dungeonConstructer) {
+/*TEST(dungeonTest, dungeonConstructer) {
     Dungeon dungeonTest;
     EXPECT_EQ(dungeonTest.getLev(), 4);
 }*/

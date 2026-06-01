@@ -90,6 +90,8 @@ ADD_EXECUTABLE(runAreaTests
     src/castleGarden.cpp
     src/hut.cpp
     src/woods.cpp
+    src/oilDunes.cpp
+    src/sandCave.cpp
     tests/areaTest.cpp
 )
 

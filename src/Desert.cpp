@@ -1,4 +1,6 @@
 #include "../header/Desert.h"
+#include "../header/oilDunes.h"
+#include "../header/sandCave.h"
 
 Desert::Desert() : area("Desert"){
 // Boss and enemy stuff will change to be implemented as Boss* and vector<enemy>
@@ -8,14 +10,14 @@ Desert::Desert() : area("Desert"){
     }
     //shuffle(Enemies.begin(), Enemies.end());
 
-    subAreasVec.push_back(new hut());
-    subAreasVec.push_back(new woods());
+    subAreasVec.push_back(new oilDunes());
+    subAreasVec.push_back(new sandCave());
 }
 
 Desert::~Desert(){}
 
 subArea* Desert::subAreas(int sel){
-    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(0);
+    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(sel);
     else return nullptr;
    
 }

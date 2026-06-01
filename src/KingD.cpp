@@ -21,7 +21,7 @@ KingD::~KingD(){
     
 }
 subArea* KingD::subAreas(int sel){
-    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(0);
+    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(sel);
     else return nullptr;
    
 }

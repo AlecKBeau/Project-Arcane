@@ -16,7 +16,7 @@ Forest::Forest() : area("Forest"){
 Forest::~Forest(){}
 
 subArea* Forest::subAreas(int sel){
-    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(0);
+    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(sel);
     else return nullptr;
    
 }
