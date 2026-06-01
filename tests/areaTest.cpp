@@ -37,4 +37,12 @@ TEST(getSubsIndexTest, getSub) {
     EXPECT_EQ(getSubT.getSubsIndex(), "0 Castle 1 Castle Garden ");
 }
 
+TEST(subDesctest, getDesc) {
+    KingD descT;
+    string testS;
+    testS = "Everything is Green as wide as someone can see \n";
+    testS+= "Yet behind every tree, a fallen knight can creep"; 
+    EXPECT_EQ(descT.subAreas(1)->getAreaDesc(), testS);
+}
+
 // Add more tests, esp for shop & arena
