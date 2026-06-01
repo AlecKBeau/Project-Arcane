@@ -179,7 +179,7 @@ void game::runNew() {
 }
 
 void game::runCombat() {
-    if(enemy == nullptr) enemy = new Enemy("Goblin");
+    if(enemy == nullptr) enemy = new Bandit;
     combatMenu thisCombat(PC, enemy);
     do {
         thisCombat.outputMenu();

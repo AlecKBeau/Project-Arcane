@@ -15,6 +15,8 @@
 #include "characters/wizard.h"
 #include "characters/thief.h"
 #include "characters/enemy.h"
+#include "characters/bandit.h"
+// Add rest later
 
 #include <fstream> // Needed to read and write files
 #include <filesystem> // Needed for proper folder/file placement
