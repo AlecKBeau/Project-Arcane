@@ -8,5 +8,6 @@ class Forest : public area {
 
     public:
       Forest();
-       void subAreas(int) override;
+      ~Forest();
+      subArea* subAreas(int) override;
 };

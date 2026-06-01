@@ -1,8 +1,8 @@
 #include "gtest/gtest.h"
 #include "../header/area.h"
 #include "../header/KingD.h"
-//#include "../header/Forest.h"
-//#include "../header/Desert.h"
+#include "../header/Forest.h"
+#include "../header/Desert.h"
 //#include "../header/Dungeon.h"
 #include "../header/shop.h"
 #include "../header/battleArena.h"
@@ -10,15 +10,17 @@
 TEST(kingDTest, kingConstructer) {
     KingD kingTest;
     EXPECT_EQ(kingTest.getLev(), 1);
+    EXPECT_EQ(kingTest.subAreas(0)->getName(),"Castle");
     //kingTest.~KingD();
 }
 
-/*TEST(forestTest, forestConstructer) {
+TEST(forestTest, forestConstructer) {
    Forest forestTest;
     EXPECT_EQ(forestTest.getName(), "Forest");
+    EXPECT_EQ(forestTest.subAreas(0)->getName(),"Hut");
 }
 
-TEST(desertTest, desertConstructer) {
+/*TEST(desertTest, desertConstructer) {
    Desert desertTest;
     EXPECT_EQ(desertTest.getLev(), 3);
 }

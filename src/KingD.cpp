@@ -20,14 +20,8 @@ KingD::~KingD(){
     }*/
     
 }
-subArea* KingD::subAreas(int selection){
-    // Make it return string with subareas perhaprs
-    switch (selection){
-        case 0:
-        return subAreasVec.at(0);
-        break;
-    
-        default:
-        break;
-    }
+subArea* KingD::subAreas(int sel){
+    if (sel >= 0 && sel < subAreasVec.size()) return subAreasVec.at(0);
+    else return nullptr;
+   
 }

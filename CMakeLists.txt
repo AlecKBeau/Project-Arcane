@@ -79,15 +79,17 @@ ADD_EXECUTABLE(runMenuTests
 
 ADD_EXECUTABLE(runAreaTests
     src/area.cpp
-    #src/Forest.cpp
-    #src/Desert.cpp
-   # src/Dungeon.cpp
+    src/Forest.cpp
+    src/Desert.cpp
+    #src/Dungeon.cpp
     src/KingD.cpp
     src/shop.cpp
     src/battleArena.cpp
     src/castle.cpp
     src/subArea.cpp
     src/castleGarden.cpp
+    src/hut.cpp
+    src/woods.cpp
     tests/areaTest.cpp
 )
 

@@ -7,6 +7,7 @@ class Desert : public area  {
     protected:
     public:
       Desert();
-      void subAreas(int) override;
+      ~Desert();
+      subArea* subAreas(int) override;
       
 };
