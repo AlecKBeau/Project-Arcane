@@ -6,7 +6,7 @@ Mirage::Mirage() : Enemy("Mirage") {
     this->setLevel(8);
     this->attackDamage = 18;
     this->defense = 1;
-    this->setHealth(20);
+    this->setMaxHealth(20);
     this->modifyXP(400);
     this->range = false;                     // close range attacks
     this->ability = "Illusions!";          // Attack "Illusions!" causes opponenets to miss their attacks
