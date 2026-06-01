@@ -9,6 +9,20 @@
 #include "../header/witch.h"
 #include "../header/commoner.h"
 #include "../header/companion.h"
+#include "../header/bandit.h"
+#include "../header/basilisk.h"
+#include "../header/bossClass.h"
+#include "../header/cerberus.h"
+#include "../header/dryad.h"
+#include "../header/Elf.h"
+#include "../header/enemy.h"
+#include "../header/gargoyle.h"
+#include "../header/goblin.h"
+#include "../header/mirage.h"
+#include "../header/mummy.h"
+#include "../header/necromancer.h"
+#include "../header/sorcererDragon.h"
+#include "../header/vampireSpawn.h"
 
 
 TEST(archerTest, createArcher) {
@@ -71,7 +85,64 @@ TEST(commonerTest, createCommoner) {
     EXPECT_EQ(newCommoner.getPurpose(), "Provides backgound information of journey or the storyline!");
 }
 
-TEST(companionTest, createCompanion) {
-    Companion newCompanion("Archer");
-    EXPECT_EQ(newCompanion.getCompanion()->getAbility(), "Multi Arrow Attack!");
+TEST(enemyTest, createGoblin) {
+    Goblin newEnemy;
+    EXPECT_EQ(newEnemy.getAbilityName(), "Club!");
 }
+
+TEST(enemyTest, createBandit) {
+    Bandit newBandit;
+    EXPECT_EQ(newBandit.getAbilityName(), "Hand Axe!");
+}
+
+TEST(enemyTest, createVampireSpawn) {
+    vampireSpawn newVampire;
+    EXPECT_EQ(newVampire.getAbilityName(), "Bite!");
+}
+
+TEST(enemyTest, mirageHealth) {
+    Mirage newMirage;
+    EXPECT_EQ(newMirage.getHealth(), 20);
+}
+
+TEST(enemyTest, createMummy) {
+    Mummy newMummy;
+    EXPECT_EQ(newMummy.getAttackDamage(), 15);
+}
+
+TEST(enemyTest, createDryad) {
+    Dryad newDryad;
+    EXPECT_EQ(newDryad.getAbilityName(), "Heal!");
+}
+
+
+TEST(bossClassTest, createElf) {
+    Elf newBossElf;
+    EXPECT_EQ(newBossElf.getAbilityName(), "Whipping Vines!");
+}
+
+TEST(bossClassTest, createGargoyle) {
+    Gargoyle newBossGargoyle;
+    EXPECT_EQ(newBossGargoyle.getAbilityName(), "Sharp Claws!");
+}
+
+TEST(bossClassTest, createBasilisk) {
+    Basilisk newBossBasilisk;
+    EXPECT_EQ(newBossBasilisk.getAbilityName(), "Petrify!");
+}
+
+TEST(bossClassTest, createCerberus) {
+    Cerberus newBossCerberus;
+    EXPECT_EQ(newBossCerberus.getAbilityDamage(), 25);
+}
+
+TEST(bossClassTest, createNecromancer) {
+    Necromancer newBossNeceromancer;
+    EXPECT_EQ(newBossNeceromancer.getAbilityName(), "Health Stealer!");
+}
+
+TEST(bossClassTest, createSorcererDragon) {
+    sorcererDragon newBossSorcererDragon;
+    EXPECT_EQ(newBossSorcererDragon.getAbilityName(), "Powerful Magic & Fire Breathing!");
+}
+

@@ -29,6 +29,20 @@ ADD_EXECUTABLE(runCharacterTests
     src/inventory.cpp
     src/itemList.cpp
     src/armor.cpp
+    src/Elf.cpp
+    src/bandit.cpp
+    src/basilisk.cpp
+    src/bossClass.cpp
+    src/cerberus.cpp
+    src/dryad.cpp
+    src/enemy.cpp
+    src/gargoyle.cpp
+    src/goblin.cpp
+    src/mirage.cpp
+    src/mummy.cpp
+    src/necromancer.cpp
+    src/sorcererDragon.cpp
+    src/vampireSpawn.cpp
     tests/characterTests.cpp
 )
 

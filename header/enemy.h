@@ -7,13 +7,20 @@ using namespace std;
 class Enemy : public Character {
     public:
         Enemy(string name);
-        virtual int getAttackDamage() = 0;
+        int getAttackDamage();
+        int getDefense();
         string getName();
+        bool getRange();           // returns true (1) if long range, false (0) is close range
+        string getAbilityName();
+        int getAbilityDamage();
         
-    private:
+    protected:
         string name;
         string ability;
         int attackDamage;
+        int abilityDamage;
+        int defense;
+        bool range;
 };
 
 

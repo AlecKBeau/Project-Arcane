@@ -1,11 +1,11 @@
+// Change this so that there are four different animal companions who have a regular attack damage
+// but also an ability damage. Essentially they should look identical to the Enemy classes that I made
+// Functions and variables can be deleted since we are changing everything.
+// I would take 
+
 #ifndef COMPANION_H
 #define COMPANION_H
 #include "../header/npc.h"
-#include "../header/player.h"
-#include "../header/archer.h"
-#include "../header/warrior.h"
-#include "../header/wizard.h"
-#include "../header/thief.h"
 
 using namespace std;
 
@@ -16,13 +16,13 @@ class Companion : public NPC {
         string getPurpose() override;
         string getAbility();
         int getAbilityDamage();
-        Player* getCompanion();
+        //Player* getCompanion();
     
     private:
         string purpose;
         string ability;
         int abilityDamage;
-        Player* companion;
+        //Player* companion;
 
 };
 
