@@ -20,7 +20,7 @@ Combat::Combat(Player* player, Enemy* enemy) {
 }
 void Combat::attack() {
 
-    int damage = (rand() % 5) + 3;
+    int damage = (rand() % 5) + 3; //basic attack dmg = 3-7 
 
     enemy->modifyHealth(-damage);
 
@@ -32,7 +32,7 @@ void Combat::attack() {
     if(enemy->getHealth() <= 0) {
         printer.printEnemyDefeated();
 
-        int xpGain = (rand() % 26) + 15;
+        int xpGain = (rand() % 26) + 15; //every enemy kill grants 15-40xp
 
         player->modifyXP(xpGain);
         
@@ -47,22 +47,22 @@ void Combat::useSpecialAbility() {
     //warrior ability
     if(dynamic_cast<Warrior*>(player)) {
         //heavy attack
-        damage = (rand() % 6) + 8;
+        damage = (rand() % 6) + 8; //heavy attack does 8-13 dmg
     }
     //archer ability
     else if(dynamic_cast<Archer*>(player)) {
         //multi-arrow 
-        damage = (rand() % 8) + 6;
+        damage = (rand() % 8) + 6; //6-13 dmg for every arrow hit
     }
     //wizard ability
     else if(dynamic_cast<Wizard*>(player)) {
         //magic burst
-        damage = (rand() % 10) + 10;
+        damage = (rand() % 10) + 10; //10-19 damage
     }
     //thief ability
     else if(dynamic_cast<Thief*>(player)) {
         //crit strike
-        int critChance = rand() % 100;
+        int critChance = rand() % 100; //50% chance to hit crit
 
         if(critChance < 50) {
             damage = 20;
@@ -83,7 +83,7 @@ void Combat::useSpecialAbility() {
     if(enemy->getHealth() <= 0) {
         printer.printEnemyDefeated();
 
-        int xpGain = (rand() % 26) + 15;
+        int xpGain = (rand() % 26) + 15; //xp reward 15-40
 
         player->modifyXP(xpGain);
 
