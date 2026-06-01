@@ -4,7 +4,7 @@
 #include "../header/combat.h"
 
 
-void battleArena::insideArena(){
+void battleArena::insideArena(Player*){
     
     int input;
 

@@ -5,6 +5,6 @@ castleGarden::castleGarden() : subArea("Castle Garden"){
     areaDesc+= "Yet behind every tree, a fallen knight can creep"; // creep?
 }
 
-void castleGarden::goTo(){
+void castleGarden::goTo(Player*){
     //combat with enmies
 }

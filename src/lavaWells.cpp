@@ -2,6 +2,6 @@
 
 lavaWells::lavaWells() : subArea("Lava Wells"){}
 
-void lavaWells::goTo(){
+void lavaWells::goTo(Player*){
     //Boss fight
 }

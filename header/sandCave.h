@@ -4,5 +4,5 @@
 class sandCave : public subArea {
     public:
     sandCave();
-    void goTo() override;
+    void goTo(Player*) override;
 };

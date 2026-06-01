@@ -9,7 +9,7 @@ shop::~shop(){
    
 }
 
-void shop::insideShop(){
+void shop::insideShop(Player*){
 
     string welcomeTo = "Welcome to Cire's gold reduction shop!";
     //cout << "Are you 1. selling or 2. buying today?" << endl;

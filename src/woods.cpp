@@ -2,6 +2,6 @@
 
 woods::woods() : subArea("Woods"){}
 
-void woods::goTo(){
+void woods::goTo(Player*){
     //enemy vec fights
 }

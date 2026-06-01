@@ -1,12 +1,13 @@
 #pragma once
 #include <string>
+#include "player.h"
 
 using std::string;
 
 class subArea {
     public:
     subArea(string);
-    virtual void goTo() = 0; // goes to the sub area
+    virtual void goTo(Player*) = 0; // goes to the sub area
     string getName();
     string getAreaDesc(); 
 

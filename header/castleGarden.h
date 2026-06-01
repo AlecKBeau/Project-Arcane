@@ -4,5 +4,5 @@
 class castleGarden : public subArea {
     public:
     castleGarden();
-    void goTo() override;
+    void goTo(Player*) override;
 };

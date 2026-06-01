@@ -2,6 +2,6 @@
 
 abandonedCells::abandonedCells() : subArea("Abandoned Cells"){}
 
-void abandonedCells::goTo(){
+void abandonedCells::goTo(Player*){
     //Enm Vec
 }

@@ -2,6 +2,6 @@
 
 oilDunes::oilDunes() : subArea("Oil Dunes"){}
 
-void oilDunes::goTo(){
+void oilDunes::goTo(Player*){
     //enemy vec fights
 }

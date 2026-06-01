@@ -4,5 +4,5 @@
 class lavaWells : public subArea {
     public:
     lavaWells();
-    void goTo() override;
+    void goTo(Player*) override;
 };

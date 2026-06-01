@@ -2,6 +2,6 @@
 
 sandCave::sandCave() : subArea("Sand Cave"){}
 
-void sandCave::goTo(){
+void sandCave::goTo(Player*){
     //boss fight
 }

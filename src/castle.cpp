@@ -6,6 +6,6 @@ castle::castle() : subArea("Castle"){
     areaDesc+= "Preying on any victim his eyes can see";
 }
 
-void castle::goTo(){
+void castle::goTo(Player*){
     //NPC object to interract with OR king boss fight
 }

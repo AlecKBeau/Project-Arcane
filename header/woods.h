@@ -4,5 +4,5 @@
 class woods : public subArea {
     public:
     woods();
-    void goTo() override;
+    void goTo(Player*) override;
 };
