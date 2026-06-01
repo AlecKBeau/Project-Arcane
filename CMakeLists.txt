@@ -81,7 +81,7 @@ ADD_EXECUTABLE(runAreaTests
     src/area.cpp
     src/Forest.cpp
     src/Desert.cpp
-    #src/Dungeon.cpp
+    src/Dungeon.cpp
     src/KingD.cpp
     src/shop.cpp
     src/battleArena.cpp
@@ -92,6 +92,8 @@ ADD_EXECUTABLE(runAreaTests
     src/woods.cpp
     src/oilDunes.cpp
     src/sandCave.cpp
+    src/abandonedCells.cpp
+    src/lavaWells.cpp
     tests/areaTest.cpp
 )
 

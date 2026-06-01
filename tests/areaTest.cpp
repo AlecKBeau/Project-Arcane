@@ -3,7 +3,7 @@
 #include "../header/KingD.h"
 #include "../header/Forest.h"
 #include "../header/Desert.h"
-//#include "../header/Dungeon.h"
+#include "../header/Dungeon.h"
 #include "../header/shop.h"
 #include "../header/battleArena.h"
 
@@ -26,10 +26,11 @@ TEST(desertTest, desertConstructer) {
     EXPECT_EQ(desertTest.subAreas(1)->getName(),"Sand Cave");
 }
 
-/*TEST(dungeonTest, dungeonConstructer) {
+TEST(dungeonTest, dungeonConstructer) {
     Dungeon dungeonTest;
     EXPECT_EQ(dungeonTest.getLev(), 4);
-}*/
+    EXPECT_DEATH(dungeonTest.subAreas(9)->getName(),"");
+}
 
 
 // Add more tests, esp for shop & arena
