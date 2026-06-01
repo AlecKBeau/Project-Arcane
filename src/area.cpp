@@ -29,6 +29,8 @@ area::area(string aName){
     }
 
 }
+
+area::~area() {}
     
 
 
@@ -57,22 +59,6 @@ area::area(){
     areaLevel = 0;
     bossName = "def";
 }
-
-/*void area::commonSubAreas(int selection){
-    switch (selection){
-        case 1:
-        cout << "Welcome to Cire's point and gold reduction shop!" << endl;
-        // Calls shop keeper, has selections
-        break;
-
-        case 2:
-        // Battle arena, or for combats generally
-        break;
-        
-        default:
-        break;
-    }
-}*/
 
 // talk thing
 // enemy type implementation
