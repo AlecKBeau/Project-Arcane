@@ -5,3 +5,5 @@ subArea::subArea(string name) {
 }
 
 string subArea::getName(){return subName;}
+
+string subArea::getAreaDesc(){return areaDesc;}
