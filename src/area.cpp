@@ -32,7 +32,16 @@ area::area(string aName){
 
 area::~area() {}
     
+string area::getSubsIndex(){
+    string retVal = "";
 
+    for (unsigned i = 0; i < subAreasVec.size(); i++){
+        retVal += to_string(i) + " " + subAreasVec.at(i)->getName() + " ";
+    }
+    
+
+    return retVal;
+}
 
 string area::getName(){
     return areaName;

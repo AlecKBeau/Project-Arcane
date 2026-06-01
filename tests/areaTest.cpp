@@ -32,5 +32,9 @@ TEST(dungeonTest, dungeonConstructer) {
     EXPECT_DEATH(dungeonTest.subAreas(9)->getName(),"");
 }
 
+TEST(getSubsIndexTest, getSub) {
+    KingD getSubT;
+    EXPECT_EQ(getSubT.getSubsIndex(), "0 Castle 1 Castle Garden ");
+}
 
 // Add more tests, esp for shop & arena

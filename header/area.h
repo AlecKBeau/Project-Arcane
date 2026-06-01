@@ -21,6 +21,7 @@ class area {
     Enemy* getEnemy(); //Gives an enemy to fight from Enemies vector
     virtual subArea* subAreas(int) = 0; // Unique sub areas withen the class. Eg castle
     //int goToSubArea(); // Goes to the sub area and returns it index
+    string getSubsIndex(); // returns a string with the subarea anmes and their index
     
     // string override talk();
 
