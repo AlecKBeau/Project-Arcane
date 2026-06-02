@@ -5,6 +5,7 @@
 #include "../header/characters/wizard.h"
 #include "../header/characters/thief.h"
 #include "../header/characters/archer.h"
+#include "../header/characters/bandit.h"
 
 // --------------------------------------------------
 // Combat constructor test
@@ -14,13 +15,13 @@ TEST(combatTests, constructorWorks) {
 
     Warrior player;
 
-    Enemy enemy("Goblin");
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
     EXPECT_EQ(player.getHealth(), 16);
 
-    EXPECT_EQ(enemy.getHealth(), 10);
+    EXPECT_EQ(enemy.getHealth(), 8);
 }
 
 // --------------------------------------------------
@@ -31,7 +32,7 @@ TEST(combatTests, attackReducesHealth) {
 
     Warrior player;
 
-    Enemy enemy("Goblin");
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -50,7 +51,7 @@ TEST(combatTests, abilityReducesHealth) {
 
     Wizard player;
 
-    Enemy enemy("Goblin");
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -69,7 +70,7 @@ TEST(combatTests, gainXPAfterKill) {
 
     Warrior player;
 
-    Enemy enemy("Goblin");
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -91,7 +92,7 @@ TEST(combatTests, fleeReturnsBool) {
 
     Archer player;
 
-    Enemy enemy("Goblin");
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 

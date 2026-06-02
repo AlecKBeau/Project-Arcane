@@ -110,10 +110,10 @@ void Combat::enemyTurn() {
         printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());
         printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
     } else {
-        damage = enemy->getAbilityDmg();
+        damage = enemy->getAbilityDamage();
 
         player->takeDamage(damage);
-        printer.printAbility(enemy->getName(), enemy->getAbility(), damage - player->getArmor()->getDef());
+        printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
         printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
     }
     if(player->getHealth() == 0) {
