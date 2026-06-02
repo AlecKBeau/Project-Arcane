@@ -12,7 +12,7 @@ TEST(kingDTest, kingConstructer) {
 
 TEST(forestTest, forestConstructer) {
    Forest forestTest;
-    EXPECT_EQ(forestTest.getName(), "Forest");
+    EXPECT_EQ(forestTest.getLev(), 2);
 }
 
 TEST(desertTest, desertConstructer) {

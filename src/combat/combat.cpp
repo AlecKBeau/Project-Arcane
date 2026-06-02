@@ -1,15 +1,11 @@
 #include "../../header/combat/combat.h"
 
-#include <ctime>
-#include <cstdlib>
-
 using namespace std;
 
 Combat::Combat(Player* player, Enemy* enemy) {
     this->player = player;
     this->enemy = enemy;
     //combat always starts at turn 1
-    srand(static_cast<unsigned int>(time(0))); // Creates actual random using time
     this->currentTurn = 1;
 }
 
@@ -17,12 +13,11 @@ void Combat::attack() {
     int damage = 0;
     if(this->player->getName() == "Warrior") {
         int range = this->player->getWeapon()->getHigh() - this->player->getWeapon()->getLow();
-        damage = (rand() % range) + this->player->getWeapon()->getLow();
+        damage = (random_util::getRandom(this->player->getWeapon()->getLow(), this->player->getWeapon()->getHigh()));
     } else if(this->player->getName() == "Archer") {
-        // NEEDS FIXING FOR MELEE/RANGE
-        damage = this->player->getWeapon()->getLow();
+        if(enemy->getRange() == 0) damage = this->player->getWeapon()->getLow();
+        else damage = this->player->getWeapon()->getHigh();
     } else if(this->player->getName() == "Wizard") {
-        // ALSO NEEDS FIXES FOR SPELLS
         damage = this->player->getWeapon()->getLow();
     } else {
         damage = this->player->getWeapon()->getLow();
@@ -36,11 +31,11 @@ void Combat::attack() {
     if(enemy->getHealth() == 0) {
         printer.printEnemyDefeated();
 
-        int xpGain = (rand() % 15) + this->enemy->getXP();
+        int xpGain = (random_util::getRandom(1, 15)) + this->enemy->getXP();
         player->modifyXP(xpGain);
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
-        int goldGain = (rand() % 6) + 5;
+        int goldGain = (random_util::getRandom(1, 5)) + 5;
         player->getInventory()->addGold(goldGain);
         printer.printGold(goldGain, player->getCurrentGold());
         player->reduceCooldown();
@@ -62,12 +57,12 @@ void Combat::useSpecialAbility() {
         damage = wizard->getAbilityDamage();
     } else if(Thief* thief = dynamic_cast<Thief*>(player)) { // thief ability
         //crit strike
-        int crit = rand() % 100;
+        int crit = random_util::getRandom(1, 100);
 
-        if(crit < thief->getAbilityChance()) {
+        if(crit <= thief->getAbilityChance()) {
             damage = thief->getWeapon()->getHigh();
         } else {
-            damage = thief->getWeapon()->getLow() / 2;
+            damage = thief->getWeapon()->getHigh() / 2;
         }
     }
     enemy->takeDamage(damage);
@@ -78,11 +73,11 @@ void Combat::useSpecialAbility() {
     if(enemy->getHealth() == 0) {
         printer.printEnemyDefeated();
 
-        int xpGain = (rand() % 15) + this->enemy->getXP();
+        int xpGain = (random_util::getRandom(1, 15)) + this->enemy->getXP();
         player->modifyXP(xpGain);
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
-        int goldGain = (rand() % 6) + 5;
+        int goldGain = (random_util::getRandom(1, 5)) + 5;
         player->getInventory()->addGold(goldGain);
         printer.printGold(goldGain, player->getCurrentGold());
         player->reduceCooldown();
@@ -90,10 +85,10 @@ void Combat::useSpecialAbility() {
 }
 
 bool Combat::flee() {
-    //random number from 0-99
-    int fleeChance = rand() % 100;
+    //random number from 1-100
+    int fleeChance = random_util::getRandom(1, 100);
 
-    if(fleeChance < 50) {
+    if(fleeChance <= 50) {
         printer.printFleeSuccess();
         return true;
     }
@@ -103,8 +98,8 @@ bool Combat::flee() {
 
 void Combat::enemyTurn() {
     int damage = 0;
-    if((rand() % 100) <= enemy->getChance()) {
-        damage = (rand() % 3) + enemy->getAttackDamage();
+    if((random_util::getRandom(1, 100)) <= enemy->getChance()) {
+        damage = enemy->getAttackDamage();
 
         player->takeDamage(damage);
         printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());

@@ -20,5 +20,5 @@ string Archer::getAbility() {
 }
 
 int Archer::getAbilityDamage() {
-    return this->getWeapon()->getHigh();
+    return (this->getWeapon()->getHigh() + (this->getWeapon()->getHigh() / 2));
 }

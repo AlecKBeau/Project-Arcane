@@ -1,6 +1,7 @@
 #include "../../header/areas/subArea.h"
 
 subArea::subArea(int ID) {
+    this->ID = ID;
     switch(ID) {
         // Common levels between all areas
         case 0 :    levelName = "Blacksmith's Forge";
@@ -62,4 +63,8 @@ std::string subArea::getName() {
 
 std::string subArea::getDesc() {
     return this->levelDesc;
+}
+
+int subArea::getID() {
+    return this->ID;
 }

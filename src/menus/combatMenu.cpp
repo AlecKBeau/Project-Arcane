@@ -95,7 +95,7 @@ void combatMenu::outputEquips() {
     std::cout << GREEN << "\033[21G" << "Weapon: " << RESET << aWeapon->getName() << " (" << PURPLE << aWeapon->getLow();
     std::cout << '-' << aWeapon->getHigh() << RESET << ')';
     std::cout << RED << "\033[" << w.ws_col - 59 << "G" << "Damage: " << RESET;
-    std::cout << PURPLE << this->enemy->getAttackDamage() << '-' << this->enemy->getAttackDamage() + 2 << RESET << "\n\n";
+    std::cout << PURPLE << this->enemy->getAttackDamage() << RESET << "\n\n";
 
     armor* anArmor = this->player->getArmor();
     std::cout << GREEN << "\033[21G" << "Armor: " << RESET << anArmor->getName() << " (" << PURPLE << anArmor->getDef();

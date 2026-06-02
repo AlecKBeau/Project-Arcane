@@ -6,6 +6,10 @@
 class Dungeon : public area {
     public:
         Dungeon();
+
+        Cerberus* getCerb();
+        Necromancer* getNecro();
+        std::queue<subArea*> getAreas() override;
 };
 
 #endif // DUNGEON_H

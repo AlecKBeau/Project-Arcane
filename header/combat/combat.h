@@ -9,6 +9,8 @@
 #include "../characters/enemy.h"
 #include "combatPrint.h"
 
+#include "../random.h"
+
 class Combat {
     public:
         Combat(Player* player, Enemy* enemy);

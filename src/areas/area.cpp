@@ -1,19 +1,14 @@
 #include "../../header/areas/area.h"
 
-#include <ctime>
-#include <cstdlib>
-
 area::area(string area_name) {
     areaName = area_name;
-    srand(static_cast<unsigned int>(time(0)));
 }
-    
+
 area::~area() {
-    // delete boss;
+    delete boss;
+    delete bossLevel;
     for(unsigned i = 0; i < 3; i++) delete Enemies[i];
-    delete [] Enemies;
     for(unsigned i = 0; i < 10; i++) delete levels[i];
-    delete [] levels;
 }
 
 string area::getName() {
@@ -24,11 +19,25 @@ int area::getLev() {
     return areaLevel;
 }
 
-/*bossClass area::getBoss() {
+bossClass* area::getBoss() {
     return boss;
-}*/
+}
+
+subArea* area::getBossLevel() {
+    return this->bossLevel;
+}
 
 Enemy* area::getEnemy() { // Pulls a random enemy
-    int random = (rand() % 3);
-    return Enemies[random];
+    return Enemies[random_util::getRandom(0, 2)];
+}
+
+std::queue<subArea*> area::getAreas() {
+    this->shuffleArea();
+    std::queue<subArea*> areaQ;
+    for(unsigned i = 0; i < 12; i++) areaQ.push(this->levels[i]);
+    return areaQ;
+}
+
+void area::shuffleArea() {
+    std::shuffle(std::begin(levels), std::end(levels), random_util::getShuffle());
 }
