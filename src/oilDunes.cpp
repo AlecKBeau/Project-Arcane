@@ -2,6 +2,8 @@
 
 oilDunes::oilDunes() : subArea("Oil Dunes"){}
 
-void oilDunes::goTo(Player*){
+string oilDunes::goTo(Player*, int){
+    string retVal = "";
+    return retVal;
     //enemy vec fights
 }

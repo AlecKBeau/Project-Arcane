@@ -4,5 +4,5 @@
 class abandonedCells : public subArea {
     public:
     abandonedCells();
-    void goTo(Player*) override;
+    string goTo(Player*,int) override;
 };

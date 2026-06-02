@@ -4,5 +4,5 @@
 class oilDunes : public subArea {
     public:
     oilDunes();
-    void goTo(Player*) override;
+    string goTo(Player*, int) override;
 };

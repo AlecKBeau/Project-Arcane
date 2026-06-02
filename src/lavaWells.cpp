@@ -2,6 +2,8 @@
 
 lavaWells::lavaWells() : subArea("Lava Wells"){}
 
-void lavaWells::goTo(Player*){
+string lavaWells::goTo(Player*, int){
+    string retVal = "";
+    return retVal;
     //Boss fight
 }

@@ -4,5 +4,5 @@
 class hut : public subArea {
     public:
     hut();
-    void goTo(Player*) override;
+    string goTo(Player*, int) override;
 };

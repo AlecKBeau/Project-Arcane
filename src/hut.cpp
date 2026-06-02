@@ -2,6 +2,8 @@
 
 hut::hut() : subArea("Hut"){}
 
-void hut::goTo(Player*){
+string hut::goTo(Player*, int){
+    string retVal = "";
+    return retVal;
     //boss fight
 }

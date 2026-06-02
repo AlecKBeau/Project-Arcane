@@ -2,6 +2,8 @@
 
 sandCave::sandCave() : subArea("Sand Cave"){}
 
-void sandCave::goTo(Player*){
+string sandCave::goTo(Player*, int){
+    string retVal = "";
+    return retVal;
     //boss fight
 }

@@ -2,6 +2,8 @@
 
 woods::woods() : subArea("Woods"){}
 
-void woods::goTo(Player*){
+string woods::goTo(Player*, int){
+    string retVal = "";
+    return retVal;
     //enemy vec fights
 }
