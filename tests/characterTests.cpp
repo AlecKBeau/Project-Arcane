@@ -1,13 +1,28 @@
 #include "gtest/gtest.h"
-#include "../header/archer.h"
-#include "../header/enemy.h"
-#include "../header/thief.h"
-#include "../header/warrior.h"
-#include "../header/wizard.h"
-#include "../header/shopkeeper.h"
-#include "../header/blacksmith.h"
-#include "../header/witch.h"
-#include "../header/commoner.h"
+#include "../header/characters/archer.h"
+#include "../header/characters/enemy.h"
+#include "../header/characters/thief.h"
+#include "../header/characters/warrior.h"
+#include "../header/characters/wizard.h"
+#include "../header/characters/shopkeeper.h"
+#include "../header/characters/blacksmith.h"
+#include "../header/characters/witch.h"
+#include "../header/characters/commoner.h"
+#include "../header/characters/companion.h"
+#include "../header/characters/bandit.h"
+#include "../header/characters/basilisk.h"
+#include "../header/characters/bossClass.h"
+#include "../header/characters/cerberus.h"
+#include "../header/characters/dryad.h"
+#include "../header/characters/Elf.h"
+#include "../header/characters/enemy.h"
+#include "../header/characters/gargoyle.h"
+#include "../header/characters/goblin.h"
+#include "../header/characters/mirage.h"
+#include "../header/characters/mummy.h"
+#include "../header/characters/necromancer.h"
+#include "../header/characters/sorcererDragon.h"
+#include "../header/characters/vampireSpawn.h"
 
 
 TEST(archerTest, createArcher) {
@@ -69,3 +84,65 @@ TEST(commonerTest, createCommoner) {
     Commoner newCommoner;
     EXPECT_EQ(newCommoner.getPurpose(), "Provides backgound information of journey or the storyline!");
 }
+
+TEST(enemyTest, createGoblin) {
+    Goblin newEnemy;
+    EXPECT_EQ(newEnemy.getAbilityName(), "Club!");
+}
+
+TEST(enemyTest, createBandit) {
+    Bandit newBandit;
+    EXPECT_EQ(newBandit.getAbilityName(), "Hand Axe!");
+}
+
+TEST(enemyTest, createVampireSpawn) {
+    vampireSpawn newVampire;
+    EXPECT_EQ(newVampire.getAbilityName(), "Bite!");
+}
+
+TEST(enemyTest, mirageHealth) {
+    Mirage newMirage;
+    EXPECT_EQ(newMirage.getHealth(), 20);
+}
+
+TEST(enemyTest, createMummy) {
+    Mummy newMummy;
+    EXPECT_EQ(newMummy.getAttackDamage(), 15);
+}
+
+TEST(enemyTest, createDryad) {
+    Dryad newDryad;
+    EXPECT_EQ(newDryad.getAbilityName(), "Heal!");
+}
+
+
+TEST(bossClassTest, createElf) {
+    Elf newBossElf;
+    EXPECT_EQ(newBossElf.getAbilityName(), "Whipping Vines!");
+}
+
+TEST(bossClassTest, createGargoyle) {
+    Gargoyle newBossGargoyle;
+    EXPECT_EQ(newBossGargoyle.getAbilityName(), "Sharp Claws!");
+}
+
+TEST(bossClassTest, createBasilisk) {
+    Basilisk newBossBasilisk;
+    EXPECT_EQ(newBossBasilisk.getAbilityName(), "Petrify!");
+}
+
+TEST(bossClassTest, createCerberus) {
+    Cerberus newBossCerberus;
+    EXPECT_EQ(newBossCerberus.getAbilityDamage(), 25);
+}
+
+TEST(bossClassTest, createNecromancer) {
+    Necromancer newBossNeceromancer;
+    EXPECT_EQ(newBossNeceromancer.getAbilityName(), "Health Stealer!");
+}
+
+TEST(bossClassTest, createSorcererDragon) {
+    sorcererDragon newBossSorcererDragon;
+    EXPECT_EQ(newBossSorcererDragon.getAbilityName(), "Powerful Magic & Fire Breathing!");
+}
+

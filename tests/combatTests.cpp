@@ -1,30 +1,11 @@
 #include "gtest/gtest.h"
 
-#include "../header/combat.h"
-#include "../header/warrior.h"
-#include "../header/wizard.h"
-#include "../header/thief.h"
-#include "../header/archer.h"
-
-// --------------------------------------------------
-// Mock enemy class for testing
-// --------------------------------------------------
-
-class TestEnemy : public Enemy {
-
-    public:
-
-        TestEnemy() : Enemy("Training Dummy") {
-
-            setMaxHealth(50);
-            modifyHealth(49); // total HP becomes 50
-        }
-
-        int getAttackDamage() override {
-
-            return 5;
-        }
-};
+#include "../header/combat/combat.h"
+#include "../header/characters/warrior.h"
+#include "../header/characters/wizard.h"
+#include "../header/characters/thief.h"
+#include "../header/characters/archer.h"
+#include "../header/characters/bandit.h"
 
 // --------------------------------------------------
 // Combat constructor test
@@ -34,13 +15,13 @@ TEST(combatTests, constructorWorks) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
-    EXPECT_EQ(player.getHealth(), 17);
+    EXPECT_EQ(player.getHealth(), 16);
 
-    EXPECT_EQ(enemy.getHealth(), 50);
+    EXPECT_EQ(enemy.getHealth(), 8);
 }
 
 // --------------------------------------------------
@@ -51,7 +32,7 @@ TEST(combatTests, attackReducesHealth) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -70,7 +51,7 @@ TEST(combatTests, abilityReducesHealth) {
 
     Wizard player;
 
-    TestEnemy enemy;
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -89,7 +70,7 @@ TEST(combatTests, gainXPAfterKill) {
 
     Warrior player;
 
-    TestEnemy enemy;
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
@@ -111,7 +92,7 @@ TEST(combatTests, fleeReturnsBool) {
 
     Archer player;
 
-    TestEnemy enemy;
+    Bandit enemy;
 
     Combat battle(&player, &enemy);
 
