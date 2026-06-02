@@ -23,6 +23,7 @@
 #include "../header/characters/necromancer.h"
 #include "../header/characters/sorcererDragon.h"
 #include "../header/characters/vampireSpawn.h"
+#include "../header/characters/werewolf.h"
 
 
 TEST(archerTest, createArcher) {
@@ -113,6 +114,11 @@ TEST(enemyTest, createMummy) {
 TEST(enemyTest, createDryad) {
     Dryad newDryad;
     EXPECT_EQ(newDryad.getAbilityName(), "Heal!");
+}
+
+TEST(enemyTest, createWerewolf) {
+    Werewolf newWerewolf;
+    EXPECT_EQ(newWerewolf.getName(), "Werewolf");
 }
 
 
