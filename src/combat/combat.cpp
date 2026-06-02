@@ -5,9 +5,15 @@
 
 using namespace std;
 
-Combat::Combat(Player* player, Enemy* enemy) {
+Combat::Combat(Player* player, Enemy* enemy, Companion* companion) {
     this->player = player;
     this->enemy = enemy;
+    
+    this->companion = companion;
+    guaranteedCrit = false;
+    enemyAttackDebuff = false;
+    enemyAccuracyDebuff = false;
+
     //combat always starts at turn 1
     srand(static_cast<unsigned int>(time(0))); // Creates actual random using time
     this->currentTurn = 1;
@@ -15,23 +21,33 @@ Combat::Combat(Player* player, Enemy* enemy) {
 
 void Combat::attack() {
     int damage = 0;
-    if(this->player->getName() == "Warrior") {
-        int range = this->player->getWeapon()->getHigh() - this->player->getWeapon()->getLow();
-        damage = (rand() % range) + this->player->getWeapon()->getLow();
-    } else if(this->player->getName() == "Archer") {
-        // NEEDS FIXING FOR MELEE/RANGE
-        damage = this->player->getWeapon()->getLow();
-    } else if(this->player->getName() == "Wizard") {
-        // ALSO NEEDS FIXES FOR SPELLS
-        damage = this->player->getWeapon()->getLow();
-    } else {
-        damage = this->player->getWeapon()->getLow();
-    }
+    if(guaranteedCrit) {
+        damage = player->getWeapon()->getHigh() * 2;
 
+        guaranteedCrit = false;
+    } 
+    else {
+        if(this->player->getName() == "Warrior") {
+            int range = this->player->getWeapon()->getHigh() - this->player->getWeapon()->getLow();
+            damage = (rand() % range) + this->player->getWeapon()->getLow();
+        } else if(this->player->getName() == "Archer") {
+            // NEEDS FIXING FOR MELEE/RANGE
+            damage = this->player->getWeapon()->getLow();
+        } else if(this->player->getName() == "Wizard") {
+            // ALSO NEEDS FIXES FOR SPELLS
+            damage = this->player->getWeapon()->getLow();
+        } else {
+            damage = this->player->getWeapon()->getLow();
+        }
+    }
     enemy->takeDamage(damage);
 
     printer.printAttack(player->getName(), enemy->getName(), damage - enemy->getDefense());
     printer.printEnemyHP(enemy->getName(), enemy->getHealth(), enemy->getMaxHealth());
+    //companion turn
+    if(enemy->getHealth() > 0) {
+        companionTurn();
+    }
 
     if(enemy->getHealth() == 0) {
         printer.printEnemyDefeated();
@@ -45,6 +61,7 @@ void Combat::attack() {
         printer.printGold(goldGain, player->getCurrentGold());
         player->reduceCooldown();
     }
+    
 }
 
 void Combat::useSpecialAbility() {
@@ -74,6 +91,10 @@ void Combat::useSpecialAbility() {
     
     printer.printAbility(player->getName(), player->getAbility(), damage - enemy->getDefense());
     printer.printEnemyHP(enemy->getName(), enemy->getHealth(), enemy->getMaxHealth());
+
+    if(enemy->getHealth() > 0) {
+        companionTurn();
+    }
     //reward xp
     if(enemy->getHealth() == 0) {
         printer.printEnemyDefeated();
@@ -101,16 +122,87 @@ bool Combat::flee() {
     return false;
 }
 
+void Combat::companionTurn() {
+    if(companion == nullptr) {
+        return;
+    }
+    int roll = rand() % 100;
+
+    if(roll < companion->getAbilityChance()) {
+
+        if(dynamic_cast<Wolf*>(companion)) {
+            enemy->takeDamage(companion->getAbilityDamage());
+
+            enemy->setDefence(enemy->getDefense() -2);
+
+            printer.printAbility(companion->getName(), companion->getAbilityName(),
+            companion->getAbilityDamage());
+        }
+        else if(dynamic_cast<Fairy*>(companion)) {
+
+            enemyAttackDebuff = true;
+
+            printer.printAbility(companion->getName(), companion->getAbilityName(),
+            companion->getAbilityDamage());
+
+            enemy->takeDamage(companion->getAbilityDamage());
+        }
+        else if(dynamic_cast<Falcon*>(companion)) {
+
+            enemyAccuracyDebuff = true;
+
+            printer.printAbility(companion->getName(), companion->getAbilityName(),
+            companion->getAbilityDamage());
+
+            enemy->takeDamage(companion->getAbilityDamage());
+        }
+        else if(dynamic_cast<BlackCat*>(companion)) {
+
+            guaranteedCrit = true;
+
+            printer.printAbility(companion->getName(), companion->getAbilityName(),
+            companion->getAbilityDamage());
+
+            enemy->takeDamage(companion->getAbilityDamage());
+        }
+    }
+    else {
+        enemy->takeDamage(companion->getAttackDamage());
+
+        printer.printAttack(companion->getName(), 
+        enemy->getName(), enemy->getAttackDamage());
+    }
+    printer.printEnemyHP(enemy->getName(), 
+    enemy->getHealth(), enemy->getMaxHealth());
+}
+
 void Combat::enemyTurn() {
     int damage = 0;
-    if((rand() % 100) <= enemy->getChance()) {
+
+    int hitChance = enemy->getChance();
+
+    if(enemyAccuracyDebuff) {
+        hitChance /= 2;
+        enemyAccuracyDebuff = false;
+    }
+    if((rand() % 100) <= hitChance) {
         damage = (rand() % 3) + enemy->getAttackDamage();
+
+        if(enemyAttackDebuff) {
+            damage /= 2;
+            enemyAttackDebuff = false;
+        }
 
         player->takeDamage(damage);
         printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());
         printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
     } else {
         damage = enemy->getAbilityDamage();
+        
+        if(enemyAttackDebuff) {
+            damage /= 2;
+            enemyAttackDebuff = false;
+        }
 
         player->takeDamage(damage);
         printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());

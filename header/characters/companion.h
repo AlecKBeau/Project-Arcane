@@ -6,23 +6,31 @@
 #ifndef COMPANION_H
 #define COMPANION_H
 #include "npc.h"
+#include <string>
 
 using namespace std;
 
 class Companion : public NPC {
     public:
-        Companion(string type);
-        ~Companion();
+        Companion(string name);
+        virtual ~Companion();
+        
         string getPurpose() override;
-        string getAbility();
+        string getAbilityName();
+
         int getAbilityDamage();
-        //Player* getCompanion();
+        int getAttackDamage();
+        int getAbilityChance();
+        
     
     private:
-        string purpose;
-        string ability;
+        int attackDamage;
+        
         int abilityDamage;
-        //Player* companion;
+
+        int abilityChance;
+
+        string abilityName;
 
 };
 
