@@ -1,0 +1,26 @@
+#include "gtest/gtest.h"
+#include "../header/areas/area.h"
+#include "../header/areas/KingD.h"
+#include "../header/areas/Forest.h"
+#include "../header/areas/Desert.h"
+#include "../header/areas/Dungeon.h"
+
+TEST(kingDTest, kingConstructer) {
+    KingD kingTest;
+    EXPECT_EQ(kingTest.getLev(), 1);
+}
+
+TEST(forestTest, forestConstructer) {
+   Forest forestTest;
+    EXPECT_EQ(forestTest.getName(), "Forest");
+}
+
+TEST(desertTest, desertConstructer) {
+   Desert desertTest;
+    EXPECT_EQ(desertTest.getLev(), 3);
+}
+
+TEST(dungeonTest, dungeonConstructer) {
+    Dungeon dungeonTest;
+    EXPECT_EQ(dungeonTest.getLev(), 4);
+}

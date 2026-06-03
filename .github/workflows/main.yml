@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, abeau010/items, jcomb008/characters, abeau010/gameEnginePrototype ]
+    branches: [ master, jcomb008/characters, abeau010/gameEngine, fahma024/area, srodr247/combat ]
   pull_request:
     branches: [ master ]
 
@@ -34,11 +34,19 @@ jobs:
     - name: Run item tests
       run: ./bin/runItemTests
 
+    # Runs the combat tests
+    - name: Run combat tests
+      run: ./bin/runCombatTests
+
     # Runs the view test
     - name: Run view test
       run: ./bin/runViewTest
 
-    # Runs the menu test with a fake terminal
-    - name: Run menu test
-      run: echo -e "13\e23\n\e\e\e" | script -q -c "./bin/runMenuTests" /dev/null
+    # Runs the area test
+    - name: Run area test
+      run: ./bin/runAreaTests
+
+    # Runs the menu test with a fake terminal - Became too robust to test automatically, this is the main executable for the game
+    #- name: Run New Game
+      #run: echo -e "3 \e 2 3 \n \e 2 \n \n 2 2 2 2" | script -q -c "./bin/runProjectArcane" /dev/null
       # echo types into the terminal. -e allows escape. -q and /dev/null prevent extra wording and files when it runs
