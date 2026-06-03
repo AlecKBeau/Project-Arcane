@@ -24,6 +24,7 @@
 #include "../header/characters/sorcererDragon.h"
 #include "../header/characters/vampireSpawn.h"
 #include "../header/characters/werewolf.h"
+#include "../../header/characters/whitewalker.h"
 
 
 TEST(archerTest, createArcher) {
@@ -119,6 +120,12 @@ TEST(enemyTest, createDryad) {
 TEST(enemyTest, createWerewolf) {
     Werewolf newWerewolf;
     EXPECT_EQ(newWerewolf.getName(), "Werewolf");
+}
+
+TEST(enemyTest, createWhitewalker) {
+    whitewalker newWhitewalker;
+    newWhitewalker.freezeUsed();
+    EXPECT_EQ(newWhitewalker.getAbilityDamage(), 20);
 }
 
 
