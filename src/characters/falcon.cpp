@@ -4,7 +4,7 @@ Falcon::Falcon() : Companion("Falcon") {
 
     attackDamage = 4;
 
-    abilityName = "Talon Stirke!";
+    abilityName = "Talon Strike!";
     abilityDamage = 5;
     
     abilityChance = 50;
