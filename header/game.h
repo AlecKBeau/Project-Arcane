@@ -16,6 +16,7 @@
 #include "characters/thief.h"
 #include "characters/enemy.h"
 #include "characters/bandit.h"
+#include "characters/companion.h"
 // Add rest later
 
 #include <fstream> // Needed to read and write files
@@ -28,6 +29,7 @@ class game {
         char userIn;
         Player* PC = nullptr; // Initialize player character to nothing until new game or continue
         Enemy* enemy = nullptr;
+        Companion* companion = nullptr;
     public:
         game();
 

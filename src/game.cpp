@@ -1,4 +1,5 @@
 #include "../header/game.h"
+#include "../header/characters/wolf.h"
 
 const std::string folderName = "saveGame";
 const std::string fileName = "savegame.json";
@@ -180,7 +181,8 @@ void game::runNew() {
 
 void game::runCombat() {
     if(enemy == nullptr) enemy = new Bandit;
-    combatMenu thisCombat(PC, enemy);
+    if(companion == nullptr) companion = new Wolf();
+    combatMenu thisCombat(PC, enemy, companion);
     do {
         thisCombat.outputMenu();
         this->userIn = thisCombat.getInput();

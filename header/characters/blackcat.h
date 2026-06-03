@@ -2,7 +2,7 @@
 //Cat Special - Scratch
 //Description - A completely black cat with yellow eyes. It has a sneaky nature and could
 //bolster your attacks with its strikes.
-#ifndef BLACKCAT_h
+#ifndef BLACKCAT_H
 #define BLACKCAT_H
 
 #include "companion.h"

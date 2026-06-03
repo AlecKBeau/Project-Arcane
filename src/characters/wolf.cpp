@@ -1,10 +1,10 @@
-#inclide "../../header/characters/wolf.h"
+#include "../../header/characters/wolf.h"
 
 Wolf::Wolf() : Companion("Wolf") {
     attackDamage = 4;
 
     abilityName = "Crunch";
-    abilityDamage = 6;
+    abilityDamage = 9;
 
     abilityChance = 50;
 }

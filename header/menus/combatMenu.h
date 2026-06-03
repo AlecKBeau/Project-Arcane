@@ -5,11 +5,13 @@
 #include "../combat/combatPrint.h"
 #include "../combat/combat.h"
 #include "../items/itemPrinter.h"
+#include "../characters/companion.h"
 
 class combatMenu : public menu {
     private:
         Player* player;
         Enemy* enemy;
+        Companion* companion;
         Combat* thisCombat;
         combatPrint printer;
 
@@ -18,7 +20,7 @@ class combatMenu : public menu {
         void outputHP();
         void combatBuffer();
     public:
-        combatMenu(Player* aPlayer, Enemy* anEnemy);
+        combatMenu(Player* aPlayer, Enemy* anEnemy, Companion* aCompanion);
         ~combatMenu();
 
         void outputMenu() override;

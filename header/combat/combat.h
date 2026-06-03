@@ -29,8 +29,8 @@ class Combat {
         Enemy* enemy;
         combatPrint printer;
         //companion status effects
-        Companion* Companion = nullptr;
-        bool guranteedCrit = false;
+        Companion* companion = nullptr;
+        bool guaranteedCrit = false;
         bool enemyAttackDebuff = false;
         bool enemyAccuracyDebuff = false;
 };

@@ -1,4 +1,8 @@
 #include "../../header/combat/combat.h"
+#include "../../header/characters/fairy.h"
+#include "../../header/characters/falcon.h"
+#include "../../header/characters/blackcat.h"
+#include "../../header/characters/wolf.h"
 
 #include <ctime>
 #include <cstdlib>
@@ -123,17 +127,12 @@ bool Combat::flee() {
 }
 
 void Combat::companionTurn() {
-    if(companion == nullptr) {
-        return;
-    }
     int roll = rand() % 100;
 
     if(roll < companion->getAbilityChance()) {
 
         if(dynamic_cast<Wolf*>(companion)) {
             enemy->takeDamage(companion->getAbilityDamage());
-
-            enemy->setDefence(enemy->getDefense() -2);
 
             printer.printAbility(companion->getName(), companion->getAbilityName(),
             companion->getAbilityDamage());
@@ -197,6 +196,10 @@ void Combat::enemyTurn() {
         printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());
         printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
     } else {
+        if(enemyAccuracyDebuff) {
+        hitChance /= 2;
+        enemyAccuracyDebuff = false;
+    }
         damage = enemy->getAbilityDamage();
         
         if(enemyAttackDebuff) {

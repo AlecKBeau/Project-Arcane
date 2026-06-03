@@ -13,7 +13,7 @@ string Companion::getPurpose() {
     return this->purpose;
 }
 string Companion::getAbilityName() {
-    return this->ability;
+    return this->abilityName;
 }
 int Companion::getAttackDamage() {
     return this->attackDamage;

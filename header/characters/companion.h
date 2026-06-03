@@ -23,7 +23,7 @@ class Companion : public NPC {
         int getAbilityChance();
         
     
-    private:
+    protected:
         int attackDamage;
         
         int abilityDamage;

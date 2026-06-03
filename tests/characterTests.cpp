@@ -23,6 +23,10 @@
 #include "../header/characters/necromancer.h"
 #include "../header/characters/sorcererDragon.h"
 #include "../header/characters/vampireSpawn.h"
+#include "../header/characters/wolf.h"
+#include "../header/characters/fairy.h"
+#include "../header/characters/falcon.h"
+#include "../header/characters/blackcat.h"
 
 
 TEST(archerTest, createArcher) {
@@ -145,4 +149,31 @@ TEST(bossClassTest, createSorcererDragon) {
     sorcererDragon newBossSorcererDragon;
     EXPECT_EQ(newBossSorcererDragon.getAbilityName(), "Powerful Magic & Fire Breathing!");
 }
+TEST(companionTests, wolfStats) {
+    Wolf wolf;
+
+    EXPECT_EQ(wolf.getAttackDamage(), 4);
+    EXPECT_EQ(wolf.getAbilityName(), "Crunch");
+}
+
+TEST(companionTests, fairyStats) {
+    Fairy fairy;
+
+    EXPECT_EQ(fairy.getAttackDamage(), 2);
+    EXPECT_EQ(fairy.getAbilityName(), "Cast Charm!");
+}
+
+TEST(companionTests, falconStats) {
+    Falcon falcon;
+
+    EXPECT_EQ(falcon.getAttackDamage(), 4);
+    EXPECT_EQ(falcon.getAbilityName(), "Talon Strike!");
+}
+TEST(companionTests, blackCatStats) {
+    BlackCat blackcat;
+
+    EXPECT_EQ(blackcat.getAttackDamage(), 3);
+    EXPECT_EQ(blackcat.getAbilityName(), "Claw Strike!");
+}
+
 
