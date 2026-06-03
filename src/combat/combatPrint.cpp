@@ -71,7 +71,7 @@ void combatPrint::printXP(int gainedXP, int totalXP, int reqXP) {
             if(reqXP >= 1000) spacing++;
         }
     }
-    cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Total XP: " << totalXP << '/' << reqXP << RESET << std::endl;
+    cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Total XP: " << totalXP << '/' << reqXP << RESET << std::endl << std::endl;
 }
 
 void combatPrint::printGold(int gainedGold, int totalGold) {
@@ -98,4 +98,8 @@ void combatPrint::printFleeFail() {
 
 void combatPrint::printDeath() {
     cout << RED << "\033[" << ((w.ws_col - 8) / 2) << "G" << "YOU DIED\n" << RESET;
+}
+
+void combatPrint::printLevelUp() {
+    cout << YELLOW << "\033[" << ((w.ws_col - 9) / 2) << "G" << "Level Up!\n\n" << RESET;
 }

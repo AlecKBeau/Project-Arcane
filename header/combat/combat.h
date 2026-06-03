@@ -21,6 +21,7 @@ class Combat {
 
         void enemyTurn(); // Handles the enemies' turn(s)
         int getTurn(); // Return the current turn as an int
+        void skipTurn(); // Adds one to turn counter (for thieves)
     private:
         int currentTurn; 
 

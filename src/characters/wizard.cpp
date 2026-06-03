@@ -28,3 +28,20 @@ int Wizard::getAbilityDamage() {
 void Wizard::resetCooldown() {
     this->cooldown = 2;
 }
+
+void Wizard::increaseStat() {
+    intelligence++;
+}
+
+int Wizard::getStat() {
+    return this->intelligence;
+}
+
+
+void Wizard::levelUp() {
+    this->setLevel(this->getLevel() + 1);
+    this->setMaxHealth(this->getMaxHealth() + 3);
+    this->increaseStat();
+    this->modifyXP(-this->getReqXP());
+    this->modifyReqXP(this->getReqXP() * 2);
+}

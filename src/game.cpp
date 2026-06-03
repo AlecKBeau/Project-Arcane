@@ -296,11 +296,37 @@ void game::runArea() {
         this->userIn = level.getInput();
         if(this->userIn == 27) this->runPause();
         else if(this->userIn == 'I') this->runInventory();
-        else this->bufferTimeMs(1500);
+        else if(this->userIn == 'B') {
+            NPC* shop = nullptr;
+            if(currentArea->getID() == 0) this->runShop(0, shop = new Blacksmith);
+            else if(currentArea->getID() == 1) this->runShop(0, shop = new Witch);
+            else this->runShop(0, shop = new Shopkeeper);
+            delete shop;
+        } else if(this->userIn == 'S') {
+             NPC* shop = nullptr;
+            if(currentArea->getID() == 0) this->runShop(1, shop = new Blacksmith);
+            else if(currentArea->getID() == 1) this->runShop(1, shop = new Witch);
+            else this->runShop(1, shop = new Shopkeeper);
+            delete shop;
+        }
+        else this->bufferTimeMs(3000);
     } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
+    
+    if(this->userIn == 'M') PC->setHealth(PC->getMaxHealth());
+    else if(this->userIn == 'P') PC->getInventory()->addItem(16);
+    else if(this->userIn == 'H') PC->modifyHealth(PC->getMaxHealth() / 2);
+    else if(this->userIn == 'T') {
+        PC->modifyHealth(PC->getMaxHealth() / 4);
+        PC->increaseStat();
+    } else if(this->userIn == 'V') {
+        PC->modifyHealth(-4);
+        if(PC->getHealth() == 0) PC->setHealth(1);
+    } else if(this->userIn == 'W') PC->getWeapon()->enhance(); // Can level up past the usual max
+    else if(this->userIn == 'A') PC->getArmor()->enhance(); // Same as weapon
+
     if(this->userIn == 'F') {
         this->changeState("combat");
-    } else if(this->userIn == 'C') {
+    } else {
         delete currentArea;
         currentArea = gameAreas.front();
         gameAreas.pop();
@@ -335,4 +361,8 @@ void game::runInventory() {
         this->userIn = invMen.getInput();
     } while(!invMen.getValidity());
     if(this->userIn != 27) this->bufferTimeMs(3000);
+}
+
+void game::runShop(bool buy_sell, NPC* shopkeep) {
+
 }

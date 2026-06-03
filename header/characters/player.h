@@ -37,6 +37,10 @@ class Player : public Character {
         void reduceCooldown();
         virtual void resetCooldown();
         int getCooldown();
+
+        virtual void increaseStat() = 0;
+        virtual int getStat() = 0;
+        virtual void levelUp() = 0;
     private:
         string name;
         string ability;

@@ -23,3 +23,20 @@ string Thief::getAbility() {
 int Thief::getAbilityChance() {
     return this->abilityChance;
 }
+
+void Thief::increaseStat() {
+    this->abilityChance += 5;
+}
+
+int Thief::getStat() {
+    return this->getAbilityChance();
+}
+
+
+void Thief::levelUp() {
+    this->setLevel(this->getLevel() + 1);
+    this->setMaxHealth(this->getMaxHealth() + 3);
+    this->increaseStat();
+    this->modifyXP(-this->getReqXP());
+    this->modifyReqXP(this->getReqXP() * 2);
+}

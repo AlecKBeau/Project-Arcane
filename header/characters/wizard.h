@@ -11,9 +11,13 @@ class Wizard : public Player {
         void setAbility() override;
         int getAbilityDamage();
         void resetCooldown() override;
+        void increaseStat() override;
+        int getStat() override;
+        void levelUp() override;
     private:
         string ability;
         int abilityDamage;
+        int intelligence = 1; // Increases ability damage
 };
 
 #endif

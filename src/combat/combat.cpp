@@ -13,7 +13,7 @@ void Combat::attack() {
     int damage = 0;
     if(this->player->getName() == "Warrior") {
         int range = this->player->getWeapon()->getHigh() - this->player->getWeapon()->getLow();
-        damage = (random_util::getRandom(this->player->getWeapon()->getLow(), this->player->getWeapon()->getHigh()));
+        damage = (random_util::getRandom(this->player->getWeapon()->getLow(), this->player->getWeapon()->getHigh()) + player->getStat());
     } else if(this->player->getName() == "Archer") {
         if(enemy->getRange() == 0) damage = this->player->getWeapon()->getLow();
         else damage = this->player->getWeapon()->getHigh();
@@ -33,6 +33,10 @@ void Combat::attack() {
 
         int xpGain = (random_util::getRandom(1, 15)) + this->enemy->getXP();
         player->modifyXP(xpGain);
+        if(player->getXP() >= player->getReqXP()) {
+            player->levelUp();
+            printer.printLevelUp();
+        }
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
         int goldGain = (random_util::getRandom(1, 5)) + 5;
@@ -54,7 +58,7 @@ void Combat::useSpecialAbility() {
         damage = archer->getAbilityDamage();
     } else if(Wizard* wizard = dynamic_cast<Wizard*>(player)) { // wizard ability
         //magic burst
-        damage = wizard->getAbilityDamage();
+        damage = wizard->getAbilityDamage() + wizard->getStat();
     } else if(Thief* thief = dynamic_cast<Thief*>(player)) { // thief ability
         //crit strike
         int crit = random_util::getRandom(1, 100);
@@ -75,6 +79,10 @@ void Combat::useSpecialAbility() {
 
         int xpGain = (random_util::getRandom(1, 15)) + this->enemy->getXP();
         player->modifyXP(xpGain);
+        if(player->getXP() >= player->getReqXP()) {
+            player->levelUp();
+            printer.printLevelUp();
+        }
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
         int goldGain = (random_util::getRandom(1, 5)) + 5;
@@ -120,4 +128,8 @@ void Combat::enemyTurn() {
 
 int Combat::getTurn() {
     return this->currentTurn;
+}
+
+void Combat::skipTurn() {
+    this->currentTurn++;
 }

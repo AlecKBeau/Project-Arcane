@@ -23,6 +23,7 @@ class combatPrint {
         void printFleeSuccess();
         void printFleeFail();
         void printDeath();
+        void printLevelUp();
 };
 
 #endif

@@ -28,6 +28,9 @@
 #include "characters/necromancer.h"
 #include "characters/sorcererDragon.h"
 #include "characters/vampireSpawn.h"
+#include "characters/shopkeeper.h"
+#include "characters/blacksmith.h"
+#include "characters/witch.h"
 
 #include "areas/Desert.h"
 #include "areas/Dungeon.h"
@@ -68,11 +71,11 @@ class game {
         void runArea();
         void runPause();
         void runInventory();
+        void runShop(bool buy_sell, NPC* shopkeep); // 0 = buy, 1 = sell
         void changeState(std::string nextState);
         void bufferTimeMs(int time);
         void saveGame(const std::string folder, const std::string fileName);
         bool loadGame(const std::string folder, const std::string fileName);
-
 };
 
 #endif // GAME_H
