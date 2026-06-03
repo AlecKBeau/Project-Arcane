@@ -6,13 +6,14 @@ using namespace std;
 
 class Witch : public NPC {
     public:
-        Witch();
+        Witch(int);
+        ~Witch();
         string getPurpose() override;
-        // make function for inventory
+        inventory* getInventory();
     
     private:
         string purpose;
-        inventory* witchInventory;
+        inventory* witchInventory = new inventory;
 };
 
 #endif //WITCH
