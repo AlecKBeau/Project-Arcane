@@ -22,14 +22,14 @@
 class area {
     public:
         area(string area_name); // Has cases for the four areas
-        ~area(); // Destructor
+        virtual ~area(); // Destructor
 
         string getName(); // Returns area name
         int getLev(); // Returns area level
         bossClass* getBoss(); // Returns the area boss
         subArea* getBossLevel(); // Returns the boss subArea
         Enemy* getEnemy(); // Gives an enemy to fight
-        virtual std::queue<subArea*> getAreas(); // Returns a queue of shuffled subArea*
+        virtual void getAreas(std::queue<subArea*>&); // Returns a queue of shuffled subArea*
         void shuffleArea(); // Shuffles "levels"
     protected:
         bossClass* boss; // Holds area boss

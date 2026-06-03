@@ -29,8 +29,6 @@ Necromancer* Dungeon::getNecro() {
     return dynamic_cast<Necromancer*>(this->Enemies[1]);
 }
 
-std::queue<subArea*> Dungeon::getAreas() {
-    queue<subArea*> areaQ;
-    for(unsigned i = 0; i < 12; i++) areaQ.push(levels[i]);
-    return areaQ;
+void Dungeon::getAreas(std::queue<subArea*>& areaQ) {
+    for(unsigned i = 0; i < 12; i++) areaQ.push(new subArea(levels[i]->getID()));
 }

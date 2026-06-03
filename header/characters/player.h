@@ -35,17 +35,16 @@ class Player : public Character {
 
         void takeDamage(int);
         void reduceCooldown();
-        void resetCooldown();
+        virtual void resetCooldown();
         int getCooldown();
     private:
         string name;
         string ability;
         inventory* myInventory = new inventory;
-        int cooldown;
     protected:
         weapon* myWeapon = nullptr;
         armor* myArmor = nullptr;
-
+        int cooldown;
 };
 
 #endif //PLAYER_H

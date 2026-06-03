@@ -1,5 +1,5 @@
 #ifndef RANDOM_UTIL_H
-#define RANOM_UTIL_H
+#define RANDOM_UTIL_H
 
 // Both these includes allow for a better random
 #include <random>

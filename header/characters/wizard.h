@@ -10,6 +10,7 @@ class Wizard : public Player {
         string getAbility() override;
         void setAbility() override;
         int getAbilityDamage();
+        void resetCooldown() override;
     private:
         string ability;
         int abilityDamage;
