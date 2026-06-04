@@ -29,6 +29,7 @@
 #include "../../header/characters/shrew.h"
 #include "../../header/characters/mosquito.h"
 #include "../../header/characters/puppetMaster.h"
+#include "../../header/characters/demon.h"
 
 
 TEST(archerTest, createArcher) {
@@ -160,6 +161,11 @@ TEST(enemyTest, createPuppetMaster) {
     newPuppetMaster.hitWithAbility(0);
     newPuppetMaster.hitWithAbility(9);
     EXPECT_EQ(newPuppetMaster.getName(), "Puppet Master");
+}
+
+TEST(enemyTest, createDemon) {
+    demon newDemon;
+    EXPECT_EQ(newDemon.getRange(), true);
 }
 
 TEST(bossClassTest, createElf) {
