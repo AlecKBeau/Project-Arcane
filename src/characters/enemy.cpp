@@ -37,3 +37,6 @@ void Enemy::takeDamage(int dmg) {
 int Enemy::getChance() {
     return this->chance;
 }
+void Enemy::setDefense(int value) {
+    this->defense = value;
+}

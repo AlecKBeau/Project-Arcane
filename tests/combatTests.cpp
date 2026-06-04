@@ -6,6 +6,12 @@
 #include "../header/characters/thief.h"
 #include "../header/characters/archer.h"
 #include "../header/characters/bandit.h"
+#include "../header/characters/companion.h"
+#include "../header/characters/wolf.h"
+#include "../header/characters/fairy.h"
+#include "../header/characters/falcon.h"
+#include "../header/characters/blackcat.h"
+
 
 // --------------------------------------------------
 // Combat constructor test
@@ -17,7 +23,9 @@ TEST(combatTests, constructorWorks) {
 
     Bandit enemy;
 
-    Combat battle(&player, &enemy);
+    Wolf companion;
+
+    Combat battle(&player, &enemy, &companion);
 
     EXPECT_EQ(player.getHealth(), 16);
 
@@ -34,7 +42,9 @@ TEST(combatTests, attackReducesHealth) {
 
     Bandit enemy;
 
-    Combat battle(&player, &enemy);
+    Falcon companion;
+
+    Combat battle(&player, &enemy, &companion);
 
     int oldHealth = enemy.getHealth();
 
@@ -53,7 +63,9 @@ TEST(combatTests, abilityReducesHealth) {
 
     Bandit enemy;
 
-    Combat battle(&player, &enemy);
+    Fairy companion;
+
+    Combat battle(&player, &enemy, &companion);
 
     int oldHealth = enemy.getHealth();
 
@@ -72,7 +84,9 @@ TEST(combatTests, gainXPAfterKill) {
 
     Bandit enemy;
 
-    Combat battle(&player, &enemy);
+    BlackCat companion;
+
+    Combat battle(&player, &enemy, &companion);
 
     // Force enemy low HP
     enemy.modifyHealth(-49);
@@ -94,7 +108,9 @@ TEST(combatTests, fleeReturnsBool) {
 
     Bandit enemy;
 
-    Combat battle(&player, &enemy);
+    Falcon companion;
+
+    Combat battle(&player, &enemy, &companion);
 
     bool escaped = battle.flee();
 
