@@ -31,6 +31,7 @@
 #include "characters/shopkeeper.h"
 #include "characters/blacksmith.h"
 #include "characters/witch.h"
+#include "characters/companion.h"
 
 #include "areas/Desert.h"
 #include "areas/Dungeon.h"
@@ -50,6 +51,7 @@ class game {
         char userIn;
         Player* PC = nullptr; // Initialize player character to nothing until new game or continue
         Enemy* enemy = nullptr;
+        Companion* companion = nullptr;
         KingD KD;
         Forest FOR;
         Desert DES;
@@ -57,8 +59,6 @@ class game {
         std::queue<subArea*> gameAreas;
         subArea* currentArea = nullptr;
         int areaNum = 0;
-
-
     public:
         game();
 

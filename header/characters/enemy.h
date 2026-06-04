@@ -17,6 +17,8 @@ class Enemy : public Character {
         string getAbilityName();
         int getAbilityDamage();
         int getChance();
+
+        void setDefense(int value);
         
     protected:
         string name;
