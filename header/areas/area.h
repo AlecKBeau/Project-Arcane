@@ -1,35 +1,43 @@
-#pragma once
-#include <string>
-#include <iostream>
-#include <vector>
-#include "../characters/enemy.h"
+#ifndef AREA_H
+#define AREA_H
 
-using std::string;
-using std::vector;
-using std::cout;
-using std::endl;
+#include "../characters/bandit.h"
+#include "../characters/basilisk.h"
+#include "../characters/cerberus.h"
+#include "../characters/dryad.h"
+#include "../characters/Elf.h"
+#include "../characters/gargoyle.h"
+#include "../characters/goblin.h"
+#include "../characters/mirage.h"
+#include "../characters/mummy.h"
+#include "../characters/necromancer.h"
+#include "../characters/sorcererDragon.h"
+#include "../characters/vampireSpawn.h"
+
+#include "subArea.h"
+#include "../random.h"
+
+#include <queue>
 
 class area {
     public:
-    area(); // Defult constructor, sets invalid values
-    area(string aName); // Has casses for the four areas, invalid values otherwise
-    string getName(); // Returns area name
-    unsigned int getLev(); // Retuens area level
-    //Boss* getBoss();
-    //vector<Enemy> getEnemies();
-    Enemy* getEnemy(); //Gives an enemy to fight from Enemies vector
-    virtual void subAreas(int) = 0; // Unique sub sreas withen the class. Eg castle
-    void commonSubAreas(int); // Shared sub areas. Eg shop
-    
-    // string override talk();
+        area(string area_name); // Has cases for the four areas
+        virtual ~area(); // Destructor
 
+        string getName(); // Returns area name
+        int getLev(); // Returns area level
+        bossClass* getBoss(); // Returns the area boss
+        subArea* getBossLevel(); // Returns the boss subArea
+        Enemy* getEnemy(); // Gives an enemy to fight
+        virtual void getAreas(std::queue<subArea*>&); // Returns a queue of shuffled subArea*
+        void shuffleArea(); // Shuffles "levels"
     protected:
-    unsigned int getEnmC(); // Returns Enemies size
-    string bossName; // Holds area boss name
-    vector<Enemy> Enemies; // Holds enemies in the area
-    //vector<string> enemyType;
-    string areaName; // Holds area name
-    unsigned int areaLevel; // Holds area level
-
-
+        bossClass* boss; // Holds area boss
+        subArea* bossLevel; // Holds the boss area
+        Enemy* Enemies[3]; // Holds enemies in the area
+        subArea* levels[12]; // Holds the randomized set of levels
+        string areaName; // Holds area name
+        int areaLevel; // Holds area level
 };
+
+#endif // AREA_H

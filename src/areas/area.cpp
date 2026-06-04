@@ -1,78 +1,41 @@
 #include "../../header/areas/area.h"
 
-area::area(string aName){
-    areaName = aName;
-    if(areaName == "King's Departure") {
-        areaLevel = 1;
-        bossName = "King Boss";
-    } 
-
-    else if(areaName == "Forest") {
-        areaLevel = 2;
-        bossName = "Forest Boss";
-    } 
-
-    else if(areaName == "Desert") {
-        areaLevel = 3;
-        bossName = "Desert Boss";
-    } 
-
-    else if(areaName == "Dungeon") {
-        areaLevel = 4;
-        bossName = "Dungeon Boss";
-    } 
-
-    else {
-        areaLevel=0;
-        areaName = "Invalid";
-        bossName = "Invalid";
-    }
-
+area::area(string area_name) {
+    areaName = area_name;
 }
-    
 
+area::~area() {
+    delete boss;
+    delete bossLevel;
+    for(unsigned i = 0; i < 3; i++) delete Enemies[i];
+    for(unsigned i = 0; i < 12; i++) delete levels[i];
+}
 
-string area::getName(){
+string area::getName() {
     return areaName;
 }
 
-unsigned int area::getLev(){
+int area::getLev() {
     return areaLevel;
 }
 
-unsigned int area::getEnmC(){
-    return Enemies.size();
+bossClass* area::getBoss() {
+    return boss;
 }
 
-/*string area::getBossName(){
-    return bossName;
+subArea* area::getBossLevel() {
+    return this->bossLevel;
 }
 
-vector<string> area::getEnemyType(){
-    return enemyType;
-}*/
-
-area::area(){
-    areaName = "def";
-    areaLevel = 0;
-    bossName = "def";
+Enemy* area::getEnemy() { // Pulls a random enemy
+    return Enemies[random_util::getRandom(0, 2)];
 }
 
-void area::commonSubAreas(int selection){
-    switch (selection){
-        case 1:
-        cout << "Welcome to Cire's point and gold reduction shop!" << endl;
-        // Calls shop keeper, has selections
-        break;
-
-        case 2:
-        // Battle arena, or for combats generally
-        break;
-        
-        default:
-        break;
-    }
+void area::getAreas(std::queue<subArea*>& areaQ) {
+    this->shuffleArea();
+    for(unsigned i = 0; i < 12; i++) areaQ.push(new subArea(this->levels[i]->getID()));
 }
 
-// talk thing
-// enemy type implementation
+void area::shuffleArea() {
+    std::shuffle(std::begin(levels), std::end(levels), random_util::getShuffle());
+}

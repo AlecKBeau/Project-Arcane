@@ -19,7 +19,7 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(20);
                     this->ID = 2;
-                    this->low_range = 1; // Damage against melee targets
+                    this->low_range = 2; // Damage against melee targets
                     this->high_range = 5; // Damage against ranged targets
                     this->type = "Bow";
                     break;
@@ -34,7 +34,7 @@ weapon::weapon(int itemID) {
                     this->type = "Staff";
                     break;
         case 4 :    this->setName("Chipped Dirk"); // Thief starter dagger
-                    this->setDesc("It's still mostly sharp.\n*Bonus damage in stealth");
+                    this->setDesc("It's still mostly sharp.*Bonus damage in stealth*");
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(20);
@@ -74,7 +74,7 @@ weapon::weapon(int itemID) {
                     this->type = "Staff";
                     break;
         case 8 :    this->setName("Sharpened Stiletto");
-                    this->setDesc("It feels like it could cut you just by looking at it.\n*Bonus damage in stealth");
+                    this->setDesc("It feels like it could cut you just by looking at it. *Bonus damage in stealth*");
                     this->setUsability(0);
                     this->setEquipability(1);
                     this->setValue(45);

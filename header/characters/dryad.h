@@ -1,7 +1,7 @@
 // Forest Enemy - can heal themselves and have long range attacks
 // level 5
 #ifndef DRYAD_H
-#define DRYAD_h
+#define DRYAD_H
 #include "enemy.h"
 using namespace std;
 
@@ -11,4 +11,4 @@ class Dryad : public Enemy {
 };
 
 
-#endif //DRYAD_h
+#endif //DRYAD_H

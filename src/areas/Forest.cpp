@@ -1,18 +1,11 @@
 #include "../../header/areas/Forest.h"
 
 Forest::Forest() : area("Forest"){
-   for (unsigned i = 0; i < 20; i++){
-        //Enemies.push_back();
-    }
-}
-
-void Forest::subAreas(int selection){
-    switch (selection){
-        case 1:
-        cout << "Marguerite Baker's new house" << endl;
-        break;
-    
-        default:
-        break;
-    }
+    areaLevel = 2;
+    boss = new Elf;
+    for(unsigned i = 0; i < 2; i++) Enemies[i] = new Goblin;
+    Enemies[2] = new Dryad;
+    for(unsigned i = 0; i < 5; i++) levels[i] = new subArea(i); // One of each common area
+    for(unsigned i = 5; i < 12; i++) levels[i] = new subArea(random_util::getRandom(10, 13)); // Random forest levels
+    bossLevel = new subArea(14); // Elf
 }

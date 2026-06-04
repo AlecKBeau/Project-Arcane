@@ -37,6 +37,11 @@
 #include "../../header/characters/hawk.h"
 #include "../../header/characters/goldMiner.h"
 
+#include "../header/characters/wolf.h"
+#include "../header/characters/fairy.h"
+#include "../header/characters/falcon.h"
+#include "../header/characters/blackcat.h"
+
 TEST(archerTest, createArcher) {
     Archer newArcher;
     EXPECT_EQ(newArcher.getAbility(), "Multi Arrow Attack!");
@@ -83,7 +88,7 @@ TEST(shopkeeperTest, createShopkeeper) {
 }
 
 TEST(blacksmithTest, createBlacksmith) {
-    Blacksmith newBlacksmith;
+    Blacksmith newBlacksmith(1);
     EXPECT_EQ(newBlacksmith.getPurpose(), "Sells or upgrades weapons!");
 }
 
@@ -235,4 +240,31 @@ TEST(bossClassTest, createSorcererDragon) {
     sorcererDragon newBossSorcererDragon;
     EXPECT_EQ(newBossSorcererDragon.getAbilityName(), "Powerful Magic & Fire Breathing!");
 }
+TEST(companionTests, wolfStats) {
+    Wolf wolf;
+
+    EXPECT_EQ(wolf.getAttackDamage(), 4);
+    EXPECT_EQ(wolf.getAbilityName(), "Crunch");
+}
+
+TEST(companionTests, fairyStats) {
+    Fairy fairy;
+
+    EXPECT_EQ(fairy.getAttackDamage(), 2);
+    EXPECT_EQ(fairy.getAbilityName(), "Cast Charm!");
+}
+
+TEST(companionTests, falconStats) {
+    Falcon falcon;
+
+    EXPECT_EQ(falcon.getAttackDamage(), 4);
+    EXPECT_EQ(falcon.getAbilityName(), "Talon Strike!");
+}
+TEST(companionTests, blackCatStats) {
+    BlackCat blackcat;
+
+    EXPECT_EQ(blackcat.getAttackDamage(), 3);
+    EXPECT_EQ(blackcat.getAbilityName(), "Claw Strike!");
+}
+
 

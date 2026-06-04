@@ -10,10 +10,13 @@ class Archer : public Player {
         string getAbility() override;
         void setAbility() override;
         int getAbilityDamage();
-        
+        void increaseStat() override;
+        int getStat() override;
+        void levelUp() override;
     private:
         string ability;
         int abilityDamage;
+        int dexterity = 1; // Archers can get multiple attacks in a row later
 };
 
 #endif  //ARCHER_H

@@ -1,14 +1,11 @@
-#pragma once
+#ifndef KINDG_H
+#define KINGD_H
 
 #include "area.h"
-#include "../characters/shopkeeper.h"
 
 class KingD : public area {
-    protected:
-
     public:
-      KingD();
-      void subAreas(int) override;
+        KingD();
 };
 
-// add shopkeeper object for shop
+#endif // KINGD_H

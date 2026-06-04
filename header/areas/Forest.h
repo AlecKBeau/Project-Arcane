@@ -1,12 +1,11 @@
-#pragma once
+#ifndef FOREST_H
+#define FOREST_H
 
 #include "area.h"
-#include "../characters/shopkeeper.h"
 
 class Forest : public area {
-    protected:
-
     public:
-      Forest();
-       void subAreas(int) override;
+        Forest();
 };
+
+#endif // FOREST_H

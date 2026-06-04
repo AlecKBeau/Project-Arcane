@@ -1,9 +1,16 @@
 #include "../../header/menus/combatMenu.h"
+#include "../../header/characters/wolf.h"
+#include "../../header/characters/fairy.h"
+#include "../../header/characters/falcon.h"
+#include "../../header/characters/blackcat.h"
 
-combatMenu::combatMenu(Player* aPlayer, Enemy* anEnemy) {
+
+combatMenu::combatMenu(Player* aPlayer, Enemy* anEnemy, Companion* aCompanion) {
     this->player = aPlayer;
     this->enemy = anEnemy;
-    this->thisCombat = new Combat(this->player, this->enemy);
+    this->companion = aCompanion;
+
+    this->thisCombat = new Combat(this->player, this->enemy, this->companion);
     this->softReset();
 }
 
@@ -37,6 +44,8 @@ void combatMenu::processCommand(char in) {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 7) / 2) << "G" << "Attack!" << RESET << "\n\n";
         this->combatBuffer();
         this->thisCombat->attack();
+        if(dynamic_cast<Archer*>(this->player) && this->player->getStat() >= 5) this->thisCombat->attack();
+        if(dynamic_cast<Archer*>(this->player) && this->player->getStat() >= 10) this->thisCombat->attack();
         if(this->enemy->getHealth() == 0) this->valid = 1;
         else this->thisCombat->enemyTurn();
     } else if(in == '2') {
@@ -48,7 +57,9 @@ void combatMenu::processCommand(char in) {
             this->combatBuffer();
             this->thisCombat->useSpecialAbility();
             if(this->enemy->getHealth() == 0) this->valid = 1;
-            else this->thisCombat->enemyTurn();
+            else if(dynamic_cast<Thief*>(this->player)) {
+                this->thisCombat->skipTurn(); // Skips the enemy turn
+            } else this->thisCombat->enemyTurn();
         }
     } else if(in == '3' || in == 'i' || in == 'I') {
         std::cout << '\r' << ERASE << BLUE << "\033[" << ((w.ws_col - 17) / 2) << "G" << "Opening Inventory" << RESET << "\n\n";
@@ -92,10 +103,15 @@ void combatMenu::outputBoxes() {
 
 void combatMenu::outputEquips() {
     weapon* aWeapon = this->player->getWeapon();
-    std::cout << GREEN << "\033[21G" << "Weapon: " << RESET << aWeapon->getName() << " (" << PURPLE << aWeapon->getLow();
-    std::cout << '-' << aWeapon->getHigh() << RESET << ')';
+    std::cout << GREEN << "\033[21G" << "Weapon: " << RESET << aWeapon->getName() << " (" << PURPLE;
+    if(dynamic_cast<Warrior*>(player)) std::cout << aWeapon->getLow() + player->getStat();
+    else std::cout << aWeapon->getLow();
+    std::cout << '-';
+    if(dynamic_cast<Warrior*>(player)) std::cout << aWeapon->getHigh() + player->getStat();
+    else std::cout << aWeapon->getHigh();
+    std::cout << RESET << ')';
     std::cout << RED << "\033[" << w.ws_col - 59 << "G" << "Damage: " << RESET;
-    std::cout << PURPLE << this->enemy->getAttackDamage() << '-' << this->enemy->getAttackDamage() + 2 << RESET << "\n\n";
+    std::cout << PURPLE << this->enemy->getAttackDamage() << RESET << "\n\n";
 
     armor* anArmor = this->player->getArmor();
     std::cout << GREEN << "\033[21G" << "Armor: " << RESET << anArmor->getName() << " (" << PURPLE << anArmor->getDef();
