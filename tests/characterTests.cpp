@@ -35,7 +35,7 @@
 #include "../../header/characters/retiredPirate.h"
 #include "../../header/characters/camelWarrior.h"
 #include "../../header/characters/hawk.h"
-
+#include "../../header/characters/goldMiner.h"
 
 TEST(archerTest, createArcher) {
     Archer newArcher;
@@ -199,6 +199,11 @@ TEST(enemyTest, createCamelWarrior) {
 TEST(enemyTest, createHawk) {
     hawk newHawk;
     EXPECT_EQ(newHawk.getChance(), 80);
+}
+
+TEST(enemyTest, createGoldMiner) {
+    goldMiner newGoldMiner;
+    EXPECT_EQ(newGoldMiner.getAbilityName(), "Axe Hit!");
 }
 
 TEST(bossClassTest, createElf) {
