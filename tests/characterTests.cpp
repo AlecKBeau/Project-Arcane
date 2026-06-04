@@ -30,6 +30,7 @@
 #include "../../header/characters/mosquito.h"
 #include "../../header/characters/puppetMaster.h"
 #include "../../header/characters/demon.h"
+#include "../../header/characters/witcher.h"
 
 
 TEST(archerTest, createArcher) {
@@ -166,6 +167,14 @@ TEST(enemyTest, createPuppetMaster) {
 TEST(enemyTest, createDemon) {
     demon newDemon;
     EXPECT_EQ(newDemon.getRange(), true);
+}
+
+TEST(enemyTest, createWitcher) {
+    witcher newWitcher;
+    newWitcher.absorbDamage(-7);
+    newWitcher.turnAbility();
+    newWitcher.absorbDamage(9);
+    EXPECT_EQ(newWitcher.getAbilityDamage(), 0);
 }
 
 TEST(bossClassTest, createElf) {
