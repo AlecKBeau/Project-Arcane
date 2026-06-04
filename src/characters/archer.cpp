@@ -20,5 +20,22 @@ string Archer::getAbility() {
 }
 
 int Archer::getAbilityDamage() {
-    return this->getWeapon()->getHigh();
+    return (this->getWeapon()->getHigh() + (this->getWeapon()->getHigh() / 2));
+}
+
+void Archer::increaseStat() {
+    dexterity++;
+}
+
+int Archer::getStat() {
+    return this->dexterity;
+}
+
+
+void Archer::levelUp() {
+    this->setLevel(this->getLevel() + 1);
+    this->setMaxHealth(this->getMaxHealth() + 4);
+    this->increaseStat();
+    this->modifyXP(-this->getReqXP());
+    this->modifyReqXP(this->getReqXP() * 2);
 }

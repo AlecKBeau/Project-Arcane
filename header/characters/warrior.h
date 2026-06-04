@@ -10,9 +10,13 @@ class Warrior : public Player {
         string getAbility() override;
         void setAbility() override;
         int getAbilityDamage();
+        void increaseStat() override;
+        int getStat() override;
+        void levelUp() override;
     private:
         string ability;
         int abilityDamage;
+        int strength = 1; // Increases warrior's damage every two levels
 };
 
 #endif

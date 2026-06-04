@@ -1,18 +1,34 @@
 #include "../../header/areas/Dungeon.h"
 
 Dungeon::Dungeon() : area("Dungeon"){
-    for (unsigned i = 0; i < 20; i++){
-        //Enemies.push_back();
-    }
+    areaLevel = 4;
+    boss = new sorcererDragon;
+    Enemies[0] = new Cerberus;
+    Enemies[1] = new Necromancer;
+    Enemies[2] = nullptr; // No third enemy
+    levels[0] = new subArea(0); // Blacksmith
+    levels[1] = new subArea(1); // Witch
+    levels[2] = new subArea(2); // Shop
+    levels[3] = new subArea(20); // Cerberus
+    levels[4] = new subArea(3); // Fountain
+    levels[5] = new subArea(4); // Camp
+    levels[6] = new subArea(1);
+    levels[7] = new subArea(2);
+    levels[8] = new subArea(21); // Necromancer
+    levels[9] = new subArea(1);
+    levels[10] = new subArea(2);
+    levels[11] = new subArea(3);
+    bossLevel = new subArea(22); // Sorcerer and Dragon
 }
 
-void Dungeon::subAreas(int selection){
-    switch (selection){
-        case 1:
-        cout << "Upside Down gate" << endl;
-        break;
-    
-        default:
-        break;
-    }
+Cerberus* Dungeon::getCerb() {
+    return dynamic_cast<Cerberus*>(this->Enemies[0]);
+}
+
+Necromancer* Dungeon::getNecro() {
+    return dynamic_cast<Necromancer*>(this->Enemies[1]);
+}
+
+void Dungeon::getAreas(std::queue<subArea*>& areaQ) {
+    for(unsigned i = 0; i < 12; i++) areaQ.push(new subArea(levels[i]->getID()));
 }

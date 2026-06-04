@@ -57,5 +57,3 @@ void Character::modifyReqXP (int value) {
 int Character::getReqXP() {
     return this->requiredXP;
 }
-
-

@@ -1,20 +1,56 @@
 {
-    "XP": 0,
+    "XP": 159,
+    "area_number": 3,
+    "area_queue": [
+        10,
+        11,
+        13,
+        4,
+        13,
+        10,
+        3,
+        0,
+        13,
+        1,
+        14,
+        15,
+        4,
+        18,
+        2,
+        3,
+        15,
+        15,
+        1,
+        16,
+        0,
+        16,
+        17,
+        19,
+        0,
+        1,
+        2,
+        20,
+        3,
+        4,
+        1,
+        2,
+        21,
+        1,
+        2,
+        3,
+        22
+    ],
     "armor": {
         "id": 9,
         "item_level": 0
     },
-    "enemy_health": 10,
-    "enemy_name": "Goblin",
-    "health": 16,
-    "in_combat": true,
+    "cooldown": 0,
+    "current_area": 10,
+    "health": 28,
+    "in_combat": false,
     "inventory": {
-        "gold": 20,
+        "gold": 35,
         "items": [
-            {
-                "id": 0,
-                "item_level": 0
-            },
             {
                 "id": 15,
                 "item_level": 0
@@ -24,14 +60,14 @@
                 "item_level": 0
             }
         ],
-        "slot": 3
+        "slot": 2
     },
-    "level_Up_XP": 50,
-    "max_HP": 16,
-    "player_level": 1,
+    "level_Up_XP": 400,
+    "max_HP": 28,
+    "player_level": 4,
     "player_name": "Warrior",
     "weapon": {
         "id": 1,
-        "item_level": 0
+        "item_level": 3
     }
 }

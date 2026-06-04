@@ -8,11 +8,6 @@ class Shopkeeper : public NPC {
     public:
         Shopkeeper();
         string getPurpose() override;
-        // make function for inventory
-    
-    private:
-        string purpose;
-        inventory* shopkeeperInventory;
 };
 
 

@@ -10,6 +10,8 @@
 #include "combatPrint.h"
 #include "../characters/companion.h"
 
+#include "../random.h"
+
 class Combat {
     public:
         Combat(Player* player, Enemy* enemy, Companion* companion);
@@ -20,6 +22,7 @@ class Combat {
 
         void enemyTurn(); // Handles the enemies' turn(s)
         int getTurn(); // Return the current turn as an int
+        void skipTurn(); // Adds one to turn counter (for thieves)
 
         void companionTurn();
     private:

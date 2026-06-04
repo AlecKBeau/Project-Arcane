@@ -10,10 +10,12 @@ class Thief : public Player {
         string getAbility() override;
         void setAbility() override;
         int getAbilityChance();
+        void increaseStat() override; // Better chance to succeed stealth
+        int getStat() override;
+        void levelUp() override;
     private:
         string ability;
         int abilityChance;
-
 };
 
 #endif

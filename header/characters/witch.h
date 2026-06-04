@@ -8,11 +8,6 @@ class Witch : public NPC {
     public:
         Witch();
         string getPurpose() override;
-        // make function for inventory
-    
-    private:
-        string purpose;
-        inventory* witchInventory;
 };
 
 #endif //WITCH
