@@ -7,4 +7,9 @@
 class puppetMaster : public Enemy {
     public:
         puppetMaster();
+        void turnOnAbility();
+        void hitWithAbility(int); // Deciedes if the hit will hit master or puppets
+        // The above function can be modified to return int with the damage instead of doing it itself
+    private:
+    bool abilityStat; // Holds if ability is used or not
 };

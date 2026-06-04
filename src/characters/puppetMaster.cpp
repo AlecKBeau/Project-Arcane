@@ -8,5 +8,20 @@ puppetMaster::puppetMaster() : Enemy("Puppet Master") {
     this->modifyXP(60);
     this->range = false;     
     this->ability = "Puppets Out!";          
-    this->abilityDamage = 40; // Propability of hitting a puppet             
+    this->abilityDamage = 0; 
+    this->abilityStat = false;           
+}
+
+void puppetMaster::turnOnAbility(){
+    abilityStat = true;
+}
+
+void puppetMaster::hitWithAbility(int damage){
+    if (abilityStat){
+        if (rand()%101 > 40 && ((damage - 3)>=0)){
+            this->takeDamage(damage-3);
+        }
+        else this->takeDamage(damage);
+        this->abilityStat = false;
+    }
 }

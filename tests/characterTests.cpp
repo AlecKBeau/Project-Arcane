@@ -156,6 +156,9 @@ TEST(enemyTest, createMosquito) {
 
 TEST(enemyTest, createPuppetMaster) {
     puppetMaster newPuppetMaster;
+    newPuppetMaster.turnOnAbility();
+    newPuppetMaster.hitWithAbility(0);
+    newPuppetMaster.hitWithAbility(9);
     EXPECT_EQ(newPuppetMaster.getName(), "Puppet Master");
 }
 
