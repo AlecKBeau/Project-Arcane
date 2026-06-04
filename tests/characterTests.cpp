@@ -28,6 +28,7 @@
 #include "../../header/characters/motherofPalmFronds.h"
 #include "../../header/characters/shrew.h"
 #include "../../header/characters/mosquito.h"
+#include "../../header/characters/puppetMaster.h"
 
 
 TEST(archerTest, createArcher) {
@@ -151,6 +152,11 @@ TEST(enemyTest, createShrew) {
 TEST(enemyTest, createMosquito) {
     mosquito newMosquito;
     EXPECT_EQ(newMosquito.getDefense(), 2);
+}
+
+TEST(enemyTest, createPuppetMaster) {
+    puppetMaster newPuppetMaster;
+    EXPECT_EQ(newPuppetMaster.getName(), "Puppet Master");
 }
 
 TEST(bossClassTest, createElf) {
