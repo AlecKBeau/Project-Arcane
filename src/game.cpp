@@ -356,7 +356,7 @@ void game::runPause() {
 }
 
 void game::runInventory() {
-    inventoryMenu invMen(PC);
+    inventoryMenu invMen(PC, 0);
     do {
         this->userIn = invMen.getInput();
     } while(!invMen.getValidity());
@@ -364,5 +364,5 @@ void game::runInventory() {
 }
 
 void game::runShop(bool buy_sell, NPC* shopkeep) {
-
+    // 
 }

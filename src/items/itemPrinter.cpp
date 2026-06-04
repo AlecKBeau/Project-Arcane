@@ -53,32 +53,38 @@ void itemPrinter::printConsumable(consumable* toPrint) {
     std::cout << toPrint->getAmount() << RESET << "\n";
 }
 
-void itemPrinter::printInventory(inventory* toPrint, char person, int cols) { // P = player, S = shopkeeper, M = middle
+void itemPrinter::printInventory(inventory* toPrint, char person, int cols) { // P = player, B = Buy
     int end = toPrint->getStatus();
-    if(person == 'M') std::cout << "\033[" << ((cols - 14) / 2) << "G";
-    if(person == 'P' || person == 'M') std::cout << BOLD << "Your Inventory" << RESET << std::endl;
-    else if(person == 'S') std::cout << BOLD << "Shopkeeper Inventory" << RESET << std::endl;
-    if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
+    if(person == 'P') {
+        std::cout << "\033[" << ((cols - 14) / 2) << "G";
+        std::cout << BOLD << "Your Inventory" << RESET << std::endl;
+    } else {
+        std::cout << "\033[" << ((cols - 20) / 2) << "G";
+        std::cout << BOLD << "Shopkeeper Inventory" << RESET << std::endl;
+    }
+    std::cout << "\033[" << ((cols - 50) / 2) << "G";
     std::cout << "--------------------------------------------------\n"; // 50 dashes
     for(unsigned i = 0; i < end; i++) {
-        if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
-        if(person == 'P' || person == 'M') std::cout << "Inventory Slot #" << (i + 1) << std::endl;
-        if(person == 'M') {
-            middle = 1;
-            columns = cols;
+        std::cout << "\033[" << ((cols - 50) / 2) << "G";
+        if(person == 'P') {
+            std::cout << "Inventory Slot #" << (i + 1) << std::endl;
+        } else {
+            std::cout << "Shop Slot #" << (i + 1) << std::endl;
         }
+        middle = 1;
+        columns = cols;
         this->printItem(toPrint->findSlot(i));
         middle = 0;
         columns = 0;
-        if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
+        std::cout << "\033[" << ((cols - 50) / 2) << "G";
         std::cout << "--------------------------------------------------\n"; // 50 dashes
     }
-    if(person == 'P' || person == 'M') {
-        if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
+    if(person == 'P') {
+        std::cout << "\033[" << ((cols - 50) / 2) << "G";
         std::cout << "Gold: " << YELLOW << toPrint->getGold() << RESET << std::endl;
-        if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
+        std::cout << "\033[" << ((cols - 50) / 2) << "G";
         std::cout << end << " Inventory slots taken\n";
-        if(person == 'M') std::cout << "\033[" << ((cols - 50) / 2) << "G";
+        std::cout << "\033[" << ((cols - 50) / 2) << "G";
         std::cout << (16 - end) << " Slots remain\n\n";
     } else std::cout << std::endl;
 }
