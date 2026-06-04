@@ -161,6 +161,7 @@ bool game::loadGame(const std::string folder, const std::string fileName) { // W
             this->game_state = "combat";
         } else {
             this->game_state = "area";
+            this->load = 1;
         }
         return true;
     } else {
@@ -291,45 +292,50 @@ void game::runCombat() {
 }
 
 void game::runArea() {
-    levelMenu level(currentArea);
-    do {
-        level.outputMenu();
-        this->userIn = level.getInput();
-        if(this->userIn == 27) this->runPause();
-        else if(this->userIn == 'I') this->runInventory();
-        else if(this->userIn == 'B') {
-            NPC* shop = nullptr;
-            if(currentArea->getID() == 0 && areaNum < 14) this->runShop(shop = new Blacksmith(1));
-            else if(currentArea->getID() == 0) this->runShop(shop = new Blacksmith(2));
-            else if(currentArea->getID() == 1) this->runShop(shop = new Witch());
-            else this->runShop(shop = new Shopkeeper);
-            delete shop;
-        } else if(this->userIn == 'S') {
-            this->runInventory(1);
-        }
-        else this->bufferTimeMs(3000);
-    } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
-    
-    if(this->userIn == 'M') PC->setHealth(PC->getMaxHealth());
-    else if(this->userIn == 'P') PC->getInventory()->addItem(16);
-    else if(this->userIn == 'H') PC->modifyHealth(PC->getMaxHealth() / 2);
-    else if(this->userIn == 'T') {
-        PC->modifyHealth(PC->getMaxHealth() / 4);
-        PC->increaseStat();
-    } else if(this->userIn == 'V') {
-        PC->modifyHealth(-4);
-        if(PC->getHealth() == 0) PC->setHealth(1);
-    } else if(this->userIn == 'W') PC->getWeapon()->enhance();
-    else if(this->userIn == 'A') PC->getArmor()->enhance();
+    if(areaNum == 37) this->changeState("quit");
+    else {
+        if(areaNum  % 7 != 0 && areaNum % 7 != 6 && areaNum != 30 && areaNum != 33 && areaNum != 36 && !load) this->runMap();
+        load = 0;
+        levelMenu level(currentArea);
+        do {
+            level.outputMenu();
+            this->userIn = level.getInput();
+            if(this->userIn == 27) this->runPause();
+            else if(this->userIn == 'I') this->runInventory();
+            else if(this->userIn == 'B') {
+                NPC* shop = nullptr;
+                if(currentArea->getID() == 0 && areaNum < 14) this->runShop(shop = new Blacksmith(1));
+                else if(currentArea->getID() == 0) this->runShop(shop = new Blacksmith(2));
+                else if(currentArea->getID() == 1) this->runShop(shop = new Witch());
+                else this->runShop(shop = new Shopkeeper);
+                delete shop;
+            } else if(this->userIn == 'S') {
+                this->runInventory(1);
+            }
+            else this->bufferTimeMs(3000);
+        } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
+        
+        if(this->userIn == 'M') PC->setHealth(PC->getMaxHealth());
+        else if(this->userIn == 'P') PC->getInventory()->addItem(16);
+        else if(this->userIn == 'H') PC->modifyHealth(PC->getMaxHealth() / 2);
+        else if(this->userIn == 'T') {
+            PC->modifyHealth(PC->getMaxHealth() / 4);
+            PC->increaseStat();
+        } else if(this->userIn == 'V') {
+            PC->modifyHealth(-4);
+            if(PC->getHealth() == 0) PC->setHealth(1);
+        } else if(this->userIn == 'W') PC->getWeapon()->enhance();
+        else if(this->userIn == 'A') PC->getArmor()->enhance();
 
-    if(this->userIn == 'F') {
-        this->changeState("combat");
-    } else if(this->game_state != "quit" && this->game_state != "continue") {
-        delete currentArea;
-        currentArea = gameAreas.front();
-        gameAreas.pop();
-        areaNum++;
-        this->saveGame(folderName, fileName);
+        if(this->userIn == 'F') {
+            this->changeState("combat");
+        } else if(this->game_state != "quit" && this->game_state != "continue") {
+            delete currentArea;
+            currentArea = gameAreas.front();
+            gameAreas.pop();
+            areaNum++;
+            this->saveGame(folderName, fileName);
+        }
     }
 }
 
@@ -368,4 +374,22 @@ void game::runShop(NPC* shopkeep) {
         this->userIn = shopMen.getInput();
     } while(!shopMen.getValidity());
     if(this->userIn != 27) this->bufferTimeMs(3000);
+}
+
+void game::runMap() {
+    mapMenu map(currentArea, gameAreas.front());
+    do {
+        this->userIn = map.getInput();
+    } while(!map.getValidity());
+    if(this->userIn == '1') {
+        subArea* tempArea = gameAreas.front();
+        delete tempArea;
+        tempArea = nullptr;
+        gameAreas.pop();
+    } else {
+        delete currentArea;
+        currentArea = nullptr;
+        currentArea = gameAreas.front();
+        gameAreas.pop();
+    }
 }
