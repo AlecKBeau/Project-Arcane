@@ -31,6 +31,7 @@
 #include "../../header/characters/puppetMaster.h"
 #include "../../header/characters/demon.h"
 #include "../../header/characters/witcher.h"
+#include "../../header/characters/shrews.h"
 
 
 TEST(archerTest, createArcher) {
@@ -175,6 +176,11 @@ TEST(enemyTest, createWitcher) {
     newWitcher.turnAbility();
     newWitcher.absorbDamage(9);
     EXPECT_EQ(newWitcher.getAbilityDamage(), 0);
+}
+
+TEST(enemyTest, createShrews) {
+    shrews newShrews;
+    EXPECT_EQ(newShrews.nextShrew(), true);
 }
 
 TEST(bossClassTest, createElf) {
