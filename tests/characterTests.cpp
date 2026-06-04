@@ -34,6 +34,7 @@
 #include "../../header/characters/shrews.h"
 #include "../../header/characters/retiredPirate.h"
 #include "../../header/characters/camelWarrior.h"
+#include "../../header/characters/hawk.h"
 
 
 TEST(archerTest, createArcher) {
@@ -193,6 +194,11 @@ TEST(enemyTest, createRetiredPirate) {
 TEST(enemyTest, createCamelWarrior) {
     camelWarrior newCamelWarrior;
     EXPECT_EQ(newCamelWarrior.getAttackDamage(), 15);
+}
+
+TEST(enemyTest, createHawk) {
+    hawk newHawk;
+    EXPECT_EQ(newHawk.getChance(), 80);
 }
 
 TEST(bossClassTest, createElf) {
