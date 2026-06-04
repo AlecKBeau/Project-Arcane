@@ -26,6 +26,7 @@
 #include "../header/characters/werewolf.h"
 #include "../../header/characters/whitewalker.h"
 #include "../../header/characters/motherofPalmFronds.h"
+#include "../../header/characters/shrew.h"
 
 
 TEST(archerTest, createArcher) {
@@ -141,6 +142,10 @@ TEST(enemyTest, createMotherOfFronds) {
     EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
 }
 
+TEST(enemyTest, createShrew) {
+    shrew newShrew;
+    EXPECT_EQ(newShrew.getAbilityName(), "Poison!");
+}
 
 TEST(bossClassTest, createElf) {
     Elf newBossElf;

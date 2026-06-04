@@ -7,7 +7,7 @@ motherofPalmFronds::motherofPalmFronds() : Enemy("Mother of Palm Fronds") {
     this->setMaxHealth(20);
     this->modifyXP(250);
     this->range = false;     
-    this->ability = "Blindness!";          // Freeze can freeze the opponent for one go. Denying him any moves
+    this->ability = "Blindness!";     //temporary blindness to oponents = landing shots or defending way harder
     this->abilityDamage = 40;              
     this->blindness = false;
 }
