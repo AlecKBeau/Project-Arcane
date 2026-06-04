@@ -1,9 +1,16 @@
 #include "../../header/menus/combatMenu.h"
+#include "../../header/characters/wolf.h"
+#include "../../header/characters/fairy.h"
+#include "../../header/characters/falcon.h"
+#include "../../header/characters/blackcat.h"
 
-combatMenu::combatMenu(Player* aPlayer, Enemy* anEnemy) {
+
+combatMenu::combatMenu(Player* aPlayer, Enemy* anEnemy, Companion* aCompanion) {
     this->player = aPlayer;
     this->enemy = anEnemy;
-    this->thisCombat = new Combat(this->player, this->enemy);
+    this->companion = aCompanion;
+
+    this->thisCombat = new Combat(this->player, this->enemy, this->companion);
     this->softReset();
 }
 

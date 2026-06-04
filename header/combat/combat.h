@@ -8,12 +8,13 @@
 #include "../characters/archer.h"
 #include "../characters/enemy.h"
 #include "combatPrint.h"
+#include "../characters/companion.h"
 
 #include "../random.h"
 
 class Combat {
     public:
-        Combat(Player* player, Enemy* enemy);
+        Combat(Player* player, Enemy* enemy, Companion* companion);
 
         void attack(); // Basic attack action
         void useSpecialAbility(); // Player's ability based on character class (wizard, warrior, etc)
@@ -22,12 +23,19 @@ class Combat {
         void enemyTurn(); // Handles the enemies' turn(s)
         int getTurn(); // Return the current turn as an int
         void skipTurn(); // Adds one to turn counter (for thieves)
+
+        void companionTurn();
     private:
         int currentTurn; 
 
         Player* player;
         Enemy* enemy;
         combatPrint printer;
+        //companion status effects
+        Companion* companion = nullptr;
+        bool guaranteedCrit = false;
+        bool enemyAttackDebuff = false;
+        bool enemyAccuracyDebuff = false;
 };
 
 #endif 
