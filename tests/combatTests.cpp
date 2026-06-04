@@ -6,6 +6,7 @@
 #include "../header/characters/thief.h"
 #include "../header/characters/archer.h"
 #include "../header/characters/bandit.h"
+#include "../header/characters/vampireSpawn.h"
 #include "../header/characters/companion.h"
 #include "../header/characters/wolf.h"
 #include "../header/characters/fairy.h"
@@ -82,7 +83,7 @@ TEST(combatTests, gainXPAfterKill) {
 
     Warrior player;
 
-    Bandit enemy;
+    vampireSpawn enemy;
 
     BlackCat companion;
 
