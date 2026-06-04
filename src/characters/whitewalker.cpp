@@ -4,7 +4,7 @@ whitewalker::whitewalker() : Enemy("White Walker") {
     this->setLevel(3);
     this->attackDamage = 8;
     this->defense = 1;
-    this->setMaxHealth(15);
+    this->setMaxHealth(10);
     this->modifyXP(100);
     this->range = false;     
     this->ability = "Freeze!";          // Freeze can freeze the opponent for one go. Denying him any moves

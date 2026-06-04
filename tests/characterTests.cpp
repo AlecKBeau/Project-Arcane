@@ -25,6 +25,7 @@
 #include "../header/characters/vampireSpawn.h"
 #include "../header/characters/werewolf.h"
 #include "../../header/characters/whitewalker.h"
+#include "../../header/characters/motherofPalmFronds.h"
 
 
 TEST(archerTest, createArcher) {
@@ -126,6 +127,18 @@ TEST(enemyTest, createWhitewalker) {
     whitewalker newWhitewalker;
     newWhitewalker.freezeUsed();
     EXPECT_EQ(newWhitewalker.getAbilityDamage(), 20);
+}
+
+TEST(enemyTest, createMotherOfFronds) {
+    motherofPalmFronds newmotherOfFronds;
+    EXPECT_EQ(newmotherOfFronds.getName(), "Mother of Palm Fronds");
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
+    newmotherOfFronds.notBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
+    newmotherOfFronds.setBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), true);
+    newmotherOfFronds.notBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
 }
 
 
