@@ -1,6 +1,6 @@
 #include "../../header/characters/retiredPirate.h"
 
-retiredPirate::retiredPirate() : Enemy("Retire Pirate") {
+retiredPirate::retiredPirate() : Enemy("Retired Pirate") {
     this->setLevel(6);
     this->attackDamage = 10;
     this->defense = 3;

@@ -33,6 +33,7 @@
 #include "../../header/characters/witcher.h"
 #include "../../header/characters/shrews.h"
 #include "../../header/characters/retiredPirate.h"
+#include "../../header/characters/camelWarrior.h"
 
 
 TEST(archerTest, createArcher) {
@@ -187,6 +188,11 @@ TEST(enemyTest, createShrews) {
 TEST(enemyTest, createRetiredPirate) {
     retiredPirate newRetiredPirate;
     EXPECT_EQ(newRetiredPirate.getAbilityName(), "Hook!");
+}
+
+TEST(enemyTest, createCamelWarrior) {
+    camelWarrior newCamelWarrior;
+    EXPECT_EQ(newCamelWarrior.getAttackDamage(), 15);
 }
 
 TEST(bossClassTest, createElf) {
