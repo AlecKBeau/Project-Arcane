@@ -71,7 +71,7 @@ TEST(shopkeeperTest, createShopkeeper) {
 }
 
 TEST(blacksmithTest, createBlacksmith) {
-    Blacksmith newBlacksmith;
+    Blacksmith newBlacksmith(1);
     EXPECT_EQ(newBlacksmith.getPurpose(), "Sells or upgrades weapons!");
 }
 

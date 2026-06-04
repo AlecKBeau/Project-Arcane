@@ -70,8 +70,8 @@ class game {
         void runCombat();
         void runArea();
         void runPause();
-        void runInventory();
-        void runShop(bool buy_sell, NPC* shopkeep); // 0 = buy, 1 = sell
+        void runInventory(bool sell = 0);
+        void runShop(NPC* shopkeep);
         void changeState(std::string nextState);
         void bufferTimeMs(int time);
         void saveGame(const std::string folder, const std::string fileName);

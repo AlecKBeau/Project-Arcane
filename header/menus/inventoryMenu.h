@@ -8,14 +8,16 @@
 
 class inventoryMenu : public menu {
     private:
-        Character* pc;
+        Player* pc = nullptr;
+        NPC* npc = nullptr;
         int last;
         int prevIn = 0;
         int choice = 0;
         bool sell = 0;
+        bool buy = 0;
     public:
         inventoryMenu(Player* player, bool selling);
-        inventoryMenu(NPC* shop);
+        inventoryMenu(Player* player, NPC* shop);
 
         void outputMenu() override;
         void processCommand(char in) override;

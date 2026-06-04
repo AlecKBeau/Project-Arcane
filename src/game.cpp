@@ -281,6 +281,7 @@ void game::runCombat() {
         delete currentArea;
         currentArea = gameAreas.front();
         gameAreas.pop();
+        areaNum++;
     }
     // If the player died, the save will be emptied out, otherwise it'll be saved
     if(this->game_state != "quit" && this->game_state != "continue") {
@@ -298,16 +299,13 @@ void game::runArea() {
         else if(this->userIn == 'I') this->runInventory();
         else if(this->userIn == 'B') {
             NPC* shop = nullptr;
-            if(currentArea->getID() == 0) this->runShop(0, shop = new Blacksmith);
-            else if(currentArea->getID() == 1) this->runShop(0, shop = new Witch);
-            else this->runShop(0, shop = new Shopkeeper);
+            if(currentArea->getID() == 0 && areaNum < 14) this->runShop(shop = new Blacksmith(1));
+            else if(currentArea->getID() == 0) this->runShop(shop = new Blacksmith(2));
+            else if(currentArea->getID() == 1) this->runShop(shop = new Witch());
+            else this->runShop(shop = new Shopkeeper);
             delete shop;
         } else if(this->userIn == 'S') {
-             NPC* shop = nullptr;
-            if(currentArea->getID() == 0) this->runShop(1, shop = new Blacksmith);
-            else if(currentArea->getID() == 1) this->runShop(1, shop = new Witch);
-            else this->runShop(1, shop = new Shopkeeper);
-            delete shop;
+            this->runInventory(1);
         }
         else this->bufferTimeMs(3000);
     } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
@@ -321,15 +319,16 @@ void game::runArea() {
     } else if(this->userIn == 'V') {
         PC->modifyHealth(-4);
         if(PC->getHealth() == 0) PC->setHealth(1);
-    } else if(this->userIn == 'W') PC->getWeapon()->enhance(); // Can level up past the usual max
-    else if(this->userIn == 'A') PC->getArmor()->enhance(); // Same as weapon
+    } else if(this->userIn == 'W') PC->getWeapon()->enhance();
+    else if(this->userIn == 'A') PC->getArmor()->enhance();
 
     if(this->userIn == 'F') {
         this->changeState("combat");
-    } else {
+    } else if(this->game_state != "quit" && this->game_state != "continue") {
         delete currentArea;
         currentArea = gameAreas.front();
         gameAreas.pop();
+        areaNum++;
         this->saveGame(folderName, fileName);
     }
 }
@@ -355,14 +354,18 @@ void game::runPause() {
     }
 }
 
-void game::runInventory() {
-    inventoryMenu invMen(PC, 0);
+void game::runInventory(bool sell) {
+    inventoryMenu invMen(PC, sell);
     do {
         this->userIn = invMen.getInput();
     } while(!invMen.getValidity());
     if(this->userIn != 27) this->bufferTimeMs(3000);
 }
 
-void game::runShop(bool buy_sell, NPC* shopkeep) {
-    // 
+void game::runShop(NPC* shopkeep) {
+    inventoryMenu shopMen(PC, shopkeep);
+    do {
+        this->userIn = shopMen.getInput();
+    } while(!shopMen.getValidity());
+    if(this->userIn != 27) this->bufferTimeMs(3000);
 }

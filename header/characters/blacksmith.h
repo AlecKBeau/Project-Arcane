@@ -6,14 +6,8 @@ using namespace std;
 
 class Blacksmith : public NPC {
     public:
-        Blacksmith();
+        Blacksmith(int);
         string getPurpose() override;
-        // make function for inventory
-    
-    private:
-        string purpose;
-        inventory* blacksmithInventory;
-        
 };
 
 #endif //BLACKSMITH_H

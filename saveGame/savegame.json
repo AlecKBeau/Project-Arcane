@@ -1,30 +1,30 @@
 {
-    "XP": 252,
-    "area_number": 0,
+    "XP": 159,
+    "area_number": 3,
     "area_queue": [
+        10,
+        11,
         13,
         4,
-        1,
-        12,
-        2,
-        11,
+        13,
         10,
         3,
-        10,
+        0,
         13,
-        14,
         1,
-        15,
-        2,
-        15,
-        18,
-        18,
-        16,
+        14,
         15,
         4,
+        18,
+        2,
+        3,
+        15,
+        15,
+        1,
+        16,
         0,
         16,
-        3,
+        17,
         19,
         0,
         1,
@@ -41,41 +41,33 @@
         22
     ],
     "armor": {
-        "id": 11,
+        "id": 9,
         "item_level": 0
     },
     "cooldown": 0,
-    "current_area": 0,
-    "health": 14,
+    "current_area": 10,
+    "health": 28,
     "in_combat": false,
     "inventory": {
-        "gold": 48,
+        "gold": 35,
         "items": [
             {
-                "id": 0,
-                "item_level": 0
-            },
-            {
                 "id": 15,
                 "item_level": 0
             },
             {
                 "id": 15,
-                "item_level": 0
-            },
-            {
-                "id": 16,
                 "item_level": 0
             }
         ],
-        "slot": 4
+        "slot": 2
     },
-    "level_Up_XP": 200,
-    "max_HP": 14,
-    "player_level": 3,
-    "player_name": "Wizard",
+    "level_Up_XP": 400,
+    "max_HP": 28,
+    "player_level": 4,
+    "player_name": "Warrior",
     "weapon": {
-        "id": 3,
-        "item_level": 4
+        "id": 1,
+        "item_level": 3
     }
 }
