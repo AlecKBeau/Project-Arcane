@@ -13,6 +13,7 @@ bool game::run() {
     if(this->game_state == "quit") {
         delete PC;
         delete enemy;
+        delete companion;
         while(!gameAreas.empty()) {
             delete gameAreas.front();
             gameAreas.pop();
@@ -63,6 +64,7 @@ void game::saveGame(const std::string folder, const std::string fileName) {
         if(PC->getInventory() != nullptr) saveJson["inventory"] = *(PC->getInventory());
         else saveJson["inventory"] = nullptr;
         saveJson["cooldown"] = PC->getCooldown();
+        saveJson["companion"] = companion->getName();
 
         // Save Areas
         saveJson["area_number"] = areaNum;
@@ -85,6 +87,8 @@ void game::saveGame(const std::string folder, const std::string fileName) {
         PC = nullptr;
         delete enemy;
         enemy = nullptr;
+        delete companion;
+        companion = nullptr;
         while(!gameAreas.empty()) {
             delete gameAreas.front();
             gameAreas.pop();
@@ -132,6 +136,12 @@ bool game::loadGame(const std::string folder, const std::string fileName) { // W
         saveJson.at("inventory").get_to(*(PC->getInventory()));
         int cool = saveJson.value("cooldown", 2);
         while(cool < PC->getCooldown()) PC->reduceCooldown();
+        std::string comp_name = saveJson.value("companion", "Wolf");
+        delete companion;
+        if(comp_name == "Black Cat") companion = new BlackCat;
+        else if(comp_name == "Fairy") companion = new Fairy;
+        else if(comp_name == "Falcon") companion = new Falcon;
+        else companion = new Wolf;
 
         // Load Areas
         delete currentArea;
@@ -162,6 +172,7 @@ bool game::loadGame(const std::string folder, const std::string fileName) { // W
             this->game_state = "combat";
         } else {
             this->game_state = "area";
+            this->load = 1;
         }
         return true;
     } else {
@@ -217,10 +228,22 @@ void game::runNew() {
 
     if(this->userIn == '5') this->changeState("main");
     else {
-        if(new_game.getClass() == "Archer") PC = new Archer;
-        else if(new_game.getClass() == "Warrior") PC = new Warrior;
-        else if(new_game.getClass() == "Wizard") PC = new Wizard;
-        else if(new_game.getClass() == "Thief") PC = new Thief;
+        if(new_game.getClass() == "Archer") {
+            PC = new Archer;
+            companion = new Wolf; // Helps early game damage
+        }
+        else if(new_game.getClass() == "Warrior") {
+            PC = new Warrior;
+            companion = new Falcon; // Reduces the amount of big hits the warrior will receive
+        }
+        else if(new_game.getClass() == "Wizard") {
+            PC = new Wizard;
+            companion = new Fairy; // Will help wizard survive
+        }
+        else if(new_game.getClass() == "Thief") {
+            PC = new Thief;
+            companion = new BlackCat; // Helps the thief do even more damage
+        }
         // Fills the master game area queue with every level
         KD.getAreas(gameAreas);
         gameAreas.push(new subArea(KD.getBossLevel()->getID()));
@@ -272,7 +295,7 @@ void game::runCombat() {
         this->userIn = thisCombat.getInput();
         if(this->userIn == 27) this->runPause();
         else if(this->userIn == '3') this->runInventory();
-        else this->bufferTimeMs(3000);
+        else this->bufferTimeMs(4000);
     } while(!(thisCombat.getValidity() || PC->getHealth() == 0 || this->game_state == "quit" || this->game_state == "continue"));
     if(PC->getHealth() == 0) {
         this->changeState("main");
@@ -293,45 +316,57 @@ void game::runCombat() {
 }
 
 void game::runArea() {
-    levelMenu level(currentArea);
-    do {
-        level.outputMenu();
-        this->userIn = level.getInput();
-        if(this->userIn == 27) this->runPause();
-        else if(this->userIn == 'I') this->runInventory();
-        else if(this->userIn == 'B') {
-            NPC* shop = nullptr;
-            if(currentArea->getID() == 0 && areaNum < 14) this->runShop(shop = new Blacksmith(1));
-            else if(currentArea->getID() == 0) this->runShop(shop = new Blacksmith(2));
-            else if(currentArea->getID() == 1) this->runShop(shop = new Witch());
-            else this->runShop(shop = new Shopkeeper);
-            delete shop;
-        } else if(this->userIn == 'S') {
-            this->runInventory(1);
+    if(areaNum == 37) this->changeState("quit");
+    else {
+        if(areaNum  % 7 != 0 && areaNum % 7 != 6 && areaNum != 30 && areaNum != 33 && areaNum != 35 && !load) this->runMap();
+        load = 0;
+        levelMenu level(currentArea);
+        do {
+            level.outputMenu();
+            this->userIn = level.getInput();
+            if(this->userIn == 27) this->runPause();
+            else if(this->userIn == 'I') this->runInventory();
+            else if(this->userIn == 'B') {
+                NPC* shop = nullptr;
+                if(currentArea->getID() == 0 && areaNum < 14) this->runShop(shop = new Blacksmith(1));
+                else if(currentArea->getID() == 0) this->runShop(shop = new Blacksmith(2));
+                else if(currentArea->getID() == 1) this->runShop(shop = new Witch());
+                else this->runShop(shop = new Shopkeeper);
+                delete shop;
+            } else if(this->userIn == 'S') {
+                this->runInventory(1);
+            }
+            else this->bufferTimeMs(3000);
+        } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
+        
+        if(this->userIn == 'M') PC->setHealth(PC->getMaxHealth());
+        else if(this->userIn == 'P') PC->getInventory()->addItem(16);
+        else if(this->userIn == 'H') PC->modifyHealth(PC->getMaxHealth() / 2);
+        else if(this->userIn == 'T') {
+            PC->modifyHealth(PC->getMaxHealth() / 4);
+            PC->increaseStat();
+        } else if(this->userIn == 'V') {
+            PC->modifyHealth(-4);
+            if(PC->getHealth() == 0) PC->setHealth(1);
+        } else if(this->userIn == 'W') PC->getWeapon()->enhance();
+        else if(this->userIn == 'A') PC->getArmor()->enhance();
+        else if(this->userIn == 'U') PC->getInventory()->addItem(17);
+        else if(this->userIn == 'G') PC->getInventory()->addGold(15);
+        else if(this->userIn == 'X') PC->modifyXP(300);
+        else if(this->userIn == 'R') {
+            PC->modifyHealth(-10);
+            if(PC->getHealth() == 0) PC->setHealth(1);
         }
-        else this->bufferTimeMs(3000);
-    } while(!(level.getValidity() || this->game_state == "quit" || this->game_state == "continue"));
-    
-    if(this->userIn == 'M') PC->setHealth(PC->getMaxHealth());
-    else if(this->userIn == 'P') PC->getInventory()->addItem(16);
-    else if(this->userIn == 'H') PC->modifyHealth(PC->getMaxHealth() / 2);
-    else if(this->userIn == 'T') {
-        PC->modifyHealth(PC->getMaxHealth() / 4);
-        PC->increaseStat();
-    } else if(this->userIn == 'V') {
-        PC->modifyHealth(-4);
-        if(PC->getHealth() == 0) PC->setHealth(1);
-    } else if(this->userIn == 'W') PC->getWeapon()->enhance();
-    else if(this->userIn == 'A') PC->getArmor()->enhance();
 
-    if(this->userIn == 'F') {
-        this->changeState("combat");
-    } else if(this->game_state != "quit" && this->game_state != "continue") {
-        delete currentArea;
-        currentArea = gameAreas.front();
-        gameAreas.pop();
-        areaNum++;
-        this->saveGame(folderName, fileName);
+        if(this->userIn == 'F') {
+            this->changeState("combat");
+        } else if(this->game_state != "quit" && this->game_state != "continue") {
+            delete currentArea;
+            currentArea = gameAreas.front();
+            gameAreas.pop();
+            areaNum++;
+            this->saveGame(folderName, fileName);
+        }
     }
 }
 
@@ -370,4 +405,22 @@ void game::runShop(NPC* shopkeep) {
         this->userIn = shopMen.getInput();
     } while(!shopMen.getValidity());
     if(this->userIn != 27) this->bufferTimeMs(3000);
+}
+
+void game::runMap() {
+    mapMenu map(currentArea, gameAreas.front());
+    do {
+        this->userIn = map.getInput();
+    } while(!map.getValidity());
+    if(this->userIn == '1') {
+        subArea* tempArea = gameAreas.front();
+        delete tempArea;
+        tempArea = nullptr;
+        gameAreas.pop();
+    } else {
+        delete currentArea;
+        currentArea = nullptr;
+        currentArea = gameAreas.front();
+        gameAreas.pop();
+    }
 }

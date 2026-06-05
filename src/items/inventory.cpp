@@ -38,6 +38,17 @@ void inventory::removeItem(int slot) {
     }
 }
 
+void inventory::moveItem(int slot) {
+    if(slot < nextSlot) {
+        itemArray[slot] = nullptr;
+        for(unsigned i = slot; i < nextSlot - 1; i++) {
+            itemArray[i] = itemArray[i+1];
+            itemArray[i+1] = nullptr;
+        }
+        this->nextSlot--;
+    }
+}
+
 int inventory::getStatus() const {
     return this->nextSlot;
 }

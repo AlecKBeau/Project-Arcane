@@ -6,7 +6,7 @@ Goblin::Goblin() : Enemy("Goblin") {
     this->setLevel(4);
     this->attackDamage = 8;     // second stage in the game requires more damage from opponents
     this->defense = 1;          // A bit more defense now
-    this->setMaxHealth(10);        // Player's should have solid leveled weapons by now
+    this->setMaxHealth(23);        // Player's should have solid leveled weapons by now
     this->modifyXP(150);       // second stage and player's are going to start needing more XP
     this->range = false;        // close range enemy
     this->ability = "Club!";

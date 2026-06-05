@@ -119,7 +119,7 @@ TEST(enemyTest, createVampireSpawn) {
 
 TEST(enemyTest, mirageHealth) {
     Mirage newMirage;
-    EXPECT_EQ(newMirage.getHealth(), 20);
+    EXPECT_EQ(newMirage.getHealth(), 50);
 }
 
 TEST(enemyTest, createMummy) {

@@ -15,9 +15,8 @@ Dungeon::Dungeon() : area("Dungeon"){
     levels[6] = new subArea(1);
     levels[7] = new subArea(2);
     levels[8] = new subArea(21); // Necromancer
-    levels[9] = new subArea(1);
-    levels[10] = new subArea(2);
-    levels[11] = new subArea(3);
+    levels[9] = new subArea(4);
+    levels[10] = new subArea(3);
     bossLevel = new subArea(22); // Sorcerer and Dragon
 }
 
@@ -30,5 +29,5 @@ Necromancer* Dungeon::getNecro() {
 }
 
 void Dungeon::getAreas(std::queue<subArea*>& areaQ) {
-    for(unsigned i = 0; i < 12; i++) areaQ.push(new subArea(levels[i]->getID()));
+    for(unsigned i = 0; i < 11; i++) areaQ.push(new subArea(levels[i]->getID()));
 }

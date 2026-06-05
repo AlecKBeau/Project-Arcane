@@ -16,6 +16,7 @@ class inventory : public itemList {
         void addItem(int itemID);
         void addItem(item* newItem);
         void removeItem(int slot);
+        void moveItem(int slot);
         int getStatus() const;
         item* findSlot(int slot) const;
         void addGold(int amount);

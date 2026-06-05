@@ -49,8 +49,8 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(45);
                     this->ID = 5;
-                    this->low_range = 8; // Old weapon will be upgraded during the interim, hence the jump in power
-                    this->high_range = 11;
+                    this->low_range = 10; // Old weapon will be upgraded during the interim, hence the jump in power
+                    this->high_range = 19;
                     this->type = "Sword";
                     break;
         case 6 :    this->setName("Sturdy Longbow");
@@ -59,8 +59,8 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(45);
                     this->ID = 6;
-                    this->low_range = 5;
-                    this->high_range = 14;
+                    this->low_range = 7;
+                    this->high_range = 22;
                     this->type = "Bow";
                     break;
         case 7 :    this->setName("Imbued Ash Wood Staff");
@@ -69,8 +69,8 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(45);
                     this->ID = 7;
-                    this->low_range = 4; // Diminishing returns for staves
-                    this->high_range = 8; // Magic outweighs melee
+                    this->low_range = 8;
+                    this->high_range = 17;
                     this->type = "Staff";
                     break;
         case 8 :    this->setName("Sharpened Stiletto");
@@ -79,8 +79,8 @@ weapon::weapon(int itemID) {
                     this->setEquipability(1);
                     this->setValue(45);
                     this->ID = 8;
-                    this->low_range = 8;
-                    this->high_range = 16; // Incredibly powerful in stealth
+                    this->low_range = 14;
+                    this->high_range = 28; // Incredibly powerful in stealth
                     this->type = "Dagger";
                     break;
         default : throw std::invalid_argument("Error: this item does not exist!"); break;

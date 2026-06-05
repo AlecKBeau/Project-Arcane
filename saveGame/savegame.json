@@ -1,30 +1,35 @@
 {
-    "XP": 159,
+    "XP": 52,
     "area_number": 3,
     "area_queue": [
+        3,
+        5,
+        1,
+        6,
+        9,
         10,
+        3,
+        0,
+        13,
+        4,
         11,
         13,
-        4,
-        13,
-        10,
-        3,
-        0,
-        13,
+        11,
         1,
+        2,
+        12,
         14,
+        0,
         15,
+        2,
+        15,
+        18,
+        3,
         4,
         18,
-        2,
-        3,
-        15,
+        17,
         15,
         1,
-        16,
-        0,
-        16,
-        17,
         19,
         0,
         1,
@@ -35,8 +40,7 @@
         1,
         2,
         21,
-        1,
-        2,
+        4,
         3,
         22
     ],
@@ -44,13 +48,18 @@
         "id": 9,
         "item_level": 0
     },
-    "cooldown": 0,
-    "current_area": 10,
-    "health": 28,
+    "companion": "Falcon",
+    "cooldown": 1,
+    "current_area": 0,
+    "health": 19,
     "in_combat": false,
     "inventory": {
-        "gold": 35,
+        "gold": 52,
         "items": [
+            {
+                "id": 0,
+                "item_level": 0
+            },
             {
                 "id": 15,
                 "item_level": 0
@@ -60,14 +69,14 @@
                 "item_level": 0
             }
         ],
-        "slot": 2
+        "slot": 3
     },
-    "level_Up_XP": 400,
-    "max_HP": 28,
-    "player_level": 4,
+    "level_Up_XP": 100,
+    "max_HP": 20,
+    "player_level": 2,
     "player_name": "Warrior",
     "weapon": {
         "id": 1,
-        "item_level": 3
+        "item_level": 0
     }
 }

@@ -87,25 +87,29 @@ void newFile::processCommand(char in) {
         }
     } else if(in == 13 && this->prevIn != 0 && this->prevIn != 13) { // ENTER
         if(this->prevIn == '1') {
-            std::cout << "\r" << ERASE << '\n' << std::setw((w.ws_col - 30) / 2 + 30) << "Starting The Game As A Warrior";
+            std::cout << "\r" << ERASE << '\n' << "\033[" << ((w.ws_col - 30) / 2) << "G" << "Starting The Game As A Warrior";
+            std::cout << '\n' << "\033[" << ((w.ws_col - 23) / 2) << "G" << "(With Falcon Companion)";
             this->playerClass = "Warrior";
         } else if(this->prevIn == '2') {
-            std::cout << "\r" << ERASE << '\n' << std::setw((w.ws_col - 30) / 2 + 30) << "Starting The Game As An Archer";
+            std::cout << "\r" << ERASE << '\n' << "\033[" << ((w.ws_col - 30) / 2) << "G" << "Starting The Game As An Archer";
+            std::cout << '\n' << "\033[" << ((w.ws_col - 21) / 2) << "G" << "(With Wolf Companion)";
             this->playerClass = "Archer";
         } else if(this->prevIn == '3') {
-            std::cout << "\r" << ERASE << '\n' << std::setw((w.ws_col - 29) / 2 + 29) << "Starting The Game As A Wizard";
+            std::cout << "\r" << ERASE << '\n' << "\033[" << ((w.ws_col - 29) / 2) << "G" << "Starting The Game As A Wizard";
+            std::cout << '\n' << "\033[" << ((w.ws_col - 22) / 2) << "G" << "(With Fairy Companion)";
             this->playerClass = "Wizard";
         } else if(this->prevIn == '4') {
-            std::cout << "\r" << ERASE << '\n' << std::setw((w.ws_col - 28) / 2 + 28) << "Starting The Game As A Thief";
+            std::cout << "\r" << ERASE << '\n' << "\033[" << ((w.ws_col - 28) / 2) << "G" << "Starting The Game As A Thief";
+            std::cout << '\n' << "\033[" << ((w.ws_col - 26) / 2) << "G" << "(With Black Cat Companion)";
             this->playerClass = "Thief";
         }
-        std::cout << '\n' << std::setw((w.ws_col - 16) / 2 + 16) << "Is this correct?" << "\n\n";
-        std::cout << std::setw((w.ws_col - 43) / 2 + 43) << "(Press ENTER to confirm or ESC to reselect)";
+        std::cout << '\n' << "\033[" << ((w.ws_col - 16) / 2) << "G" << "Is this correct?" << "\n\n";
+        std::cout << "\033[" << ((w.ws_col - 43) / 2) << "G" << "(Press ENTER to confirm or ESC to reselect)";
         this->valid = 0;
         this->input = 13;
         this->prevIn = this->input;
     } else if(in == 13 && this->prevIn == 13) {
-        std::cout << '\r' << ERASE << GREEN << std::setw((w.ws_col - 13) / 2 + 13) << "Starting Game" << RESET << '\n';
+        std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 13) / 2) << "G" << "Starting Game" << RESET << '\n';
         this->valid = 1;
         this->input = 13;
         this->prevIn = this->input;

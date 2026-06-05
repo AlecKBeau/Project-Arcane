@@ -38,13 +38,13 @@ void loadFile::outputMenu() {
     if(this->loadedChar->getXP() >= 10) spacing++;
     if(this->loadedChar->getXP() >= 100) spacing++;
     std::cout << "\033[" << ((w.ws_col - 13 - spacing) / 2) << "G" << "Current XP: " << this->loadedChar->getXP() << std::endl;
-    std::cout << "\033[" << ((w.ws_col - 8 - this->loadedChar->getWeapon()->getName().length()) / 2) << "G" << "Weapon: ";
-    std::cout << this->loadedChar->getWeapon()->getName() << std::endl;
-    std::cout << "\033[" << ((w.ws_col - 7 - this->loadedChar->getArmor()->getName().length()) / 2) << "G" << "Armor: ";
-    std::cout << this->loadedChar->getArmor()->getName() << std::endl;
+    std::cout << "\033[" << ((w.ws_col - 15 - this->loadedChar->getWeapon()->getName().length()) / 2) << "G" << "Weapon: ";
+    std::cout << this->loadedChar->getWeapon()->getName() << " Tier " << loadedChar->getWeapon()->getLev() << std::endl;
+    std::cout << "\033[" << ((w.ws_col - 14 - this->loadedChar->getArmor()->getName().length()) / 2) << "G" << "Armor: ";
+    std::cout << this->loadedChar->getArmor()->getName() << " Tier " << loadedChar->getArmor()->getLev() << std::endl;
     std::cout << "\033[" << ((w.ws_col - 9 - this->loadedChar->getAbility().length()) / 2) << "G" << "Ability: ";
     std::cout << this->loadedChar->getAbility() << std::endl << std::endl;
-    statPrint.printInventory(this->loadedChar->getInventory(), 'M', w.ws_col);
+    statPrint.printInventory(this->loadedChar->getInventory(), 'P', w.ws_col);
     std::cout << "\033[" << ((w.ws_col - 25) / 2) << "G" << "Press Any Key To Continue\n";
 }
 

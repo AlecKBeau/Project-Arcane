@@ -103,3 +103,13 @@ void combatPrint::printDeath() {
 void combatPrint::printLevelUp() {
     cout << YELLOW << "\033[" << ((w.ws_col - 9) / 2) << "G" << "Level Up!\n\n" << RESET;
 }
+
+void combatPrint::printDryadHealing(string enemyName, int addedHealth) {
+    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 31) / 2) << "G" << enemyName 
+    << " healed themself! Gained " << addedHealth << " HP!\n" << RESET;
+}
+
+void combatPrint::printNecromancerHealing(string enemyName, int stolenHealth) {
+    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 26) / 2) << "G" << enemyName 
+    << " stole " << stolenHealth << " health from you!\n" << RESET;
+}

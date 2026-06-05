@@ -250,17 +250,24 @@ In Liskov's substituiton principle, it can be apllied towards any of the classes
 
 The interface segregation priciple is applied to any of the base classes we created in our program as well. The change helps us write better code because as we implement classes we are conscious of how complex we are making them out to be. We don't want our subclasses to have function they don't need and with this principle, it helps prevent bad code.
 
- > ## Final deliverable
- > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
- > Before the demo, you should do the following:
- > * Complete the sections below (i.e. Screenshots, Installation/Usage, Testing)
- > * Plan one more sprint (that you will not necessarily complete before the end of the quarter). Your In-progress and In-testing columns should be empty (you are not doing more work currently) but your TODO column should have a full sprint plan in it as you have done before. This should include any known bugs (there should be some) or new features you would like to add. These should appear as issues/cards on your Project board.
- > * Make sure your README file and Project board are up-to-date reflecting the current status of your project (e.g. any changes that you have made during the project such as changes to your class diagram). Previous versions should still be visible through your commit history. 
- 
- ## Screenshots
- > Screenshots of the input/output after running your application
- ## Installation/Usage
- > Instructions on installing and running your application
- ## Testing
- > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
- 
+## Final deliverable 
+## Screenshots
+![](images/Main_Menu.png)
+![](images/Options.png)
+![](images/New_Game.png)
+![](images/Character_Select.png)
+![](images/Area.png)
+![](images/Combat_Area.png)
+![](images/Combat.png)
+![](images/Combat_Win.png)
+![](images/Pause_Menu.png)
+![](images/Inventory.png)
+## Installation/Usage
+* Download the binary "runProjectArcane" from bin/ or the newest release page
+* Place the download in vscode (has to be a linux workspace - cs100 server works)
+* Make sure the folder it's in isn't read-only for some reason, otherwise the save system could crash
+* Open a full-screen vscode terminal (smaller terminals cause graphical issues)
+* In the terminal run ./runProjectArcane
+## Testing
+* Project Arcane was testing using googletest and automatically checked throughout using github CI
+* [![CI](https://github.com/cs100/final-project-fahma024-srodr274-abeau010-jcomb008/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/cs100/final-project-fahma024-srodr274-abeau010-jcomb008/actions/workflows/main.yml)

@@ -30,7 +30,7 @@ TEST(combatTests, constructorWorks) {
 
     EXPECT_EQ(player.getHealth(), 16);
 
-    EXPECT_EQ(enemy.getHealth(), 8);
+    EXPECT_EQ(enemy.getHealth(), 15);
 }
 
 // --------------------------------------------------
