@@ -8,7 +8,7 @@ area::~area() {
     delete boss;
     delete bossLevel;
     for(unsigned i = 0; i < 3; i++) delete Enemies[i];
-    for(unsigned i = 0; i < 12; i++) delete levels[i];
+    for(unsigned i = 0; i < 11; i++) delete levels[i];
 }
 
 string area::getName() {
@@ -33,7 +33,7 @@ Enemy* area::getEnemy() { // Pulls a random enemy
 
 void area::getAreas(std::queue<subArea*>& areaQ) {
     this->shuffleArea();
-    for(unsigned i = 0; i < 12; i++) areaQ.push(new subArea(this->levels[i]->getID()));
+    for(unsigned i = 0; i < 11; i++) areaQ.push(new subArea(this->levels[i]->getID()));
 }
 
 void area::shuffleArea() {

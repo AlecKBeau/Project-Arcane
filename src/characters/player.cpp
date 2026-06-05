@@ -92,8 +92,11 @@ void Player::setInventory(inventory inv) {
 
 void Player::useItem(int slot) {
     consumable* use = dynamic_cast<consumable*>(this->myInventory->findSlot(slot));
-    if(use->getAction() == "Heals") { // Technically the only option at time of writing
+    if(use->getAction() == "Heals") {
         this->modifyHealth(use->getAmount());
+        this->myInventory->removeItem(slot);
+    } else if(use->getAction() == "Increases") {
+        this->increaseStat();
         this->myInventory->removeItem(slot);
     }
 }

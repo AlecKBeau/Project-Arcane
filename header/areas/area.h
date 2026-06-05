@@ -35,7 +35,7 @@ class area {
         bossClass* boss; // Holds area boss
         subArea* bossLevel; // Holds the boss area
         Enemy* Enemies[3]; // Holds enemies in the area
-        subArea* levels[12]; // Holds the randomized set of levels
+        subArea* levels[11]; // Holds the randomized set of levels
         string areaName; // Holds area name
         int areaLevel; // Holds area level
 };

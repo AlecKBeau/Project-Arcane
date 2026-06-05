@@ -23,6 +23,16 @@ consumable::consumable(int itemID) {
                     this->stat = "HP";
                     this->amount = 10;
                     break;
+        case 17 :   this->setName("Stat Gem"); // Increases the player's stat when consumed
+                    this->setDesc("A round gem full of power");
+                    this->setUsability(1);
+                    this->setEquipability(0);
+                    this->setValue(15);
+                    this->ID = 17;
+                    this->action = "Increases";
+                    this->stat = "Unique Class Stat";
+                    this->amount = 1;
+                    break;
         default : throw std::invalid_argument("Error: this item does not exist!"); break;
     }
 }

@@ -6,7 +6,7 @@
 #include "armor.h"
 #include "consumable.h"
 
-#define GAME_ITEMS 17 // Holds the amount of items in the game; will be updated as items are added
+#define GAME_ITEMS 18 // Holds the amount of items in the game; will be updated as items are added
 
 class itemList {
     private:

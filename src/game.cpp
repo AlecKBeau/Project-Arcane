@@ -296,7 +296,7 @@ void game::runCombat() {
 void game::runArea() {
     if(areaNum == 37) this->changeState("quit");
     else {
-        if(areaNum  % 7 != 0 && areaNum % 7 != 6 && areaNum != 30 && areaNum != 33 && areaNum != 36 && !load) this->runMap();
+        if(areaNum  % 7 != 0 && areaNum % 7 != 6 && areaNum != 30 && areaNum != 33 && areaNum != 35 && !load) this->runMap();
         load = 0;
         levelMenu level(currentArea);
         do {

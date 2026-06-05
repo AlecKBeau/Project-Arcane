@@ -129,7 +129,7 @@ bool Combat::flee() {
 }
 
 void Combat::companionTurn() {
-    int roll = rand() % 100;
+    int roll = random_util::getRandom(1, 100);
 
     if(roll < companion->getAbilityChance()) {
 
@@ -137,14 +137,14 @@ void Combat::companionTurn() {
             enemy->takeDamage(companion->getAbilityDamage());
 
             printer.printAbility(companion->getName(), companion->getAbilityName(),
-            companion->getAbilityDamage());
+            companion->getAbilityDamage() - enemy->getDefense());
         }
         else if(dynamic_cast<Fairy*>(companion)) {
 
             enemyAttackDebuff = true;
 
             printer.printAbility(companion->getName(), companion->getAbilityName(),
-            companion->getAbilityDamage());
+            companion->getAbilityDamage() - enemy->getDefense());
 
             enemy->takeDamage(companion->getAbilityDamage());
         }
@@ -153,7 +153,7 @@ void Combat::companionTurn() {
             enemyAccuracyDebuff = true;
 
             printer.printAbility(companion->getName(), companion->getAbilityName(),
-            companion->getAbilityDamage());
+            companion->getAbilityDamage() - enemy->getDefense());
 
             enemy->takeDamage(companion->getAbilityDamage());
         }
@@ -162,7 +162,7 @@ void Combat::companionTurn() {
             guaranteedCrit = true;
 
             printer.printAbility(companion->getName(), companion->getAbilityName(),
-            companion->getAbilityDamage());
+            companion->getAbilityDamage() - enemy->getDefense());
 
             enemy->takeDamage(companion->getAbilityDamage());
         }
@@ -171,7 +171,7 @@ void Combat::companionTurn() {
         enemy->takeDamage(companion->getAttackDamage());
 
         printer.printAttack(companion->getName(), 
-        enemy->getName(), enemy->getAttackDamage());
+        enemy->getName(), enemy->getAttackDamage() - enemy->getDefense());
     }
     printer.printEnemyHP(enemy->getName(), 
     enemy->getHealth(), enemy->getMaxHealth());
