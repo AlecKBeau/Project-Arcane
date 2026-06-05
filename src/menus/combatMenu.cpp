@@ -24,7 +24,8 @@ void combatMenu::outputMenu() {
 
     this->outputBoxes();
 
-    std::cout << GREEN << "\033[21G" << "Player: " << RESET << this->player->getName() << " Level " << this->player->getLevel();
+    std::cout << GREEN << "\033[21G" << "Player: " << RESET << this->player->getName() << " Level " << this->player->getLevel() << "\n";
+    std::cout << GREEN << "\033[21G" << "Companion: " << RESET << companion->getName();
     std::cout << RED << std::right << "\033[" << w.ws_col - 59 << "G"; // Move cursor 30 from the right of the screen
     std::cout << "Enemy: " << RESET << this->enemy->getName() << " Level " << this->enemy->getLevel() << "\n\n";
 
@@ -81,14 +82,14 @@ void combatMenu::outputBoxes() {
         for (unsigned i = 0; i < 40; i++) std::cout << SIDE;
         std::cout << TOPRIGHT;
 
-        for (unsigned i = 1; i <= 7; i++) { // Draw both vertical walls per row
+        for (unsigned i = 1; i <= 8; i++) { // Draw both vertical walls per row
             int currentRow = startRow + i;
             std::cout << "\033[" << currentRow << ";" << startCol << "H" << UPRIGHT; // left
             std::cout << "\033[" << currentRow << ";" << (startCol + 41) << "H" << UPRIGHT; // right
         }
 
         // Draw bottom row
-        int bottomRow = startRow + 8;
+        int bottomRow = startRow + 9;
         std::cout << "\033[" << bottomRow << ";" << startCol << "H" << BOTLEFT;
         for (unsigned i = 0; i < 40; i++) std::cout << SIDE;
         std::cout << BOTRIGHT;
