@@ -4,6 +4,7 @@ using namespace std;
 Player::Player(string playerType) {
     this->name = playerType;
     this->cooldown = 2;
+    this->companion = nullptr;
     this->myInventory->addItem(0);
     this->myInventory->addItem(15);
     this->myInventory->addItem(15);
@@ -11,9 +12,11 @@ Player::Player(string playerType) {
 }
 
 Player::~Player() {
+    delete this->companion;
     delete this->myInventory;
     delete this->myWeapon;
     delete this->myArmor;
+
 }
 
 string Player::getName() {
@@ -112,4 +115,10 @@ void Player::resetCooldown() {
 
 int Player::getCooldown() {
     return this->cooldown;
+}
+Companion* Player::getCompanion() {
+    return this->companion;
+}
+void Player::setCompanion(Companion* c) {
+    this->companion = c;
 }
