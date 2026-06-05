@@ -104,5 +104,58 @@ void levelMenu::processCommand(char in) {
             std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 30) / 2) << "G";
             std:: cout << "They hand you a healing potion" << RESET << "\n";
         }
+    } else if(this->area->getID() == 10) {
+        if(in == '1' || in == 's' || in == 'S') {
+            this->input = 'U'; // Gem (usable)
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 22) / 2) << "G";
+            std:: cout << "You find a glowing gem" << RESET << "\n";
+        } else if(in == '2' || in == 'l' || in == 'L') {
+            this->input = 'G'; // Gold
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 18) / 2) << "G";
+            std:: cout << "You found 15 gold!" << RESET << "\n";
+        } else if(in == '3' || in == 'm' || in == 'M') {
+            this->input = 'X'; // XP
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 16) / 2) << "G";
+            std:: cout << "You gain 300 XP!" << RESET << "\n";
+        }
+    } else if(this->area->getID() == 12) {
+        if(in == '1') {
+            this->input = 'H'; // Heal
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 15) / 2) << "G";
+            std:: cout << "Restored 50% HP" << RESET << "\n";
+        } else if(in == '2') {
+            this->input = 'W';
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 32) / 2) << "G";
+            std:: cout << "Sharpened your weapon (upgraded)" << RESET << "\n";
+        } else if(in == '3') {
+            this->input = 'P';
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 25) / 2) << "G";
+            std:: cout << "Obtained 1 healing potion" << RESET << "\n";
+        }
+    } else if(this->area->getID() == 16) {
+        if(in == '1' || in == 'd' || in == 'D') {
+            this->input = 'M'; // Major Heal
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 22) / 2) << "G";
+            std:: cout << "Healed to full health!" << RESET << "\n";
+        } else if(in == '2' || in == 'f' || in == 'F') {
+            this->input = 'P'; // Healing Potion
+            this->valid = 1;
+            std::cout << '\r' << ERASE << GREEN << "\033[" << ((w.ws_col - 23) / 2) << "G";
+            std:: cout << "Gained 1 healing potion" << RESET << "\n";
+        }
+    } else if(this->area->getID() == 17) {
+        if(in == '1' || in == 'a' || in == 'A') {
+            this->input = 'R'; // Resolve
+            this->valid = 1;
+            std::cout << '\r' << ERASE << RED << "\033[" << ((w.ws_col - 34) / 2) << "G";
+            std:: cout << "Your psych takes a hit (10 damage)" << RESET << "\n";
+        }
     }
 }

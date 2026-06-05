@@ -13,6 +13,7 @@ bool game::run() {
     if(this->game_state == "quit") {
         delete PC;
         delete enemy;
+        delete companion;
         while(!gameAreas.empty()) {
             delete gameAreas.front();
             gameAreas.pop();
@@ -328,6 +329,13 @@ void game::runArea() {
             if(PC->getHealth() == 0) PC->setHealth(1);
         } else if(this->userIn == 'W') PC->getWeapon()->enhance();
         else if(this->userIn == 'A') PC->getArmor()->enhance();
+        else if(this->userIn == 'U') PC->getInventory()->addItem(17);
+        else if(this->userIn == 'G') PC->getInventory()->addGold(15);
+        else if(this->userIn == 'X') PC->modifyXP(300);
+        else if(this->userIn == 'R') {
+            PC->modifyHealth(-10);
+            if(PC->getHealth() == 0) PC->setHealth(1);
+        }
 
         if(this->userIn == 'F') {
             this->changeState("combat");

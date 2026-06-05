@@ -24,14 +24,14 @@ subArea::subArea(int ID) {
                     break;
         case 3 :    levelName = "Fountain Of Life";
                     levelDesc = "The waters in the fountain are flowing with life.";
-                    choice1 = "1. Drink from the fountain (Major Heal)";
-                    choice2 = "2. Fill a bottle with some fountain water (Healing Potion)";
+                    choice1 = "1. Drink from the fountain";
+                    choice2 = "2. Fill a bottle with some fountain water";
                     choice3 = "";
                     break;
         case 4 :    levelName = "Campsite";
                     levelDesc = "You settle down your equipment and prepare for rest.";
-                    choice1 = "1. Go to sleep (Heal)";
-                    choice2 = "2. Train a bit before getting some rest (Minor Heal + Class Stat Boost)";
+                    choice1 = "1. Go to sleep";
+                    choice2 = "2. Train a bit before getting some rest";
                     choice3 = "";
                     break;
         // King's Departure levels
@@ -68,9 +68,9 @@ subArea::subArea(int ID) {
         // Forest levels
         case 10:    levelName = "Empty Clearing";
                     levelDesc = "There doesn't seem to be much around, but you might as well take a look.";
-                    choice1 = "1. Search behind some trees (Consumable)";
-                    choice2 = "2. Look into a hollow log (Gold)";
-                    choice3 = "3. Make sure the area is secure (XP)";
+                    choice1 = "1. Search behind some trees";
+                    choice2 = "2. Look into a hollow log";
+                    choice3 = "3. Make sure the area is secure";
                     break;
         case 11:    levelName = "Unsettling Woods";
                     levelDesc = "There's definitely someone around here. Get ready to attack.";
@@ -80,8 +80,8 @@ subArea::subArea(int ID) {
                     break;
         case 12:    levelName = "Calm River";
                     levelDesc = "The sounds of the river are peaceful, you should take a moment to relax.";
-                    choice1 = "1. Sit by the river and relax (Heal)";
-                    choice2 = "2. Sharpen your weapon (Weapon Upgrade)";
+                    choice1 = "1. Sit by the river and relax";
+                    choice2 = "2. Sharpen your weapon";
                     choice3 = "3. Fill your canteen with fresh water (Minor Healing Potions)";
                     break;
         case 13:    levelName = "Hostile Campsite";
@@ -105,8 +105,8 @@ subArea::subArea(int ID) {
                     break;
         case 16:    levelName = "Soothing Oasis";
                     levelDesc = "You're parched and the water looks delightful.";
-                    choice1 = "1. Drink from the oasis (Major Heal)";
-                    choice2 = "2. Fill some bottles with fresh water (Healing Potions)";
+                    choice1 = "1. Drink from the oasis";
+                    choice2 = "2. Fill a bottle with fresh water";
                     choice3 = "";
                     break;
         case 17:    levelName = "Hazy Mirage";
