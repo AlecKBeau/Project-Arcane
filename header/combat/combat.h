@@ -7,6 +7,12 @@
 #include "../characters/thief.h"
 #include "../characters/archer.h"
 #include "../characters/enemy.h"
+#include "../characters/basilisk.h"
+#include "../characters/cerberus.h"
+#include "../characters/dryad.h"
+#include "../characters/mirage.h"
+#include "../characters/necromancer.h"
+#include "../characters/sorcererDragon.h"
 #include "combatPrint.h"
 
 class Combat {

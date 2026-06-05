@@ -99,3 +99,13 @@ void combatPrint::printFleeFail() {
 void combatPrint::printDeath() {
     cout << RED << "\033[" << ((w.ws_col - 8) / 2) << "G" << "YOU DIED\n" << RESET;
 }
+
+void combatPrint::printDryadHealing(string enemyName, int addedHealth) {
+    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 16) / 2) << "G" << enemyName 
+    << " healed themself! Gained " << addedHealth << " HP!\n" << RESET;
+}
+
+void combatPrint::printNecromancerHealing(string enemyName, int stolenHealth) {
+    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 26) / 2) << "G" << enemyName 
+    << " stole " << stolenHealth << " health from you!\n" << RESET;
+}

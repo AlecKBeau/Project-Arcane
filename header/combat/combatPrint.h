@@ -23,6 +23,8 @@ class combatPrint {
         void printFleeSuccess();
         void printFleeFail();
         void printDeath();
+        void printDryadHealing(string enemyName, int addedHealth);
+        void printNecromancerHealing(string enemyName, int stolenHealth);
 };
 
 #endif
