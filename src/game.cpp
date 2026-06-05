@@ -1,8 +1,5 @@
 #include "../header/game.h"
 #include "../header/characters/wolf.h"
-#include "../header/characters/falcon.h"
-#include "../header/characters/fairy.h"
-#include "../header/characters/blackcat.h"
 
 const std::string folderName = "saveGame";
 const std::string fileName = "savegame.json";
@@ -172,22 +169,10 @@ void game::runNew() {
 
     if(this->userIn == '5') this->changeState("main");
     else {
-        if(new_game.getClass() == "Archer") {
-            PC = new Archer;
-            PC->setCompanion(new Falcon());
-        } 
-        else if(new_game.getClass() == "Warrior"){
-            PC = new Warrior;
-            PC->setCompanion(new Wolf());
-        } 
-        else if(new_game.getClass() == "Wizard"){
-            PC = new Wizard;
-            PC->setCompanion(new Fairy());
-        } 
-        else if(new_game.getClass() == "Thief"){
-            PC = new Thief;
-            PC->setCompanion(new BlackCat());
-        } 
+        if(new_game.getClass() == "Archer") PC = new Archer;
+        else if(new_game.getClass() == "Warrior") PC = new Warrior;
+        else if(new_game.getClass() == "Wizard") PC = new Wizard;
+        else if(new_game.getClass() == "Thief") PC = new Thief;
         this->saveGame(folderName, fileName);
         this->changeState("combat");
     }
@@ -196,7 +181,7 @@ void game::runNew() {
 
 void game::runCombat() {
     if(enemy == nullptr) enemy = new Bandit;
-    companion = PC->getCompanion();
+    if(companion == nullptr) companion = new Wolf();
     combatMenu thisCombat(PC, enemy, companion);
     do {
         thisCombat.outputMenu();

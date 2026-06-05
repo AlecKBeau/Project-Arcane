@@ -6,7 +6,6 @@
 #define PLAYER_H
 #include "character.h"
 #include "../items/inventory.h"
-#include "companion.h"
 #include <string>
 using namespace std;
 
@@ -38,9 +37,6 @@ class Player : public Character {
         void reduceCooldown();
         void resetCooldown();
         int getCooldown();
-
-        Companion* getCompanion();
-        void setCompanion(Companion* c);
     private:
         string name;
         string ability;
@@ -49,7 +45,6 @@ class Player : public Character {
     protected:
         weapon* myWeapon = nullptr;
         armor* myArmor = nullptr;
-        Companion* companion;
 
 };
 
