@@ -33,6 +33,10 @@
 #include "characters/blacksmith.h"
 #include "characters/witch.h"
 #include "characters/companion.h"
+#include "characters/blackcat.h"
+#include "characters/fairy.h"
+#include "characters/falcon.h"
+#include "characters/wolf.h"
 
 #include "areas/Desert.h"
 #include "areas/Dungeon.h"

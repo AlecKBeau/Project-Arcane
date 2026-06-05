@@ -64,6 +64,7 @@ void game::saveGame(const std::string folder, const std::string fileName) {
         if(PC->getInventory() != nullptr) saveJson["inventory"] = *(PC->getInventory());
         else saveJson["inventory"] = nullptr;
         saveJson["cooldown"] = PC->getCooldown();
+        saveJson["companion"] = companion->getName();
 
         // Save Areas
         saveJson["area_number"] = areaNum;
@@ -86,6 +87,8 @@ void game::saveGame(const std::string folder, const std::string fileName) {
         PC = nullptr;
         delete enemy;
         enemy = nullptr;
+        delete companion;
+        companion = nullptr;
         while(!gameAreas.empty()) {
             delete gameAreas.front();
             gameAreas.pop();
@@ -133,6 +136,12 @@ bool game::loadGame(const std::string folder, const std::string fileName) { // W
         saveJson.at("inventory").get_to(*(PC->getInventory()));
         int cool = saveJson.value("cooldown", 2);
         while(cool < PC->getCooldown()) PC->reduceCooldown();
+        std::string comp_name = saveJson.value("companion", "Wolf");
+        delete companion;
+        if(comp_name == "Black Cat") companion = new BlackCat;
+        else if(comp_name == "Fairy") companion = new Fairy;
+        else if(comp_name == "Falcon") companion = new Falcon;
+        else companion = new Wolf;
 
         // Load Areas
         delete currentArea;
@@ -219,10 +228,22 @@ void game::runNew() {
 
     if(this->userIn == '5') this->changeState("main");
     else {
-        if(new_game.getClass() == "Archer") PC = new Archer;
-        else if(new_game.getClass() == "Warrior") PC = new Warrior;
-        else if(new_game.getClass() == "Wizard") PC = new Wizard;
-        else if(new_game.getClass() == "Thief") PC = new Thief;
+        if(new_game.getClass() == "Archer") {
+            PC = new Archer;
+            companion = new Wolf; // Helps early game damage
+        }
+        else if(new_game.getClass() == "Warrior") {
+            PC = new Warrior;
+            companion = new Falcon; // Reduces the amount of big hits the warrior will receive
+        }
+        else if(new_game.getClass() == "Wizard") {
+            PC = new Wizard;
+            companion = new Fairy; // Will help wizard survive
+        }
+        else if(new_game.getClass() == "Thief") {
+            PC = new Thief;
+            companion = new BlackCat; // Helps the thief do even more damage
+        }
         // Fills the master game area queue with every level
         KD.getAreas(gameAreas);
         gameAreas.push(new subArea(KD.getBossLevel()->getID()));
@@ -274,7 +295,7 @@ void game::runCombat() {
         this->userIn = thisCombat.getInput();
         if(this->userIn == 27) this->runPause();
         else if(this->userIn == '3') this->runInventory();
-        else this->bufferTimeMs(3000);
+        else this->bufferTimeMs(4000);
     } while(!(thisCombat.getValidity() || PC->getHealth() == 0 || this->game_state == "quit" || this->game_state == "continue"));
     if(PC->getHealth() == 0) {
         this->changeState("main");

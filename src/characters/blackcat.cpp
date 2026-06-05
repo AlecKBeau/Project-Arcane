@@ -6,6 +6,6 @@ BlackCat::BlackCat() : Companion("Black Cat"){
     abilityName = "Claw Strike!";
     abilityDamage = 5;
 
-    abilityChance = 90;
+    abilityChance = 60;
 
 }

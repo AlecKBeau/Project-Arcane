@@ -4,7 +4,7 @@ Wolf::Wolf() : Companion("Wolf") {
     attackDamage = 4;
 
     abilityName = "Crunch";
-    abilityDamage = 9;
+    abilityDamage = 7;
 
-    abilityChance = 90;
+    abilityChance = 50;
 }

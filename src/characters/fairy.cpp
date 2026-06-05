@@ -6,6 +6,6 @@ Fairy::Fairy() : Companion("Fairy") {
     abilityName = "Cast Charm!";
     abilityDamage = 3;
 
-    abilityChance = 90;
+    abilityChance = 70;
 
 }

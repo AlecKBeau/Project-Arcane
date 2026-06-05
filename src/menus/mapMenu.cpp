@@ -15,13 +15,13 @@ void mapMenu::outputMenu() {
 
     if(left->getID() == 0) leftName = "SMITHY";
     else if(left->getID() == 1) leftName = "WITCH";
-    else if(left->getID() < 2) leftName = "SHOP";
+    else if(left->getID() == 2) leftName = "SHOP";
     else if((left->choiceOne().find("Fight") != std::string::npos || left->choiceOne() == "1. Finish this")) leftName = "FIGHT";
     else leftName = "ENCOUNTER";
 
     if(right->getID() == 0) rightName = "SMITHY";
     else if(right->getID() == 1) rightName = "WITCH";
-    else if(right->getID() < 2) rightName = "SHOP";
+    else if(right->getID() == 2) rightName = "SHOP";
     else if((right->choiceOne().find("Fight") != std::string::npos || right->choiceOne() == "1. Finish this")) rightName = "FIGHT";
     else rightName = "ENCOUNTER";
 

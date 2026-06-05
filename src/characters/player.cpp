@@ -35,7 +35,7 @@ weapon* Player::getWeapon() {
 void Player::setWeapon(int slot) {
     weapon* oldWeapon = this->myWeapon;
     this->myWeapon = dynamic_cast<weapon*>(this->myInventory->findSlot(slot));
-    this->myInventory->removeItem(slot);
+    this->myInventory->moveItem(slot);
     this->myInventory->addItem(oldWeapon);
 }
 
@@ -64,7 +64,7 @@ armor* Player::getArmor() {
 void Player::setArmor(int slot) {
     armor* oldArmor = this->myArmor;
     this->myArmor = dynamic_cast<armor*>(this->myInventory->findSlot(slot));
-    this->myInventory->removeItem(slot);
+    this->myInventory->moveItem(slot);
     this->myInventory->addItem(oldArmor);
 }
 

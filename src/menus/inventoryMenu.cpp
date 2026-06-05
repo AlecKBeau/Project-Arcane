@@ -84,8 +84,8 @@ void inventoryMenu::processCommand(char in) {
                 item* chosen = npc->getInventory()->findSlot(choice);
                 if(chosen->getValue() <= pc->getCurrentGold()) {
                     std::cout << "\033[" << ((w.ws_col - 7 - chosen->getName().length()) / 2) << "G" << "Bought " << chosen->getName() << '\n';
-                    if(dynamic_cast<weapon*>(chosen)->getName() == pc->getWeapon()->getName()) pc->getWeapon()->enhance();
-                    else if(dynamic_cast<armor*>(chosen)->getName() == pc->getArmor()->getName()) pc->getArmor()->enhance();
+                    if(dynamic_cast<weapon*>(chosen) != nullptr && dynamic_cast<weapon*>(chosen)->getName() == pc->getWeapon()->getName()) pc->getWeapon()->enhance();
+                    else if(dynamic_cast<armor*>(chosen) != nullptr && dynamic_cast<armor*>(chosen)->getName() == pc->getArmor()->getName()) pc->getArmor()->enhance();
                     else pc->getInventory()->addItem(chosen->getID());
                     pc->getInventory()->removeGold(chosen->getValue());
                     npc->getInventory()->removeItem(choice);

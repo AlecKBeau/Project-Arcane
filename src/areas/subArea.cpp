@@ -82,7 +82,7 @@ subArea::subArea(int ID) {
                     levelDesc = "The sounds of the river are peaceful, you should take a moment to relax.";
                     choice1 = "1. Sit by the river and relax";
                     choice2 = "2. Sharpen your weapon";
-                    choice3 = "3. Fill your canteen with fresh water (Minor Healing Potions)";
+                    choice3 = "3. Fill your canteen with fresh water";
                     break;
         case 13:    levelName = "Hostile Campsite";
                     levelDesc = "You stumbled into an enemy campsite! Prepare to defend yourself.";

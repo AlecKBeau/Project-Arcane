@@ -3,6 +3,7 @@
 #include "../../header/characters/falcon.h"
 #include "../../header/characters/blackcat.h"
 #include "../../header/characters/wolf.h"
+#include "../../header/characters/basilisk.h"
 
 using namespace std;
 
@@ -58,7 +59,8 @@ void Combat::attack() {
         }
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
-        int goldGain = (random_util::getRandom(1, 5)) + 5;
+        int goldGain = (random_util::getRandom(5, 10)) + 10;
+        if(dynamic_cast<bossClass*>(enemy)) goldGain += 20;
         player->getInventory()->addGold(goldGain);
         printer.printGold(goldGain, player->getCurrentGold());
         player->reduceCooldown();
@@ -109,7 +111,8 @@ void Combat::useSpecialAbility() {
         }
         printer.printXP(xpGain, player->getXP(), player->getReqXP());
 
-        int goldGain = (random_util::getRandom(1, 5)) + 5;
+        int goldGain = (random_util::getRandom(5, 10)) + 10;
+        if(dynamic_cast<bossClass*>(enemy)) goldGain += 20;
         player->getInventory()->addGold(goldGain);
         printer.printGold(goldGain, player->getCurrentGold());
         player->reduceCooldown();

@@ -5,7 +5,7 @@ using namespace std;
 Necromancer::Necromancer() : bossClass("Necromancer") {
     this->setLevel(11);
     this->attackDamage = 25;                  // Last stage = more damage done to opponenets
-    this->defense = 3;                        //
+    this->defense = 5;                        //
     this->setMaxHealth(60);                      // Stage 4 enemy
     this->modifyXP(5000);
     this->range = true;                       // long range enemy
