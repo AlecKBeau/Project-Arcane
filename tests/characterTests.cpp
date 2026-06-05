@@ -66,17 +66,17 @@ TEST(characterTest, checkReqXP) {
 }
 
 TEST(shopkeeperTest, createShopkeeper) {
-    Shopkeeper newShopkeeper;
+    Shopkeeper newShopkeeper(1);
     EXPECT_EQ(newShopkeeper.getPurpose(), "Sells or trades tools!");
 }
 
 TEST(blacksmithTest, createBlacksmith) {
-    Blacksmith newBlacksmith;
+    Blacksmith newBlacksmith(1);
     EXPECT_EQ(newBlacksmith.getPurpose(), "Sells or upgrades weapons!");
 }
 
 TEST(witchTest, createWitch) {
-    Witch newWitch;
+    Witch newWitch(1);
     EXPECT_EQ(newWitch.getPurpose(), "Sells or trades potions and spells!");
 }
 

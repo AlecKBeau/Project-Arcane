@@ -149,19 +149,15 @@ void Combat::enemyTurn() {
             // Takes opponents health
             damage = necromancer->getAbilityDamage();
             player->takeDamage(damage);
-            necromancer->modifyHealth(damage);
-            printer.printNecromancerHealing(necromancer->getName(), necromancer->getAbilityDamage());
+            necromancer->modifyHealth(damage - player->getArmor()->getDef());
+            printer.printNecromancerHealing(necromancer->getName(), necromancer->getAbilityDamage() - player->getArmor()->getDef());
         } else {
             damage = enemy->getAbilityDamage();
             player->takeDamage(damage);
             printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
             printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
         }
-        //player->takeDamage(damage);
-
-        // print enemy and players new hp
-        //printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
-        //printer.printHP(player->getHealth(), player->getMaxHealth());
+        
     }
     if(player->getHealth() == 0) {
         printer.printDeath();

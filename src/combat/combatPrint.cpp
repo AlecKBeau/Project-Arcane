@@ -101,7 +101,7 @@ void combatPrint::printDeath() {
 }
 
 void combatPrint::printDryadHealing(string enemyName, int addedHealth) {
-    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 16) / 2) << "G" << enemyName 
+    cout << RED << "\033[" << ((w.ws_col - enemyName.length() - 31) / 2) << "G" << enemyName 
     << " healed themself! Gained " << addedHealth << " HP!\n" << RESET;
 }
 
