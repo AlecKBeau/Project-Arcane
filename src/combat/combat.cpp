@@ -28,16 +28,23 @@ void Combat::attack() {
         guaranteedCrit = false;
     } 
     else {
-      if(this->player->getName() == "Warrior") {
-        damage = (random_util::getRandom(this->player->getWeapon()->getLow(), this->player->getWeapon()->getHigh()) + player->getStat());
-      } else if(this->player->getName() == "Archer") {
-        if(enemy->getRange() == 0) damage = this->player->getWeapon()->getLow();
-        else damage = this->player->getWeapon()->getHigh();
-      } else if(this->player->getName() == "Wizard") {
-        damage = this->player->getWeapon()->getLow();
-      } else {
-        damage = this->player->getWeapon()->getLow();
-      }
+        if(this->player->getName() == "Warrior") {
+            damage = (random_util::getRandom(this->player->getWeapon()->getLow(), this->player->getWeapon()->getHigh()) + player->getStat());
+        } else if(this->player->getName() == "Archer") {
+            if(enemy->getRange() == 0) damage = this->player->getWeapon()->getLow();
+            else damage = this->player->getWeapon()->getHigh();
+        } else if(this->player->getName() == "Wizard") {
+            damage = this->player->getWeapon()->getLow();
+        } else {
+            damage = this->player->getWeapon()->getLow();
+        }
+    }
+    if (Mirage* mirage = dynamic_cast<Mirage*>(enemy)) {
+        if (mirage->illusionUsed()) {
+            if (random_util::getRandom(0, 1) == 0) {          // players miss
+                damage = 0;  
+            }
+        }
     }
     enemy->takeDamage(damage);
 
@@ -89,6 +96,14 @@ void Combat::useSpecialAbility() {
             damage = thief->getWeapon()->getHigh();
         } else {
             damage = thief->getWeapon()->getHigh() / 2;
+        }
+    }
+
+    if (Mirage* mirage = dynamic_cast<Mirage*>(enemy)) {
+        if (mirage->illusionUsed()) {
+            if (random_util::getRandom(0, 1) == 0) {          // players miss
+                damage = 0;  
+            }
         }
     }
     enemy->takeDamage(damage);
@@ -200,20 +215,38 @@ void Combat::enemyTurn() {
         printer.printAttack(enemy->getName(), player->getName(), damage - player->getArmor()->getDef());
         printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
     } else {
-        if(enemyAccuracyDebuff) {
-        hitChance /= 2;
-        enemyAccuracyDebuff = false;
-    }
-        damage = enemy->getAbilityDamage();
-        
-        if(enemyAttackDebuff) {
-            damage /= 2;
-            enemyAttackDebuff = false;
+        damage = 0;         // reset damage to determine enemy's ability damage
+        if(Dryad* dryad = dynamic_cast<Dryad*>(enemy)) {                    // dryad ability
+            // Heals themselves
+            dryad->modifyHealth(dryad->getAbilityDamage());
+            printer.printDryadHealing(dryad->getName(), dryad->getAbilityDamage());
+        } else if (Basilisk* basilisk = dynamic_cast<Basilisk*>(enemy)) {   // basilisk ability
+            // turns opponents to stone + takes another turn
+            player->takeDamage(basilisk->getAbilityDamage());
+            printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
+            printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
+            currentTurn++;
+            damage = enemy->getAttackDamage();
+            player->takeDamage(damage);
+            printer.printAttack(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
+            printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
+        } else if (Mirage* mirage = dynamic_cast<Mirage*>(enemy)) {         // mirage ability    
+            // Makes opponent miss attack by 50%
+            mirage->illusionUsed();
+            printer.printAbility(mirage->getName(), mirage->getAbilityName(), 0);
+        } else if (Necromancer* necromancer = dynamic_cast<Necromancer*>(enemy)) {  // necromancer ability
+            // Takes opponents health
+            damage = necromancer->getAbilityDamage();
+            player->takeDamage(damage);
+            necromancer->modifyHealth(damage - player->getArmor()->getDef());
+            printer.printNecromancerHealing(necromancer->getName(), necromancer->getAbilityDamage() - player->getArmor()->getDef());
+        } else {
+            damage = enemy->getAbilityDamage();
+            player->takeDamage(damage);
+            printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
+            printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
         }
-
-        player->takeDamage(damage);
-        printer.printAbility(enemy->getName(), enemy->getAbilityName(), damage - player->getArmor()->getDef());
-        printer.printEnemyHP(player->getName(), player->getHealth(), player->getMaxHealth());
+        
     }
     if(player->getHealth() == 0) {
         printer.printDeath();

@@ -9,6 +9,6 @@ Mummy::Mummy() : Enemy("Mummy") {
     this->setMaxHealth(34);
     this->modifyXP(800);
     this->range = true;                     // long range attacks
-    this->ability = "Sand Storm!";          // Attack "Illusions!" causes opponenets to miss their attacks
+    this->ability = "Sand Storm!";          // Sends a sand storm/tornado towards opponents
     this->abilityDamage = 18;
 }

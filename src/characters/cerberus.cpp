@@ -8,7 +8,7 @@ Cerberus::Cerberus() : bossClass("Cerberus") {
     this->defense = 6;                       //
     this->setMaxHealth(52);                     // Stage 4 enemy
     this->modifyXP(1000);
-    this->range = false;                      // close range enemy
-    this->ability = "Chomp!";                 // Can turn opponents to stone
-    this->abilityDamage = 25;                 // 3 dog heads in one body
+    this->range = false;                     // close range enemy
+    this->ability = "Chomp!";                //
+    this->abilityDamage = 25;                // 3 dog heads in one body
 }
