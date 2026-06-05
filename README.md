@@ -131,6 +131,7 @@ Item Inspect Menu Input:
 ## Class Diagram
 ![](images/class_diagram.png)
 Character Abstract Class:
+
 	Attributes:
     Name
     Level
@@ -144,6 +145,7 @@ Character Abstract Class:
     isAlive(): bool determines if a character has hit 0 Health points or not
 
 Player Class (Inherites Character):
+
     Attributes:
     Gold: will tell how much gold (game currency) the player has 
     Inventory
@@ -158,6 +160,7 @@ Player Class (Inherites Character):
     Character Classes will contain Wizard, Warrior, Archer, Thief. Each class will have a special ability that can be used in battle. Each class will also have a passive weakness that will affect them the entirety of the game. Player can choose which class they’d like to play at the beginning and cannot change it. 
 
 Enemy Class:
+
     Attributes:
     goldDrop: how much gold does the opponent gain when this enemy is dead.
     enemyType
@@ -169,6 +172,7 @@ Enemy Class:
 
 
 NPC Class:
+
     Attributes:
     recruitCost
     isRecruited
@@ -185,6 +189,7 @@ NPC Class:
     NPC also accounts for the shopkeeper that can be found in the wild to trade gold for potions, and a resurrection stone. Shopkeepers cannot be recruited.
 
 Combat:
+
     Attributes:
     currentTurn 
     player
@@ -196,7 +201,8 @@ Combat:
     useItem() 
     flee()
 
-Inventory
+Inventory:
+
     Attributes:
     capacity: holds capacity of the inventory
     items 
@@ -208,7 +214,8 @@ Inventory
     listItems
     increaseCap()
 
-Item
+Item:
+
     Attributes:
     name 
     type
@@ -218,6 +225,7 @@ Item
     use()
 
 Area Abstract:
+
     Attributes:
     areaName
     areaLevel
