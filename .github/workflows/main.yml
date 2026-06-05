@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master, jcomb008/characters, abeau010/gameEngine, abeau010/stages, srodr247/combat, srodr247/companions ]
+    branches: [ master, jcomb008/characters, abeau010/stages, srodr247/companions, fahma024/enemies ]
   pull_request:
     branches: [ master ]
 

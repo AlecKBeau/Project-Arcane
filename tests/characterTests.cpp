@@ -23,11 +23,24 @@
 #include "../header/characters/necromancer.h"
 #include "../header/characters/sorcererDragon.h"
 #include "../header/characters/vampireSpawn.h"
+#include "../header/characters/werewolf.h"
+#include "../../header/characters/whitewalker.h"
+#include "../../header/characters/motherofPalmFronds.h"
+#include "../../header/characters/shrew.h"
+#include "../../header/characters/mosquito.h"
+#include "../../header/characters/puppetMaster.h"
+#include "../../header/characters/demon.h"
+#include "../../header/characters/witcher.h"
+#include "../../header/characters/shrews.h"
+#include "../../header/characters/retiredPirate.h"
+#include "../../header/characters/camelWarrior.h"
+#include "../../header/characters/hawk.h"
+#include "../../header/characters/goldMiner.h"
+
 #include "../header/characters/wolf.h"
 #include "../header/characters/fairy.h"
 #include "../header/characters/falcon.h"
 #include "../header/characters/blackcat.h"
-
 
 TEST(archerTest, createArcher) {
     Archer newArcher;
@@ -119,6 +132,84 @@ TEST(enemyTest, createDryad) {
     EXPECT_EQ(newDryad.getAbilityName(), "Heal!");
 }
 
+TEST(enemyTest, createWerewolf) {
+    Werewolf newWerewolf;
+    EXPECT_EQ(newWerewolf.getName(), "Werewolf");
+}
+
+TEST(enemyTest, createWhitewalker) {
+    whitewalker newWhitewalker;
+    newWhitewalker.freezeUsed();
+    EXPECT_EQ(newWhitewalker.getAbilityDamage(), 20);
+}
+
+TEST(enemyTest, createMotherOfFronds) {
+    motherofPalmFronds newmotherOfFronds;
+    EXPECT_EQ(newmotherOfFronds.getName(), "Mother of Palm Fronds");
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
+    newmotherOfFronds.notBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
+    newmotherOfFronds.setBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), true);
+    newmotherOfFronds.notBlindness();
+    EXPECT_EQ(newmotherOfFronds.blindnessAct(), false);
+}
+
+TEST(enemyTest, createShrew) {
+    shrew newShrew;
+    EXPECT_EQ(newShrew.getAbilityName(), "Poison!");
+}
+
+TEST(enemyTest, createMosquito) {
+    mosquito newMosquito;
+    EXPECT_EQ(newMosquito.getDefense(), 2);
+}
+
+TEST(enemyTest, createPuppetMaster) {
+    puppetMaster newPuppetMaster;
+    newPuppetMaster.turnOnAbility();
+    newPuppetMaster.hitWithAbility(0);
+    newPuppetMaster.hitWithAbility(9);
+    EXPECT_EQ(newPuppetMaster.getName(), "Puppet Master");
+}
+
+TEST(enemyTest, createDemon) {
+    demon newDemon;
+    EXPECT_EQ(newDemon.getRange(), true);
+}
+
+TEST(enemyTest, createWitcher) {
+    witcher newWitcher;
+    newWitcher.absorbDamage(-7);
+    newWitcher.turnAbility();
+    newWitcher.absorbDamage(9);
+    EXPECT_EQ(newWitcher.getAbilityDamage(), 0);
+}
+
+TEST(enemyTest, createShrews) {
+    shrews newShrews;
+    EXPECT_EQ(newShrews.nextShrew(), true);
+}
+
+TEST(enemyTest, createRetiredPirate) {
+    retiredPirate newRetiredPirate;
+    EXPECT_EQ(newRetiredPirate.getAbilityName(), "Hook!");
+}
+
+TEST(enemyTest, createCamelWarrior) {
+    camelWarrior newCamelWarrior;
+    EXPECT_EQ(newCamelWarrior.getAttackDamage(), 15);
+}
+
+TEST(enemyTest, createHawk) {
+    hawk newHawk;
+    EXPECT_EQ(newHawk.getChance(), 80);
+}
+
+TEST(enemyTest, createGoldMiner) {
+    goldMiner newGoldMiner;
+    EXPECT_EQ(newGoldMiner.getAbilityName(), "Axe Hit!");
+}
 
 TEST(bossClassTest, createElf) {
     Elf newBossElf;
